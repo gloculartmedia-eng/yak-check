@@ -1,0 +1,254 @@
+name: Build Android APK / AAB
+
+# 실행 방법
+#  - main 브랜치에 push 되면 자동 실행
+#  - Actions 탭 > 이 워크플로 > Run workflow 로 수동 실행도 가능
+#
+# 2026-12-31 v2: Capacitor 8.7.2 · Node 22 · targetSdk 36 · compileSdk 36 · minSdk 24
+#  - Google Play는 2026-08-31부터 신규 앱·업데이트에 targetSdk 36(Android 16) 이상을 요구합니다.
+#  - 워크플로가 variables.gradle 값을 36/36/24로 강제하고, 빌드 후 APK의 targetSdk도 aapt2로 검증합니다.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: 약드셨어요? Android 빌드 (APK + AAB)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    env:
+      # 서명 키스토어가 Secret에 등록돼 있으면 'true' (서명된 AAB), 없으면 'false' (미서명 AAB)
+      HAS_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+      GRADLE_OPTS: -Dorg.gradle.daemon=false -Xmx2g
+
+    steps:
+      - name: 1) 소스 내려받기
+        uses: actions/checkout@v7
+
+      - name: 2) Node.js 22 설정
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: 3) Java 21 (Temurin) 설정
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: 4) Android SDK 설정
+        uses: android-actions/setup-android@v4
+
+      - name: 5) npm 패키지 설치
+        run: npm install --no-audit --no-fund
+
+      - name: 6) Capacitor Android 프로젝트 생성 + SDK 버전 고정 (compileSdk 36 · targetSdk 36 · minSdk 24)
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+          chmod +x android/gradlew
+          # Capacitor 8 기준: compileSdk 36 · targetSdk 36 · minSdk 24 (템플릿 값이 달라도 강제로 맞춤)
+          VG=android/variables.gradle
+          sed -i -E "s/minSdkVersion = [0-9]+/minSdkVersion = 24/" "$VG"
+          sed -i -E "s/compileSdkVersion = [0-9]+/compileSdkVersion = 36/" "$VG"
+          sed -i -E "s/targetSdkVersion = [0-9]+/targetSdkVersion = 36/" "$VG"
+          # 버전: versionCode는 실행 번호로 자동 증가(첫 실행 = 1), versionName은 1.0.0
+          sed -i -E "s/versionCode [0-9]+/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          sed -i -E 's/versionName "[^"]*"/versionName "1.0.0"/' android/app/build.gradle
+          echo "--- android/variables.gradle ---"
+          cat "$VG"
+          echo "--- android/app/build.gradle (applicationId / version) ---"
+          grep -nE "namespace|applicationId|versionCode|versionName|compileSdk|targetSdk|minSdk" android/app/build.gradle
+
+      - name: 6-1) targetSdk 36 · compileSdk 36 · minSdk 24 · Capacitor 8 검증 게이트 (미달 시 실패)
+        run: |
+          VG=android/variables.gradle
+          grep -qE "targetSdkVersion = 36([^0-9]|$)" "$VG" || { echo "::error::targetSdkVersion이 36이 아닙니다. Play는 2026-08-31부터 API 36 이상을 요구합니다."; exit 1; }
+          grep -qE "compileSdkVersion = 36([^0-9]|$)" "$VG" || { echo "::error::compileSdkVersion이 36이 아닙니다."; exit 1; }
+          grep -qE "minSdkVersion = 24([^0-9]|$)" "$VG" || { echo "::error::minSdkVersion이 24가 아닙니다."; exit 1; }
+          grep -qE '"@capacitor/android": "\^?8\.' package.json || { echo "::error::@capacitor/android 가 8.x가 아닙니다. (Capacitor 7.x는 targetSdk 35 전용)"; exit 1; }
+          echo "✅ targetSdk 36 · compileSdk 36 · minSdk 24 · Capacitor 8 확인"
+
+      - name: 7) 앱 아이콘·스플래시 생성 (실패 시 아이콘 직접 복사 폴백)
+        run: |
+          set +e
+          npx capacitor-assets generate --android \
+            --iconBackgroundColor '#e6f0fc' \
+            --iconBackgroundColorDark '#e6f0fc' \
+            --splashBackgroundColor '#e6f0fc' \
+            --splashBackgroundColorDark '#0f1a29'
+          rc=$?
+          set -e
+          if [ "$rc" -eq 0 ]; then
+            echo "✅ capacitor-assets로 아이콘·스플래시 생성 완료"
+          else
+            echo "::warning::capacitor-assets 실패(exit $rc) → resources/icon.png 직접 복사 폴백"
+            RES=android/app/src/main/res
+            for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+              mkdir -p "$RES/mipmap-$d"
+              cp resources/icon.png "$RES/mipmap-$d/ic_launcher.png"
+              cp resources/icon.png "$RES/mipmap-$d/ic_launcher_round.png"
+              cp resources/icon.png "$RES/mipmap-$d/ic_launcher_foreground.png"
+            done
+            printf '%s\n' \
+              '<?xml version="1.0" encoding="utf-8"?>' \
+              '<resources>' \
+              '    <color name="ic_launcher_background">#E6F0FC</color>' \
+              '</resources>' > "$RES/values/ic_launcher_background.xml"
+            echo "✅ 폴백 아이콘 복사 완료"
+          fi
+
+      - name: 8) 웹 자산 동기화 (www → android)
+        run: npx cap sync android
+
+      - name: 9) 테스트용 디버그 APK 빌드
+        run: |
+          cd android
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: 9-1) 빌드된 APK의 targetSdk 36 검증 (aapt2, 미달 시 실패)
+        run: |
+          BT=$(ls -d "${ANDROID_HOME}/build-tools/"* 2>/dev/null | sort -V | tail -n 1 || true)
+          AAPT="$BT/aapt2"
+          if [ ! -x "$AAPT" ]; then
+            echo "::error::aapt2를 찾지 못했습니다 (${AAPT:-none}). Android SDK build-tools 설치 상태를 확인하세요."
+            exit 1
+          fi
+          APK=$(find android/app/build/outputs/apk/debug -name '*.apk' | head -n 1)
+          if [ -z "$APK" ]; then
+            echo "::error::디버그 APK를 찾지 못했습니다."
+            exit 1
+          fi
+          echo "--- aapt2 dump badging (package / sdkVersion / targetSdkVersion) ---"
+          "$AAPT" dump badging "$APK" | grep -E "^(package|sdkVersion|targetSdkVersion):" || true
+          TGT=$("$AAPT" dump badging "$APK" | sed -n "s/.*targetSdkVersion:'\([0-9]*\)'.*/\1/p" | head -n 1)
+          echo "APK targetSdkVersion = ${TGT:-unknown}"
+          if [ -z "$TGT" ] || [ "$TGT" -lt 36 ]; then
+            echo "::error::빌드된 APK의 targetSdkVersion이 36 미만입니다 (${TGT:-none}). Play Console 신규 제출이 거부됩니다."
+            exit 1
+          fi
+          echo "✅ 빌드된 APK targetSdkVersion = $TGT (요구: 36 이상)"
+
+      - name: 10) 서명 정보 확인
+        run: |
+          if [ "$HAS_KEYSTORE" = "true" ]; then
+            for v in KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+              if [ -z "${!v}" ]; then
+                echo "::error::$v Secret이 비어 있습니다. 4개 Secret을 모두 등록하거나, 모두 삭제해 미서명으로 빌드하세요."
+                exit 1
+              fi
+            done
+            echo "🔐 서명 키스토어가 등록돼 있어 서명된 AAB를 빌드합니다."
+          else
+            echo "ℹ️ ANDROID_KEYSTORE_BASE64 Secret이 없어 미서명 AAB로 빌드합니다. (폰 테스트용 APK에는 영향 없음)"
+          fi
+
+      - name: 11) 릴리스 서명 설정 적용 (Secrets가 있을 때만)
+        if: env.HAS_KEYSTORE == 'true'
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+          printf '%s\n' \
+            '' \
+            '// ---- 릴리스 서명 설정 (워크플로가 자동 추가) ----' \
+            'android {' \
+            '    signingConfigs {' \
+            '        release {' \
+            '            storeFile file("release.keystore")' \
+            '            storePassword System.getenv("KEYSTORE_PASSWORD")' \
+            '            keyAlias System.getenv("KEY_ALIAS")' \
+            '            keyPassword System.getenv("KEY_PASSWORD")' \
+            '        }' \
+            '    }' \
+            '    buildTypes {' \
+            '        release {' \
+            '            signingConfig signingConfigs.release' \
+            '        }' \
+            '    }' \
+            '}' >> android/app/build.gradle
+          echo "✅ 서명 설정을 android/app/build.gradle에 추가했습니다."
+
+      - name: 12) 스토어용 릴리스 AAB 빌드 (서명 키 없으면 미서명 AAB)
+        run: |
+          cd android
+          ./gradlew bundleRelease --no-daemon --stacktrace
+
+      - name: 13) 결과물 정리 및 서명 여부 확인
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/yak-check-debug.apk
+          AAB=$(find android/app/build/outputs/bundle/release -name '*.aab' | head -n 1)
+          if [ -z "$AAB" ]; then
+            echo "::error::AAB 파일을 찾지 못했습니다."
+            exit 1
+          fi
+          cp "$AAB" dist/yak-check-release.aab
+          if unzip -l dist/yak-check-release.aab | grep -qE 'META-INF/.*\.(RSA|DSA|EC)$'; then
+            echo "SIGNED=yes" >> "$GITHUB_ENV"
+          else
+            echo "SIGNED=no" >> "$GITHUB_ENV"
+          fi
+          ls -lh dist
+
+      - name: 14) 빌드 요약
+        run: |
+          TARGET_SDK_LINE=$(grep -E "targetSdkVersion = " android/variables.gradle | tr -d ' ' || true)
+          {
+            echo "## 약드셨어요? Android 빌드 결과"
+            echo ""
+            echo "| 구분 | 파일 | 크기 |"
+            echo "|---|---|---|"
+            echo "| 테스트용 APK | \`yak-check-debug.apk\` | $(du -h dist/yak-check-debug.apk | cut -f1) |"
+            echo "| 스토어용 AAB | \`yak-check-release.aab\` | $(du -h dist/yak-check-release.aab | cut -f1) |"
+            echo ""
+            echo "- Capacitor 8.7.2 · Node 22 · ${TARGET_SDK_LINE:-targetSdk 36}"
+            echo ""
+            if [ "$SIGNED" = "yes" ]; then
+              echo "✅ 스토어용 AAB가 **서명되었습니다**. Play Console에 바로 업로드할 수 있습니다."
+            else
+              echo "⚠️ 스토어용 AAB는 **미서명**입니다. Play Console에 올리려면 저장소 Settings > Secrets and variables > Actions에"
+              echo "\`ANDROID_KEYSTORE_BASE64\`, \`KEYSTORE_PASSWORD\`, \`KEY_ALIAS\`, \`KEY_PASSWORD\` 4개를 등록한 뒤 다시 실행하세요."
+            fi
+            echo ""
+            echo "아티팩트는 이 페이지 아래 **Artifacts** 영역에서 내려받을 수 있습니다."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: 15) 디버그 APK 아티팩트 업로드
+        uses: actions/upload-artifact@v7
+        with:
+          name: yak-check-debug-apk
+          path: dist/yak-check-debug.apk
+          if-no-files-found: error
+
+      - name: 16) 릴리스 AAB 아티팩트 업로드
+        uses: actions/upload-artifact@v7
+        with:
+          name: yak-check-release-aab
+          path: dist/yak-check-release.aab
+          if-no-files-found: error
+
+      - name: 17) (실패 시) 빌드 리포트 저장
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-logs
+          path: |
+            android/app/build/outputs/logs/
+            android/app/build/reports/
+          if-no-files-found: ignore
+          retention-days: 5
