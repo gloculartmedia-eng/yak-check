@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>약드셨어요?</title>
+<style>
+/* ---------- soft pastel themes: sky (default) / peach / lavender / rose ---------- */
+:root, html[data-theme="sky"]{
+  --ground:#f6f9fd; --card:#ffffff; --fill:#edf2f9; --fill-2:#e2eaf5;
+  --ink:#1b2c42; --quiet:#4a5f78; --faint:#7c8fa6;
+  --accent:#2b5d9a; --on-accent:#ffffff; --done:#e6f0fc; --done-ink:#1e3a5f; --done-border:#c2d7f2; --done-pill:#dce9fa;
+  --green-2:#5489c8; --green-soft:#eef4fc;
+  --amber:#a3540a; --amber-soft:#fef4e2;
+  --red:#b91c1c; --red-solid:#b91c1c; --red-soft:#fdecec;
+  --line:#dbe5f2; --dia:#64748b;
+  --toast-bg:#1e293b; --toast-ink:#ffffff; --toast-ic:#93c5fd;
+  --shadow:0 10px 30px rgb(15 23 42 / .2);
+  --r:20px; --r2:12px;
+  --font:Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+}
+html[data-theme="peach"]{
+  --ground:#fdf9f6; --card:#ffffff; --fill:#f6ede6; --fill-2:#eee1d7;
+  --ink:#38261d; --quiet:#6a5447; --faint:#988172;
+  --accent:#9f502e; --on-accent:#ffffff; --done:#fceee4; --done-ink:#683019; --done-border:#f0ccb5; --done-pill:#fae5d7;
+  --green-2:#cf7b56; --green-soft:#fdf3ec;
+  --amber:#925a08; --amber-soft:#fcf2e0;
+  --red:#b91c1c; --red-solid:#b91c1c; --red-soft:#fdecec;
+  --line:#eddfd5; --dia:#7a6a60;
+  --toast-bg:#33241d; --toast-ink:#ffffff; --toast-ic:#fdba74;
+  --shadow:0 10px 30px rgb(56 38 29 / .2);
+}
+html[data-theme="lavender"]{
+  --ground:#f9f8fc; --card:#ffffff; --fill:#f0edf7; --fill-2:#e6e0f0;
+  --ink:#241d3a; --quiet:#574e6e; --faint:#857c9b;
+  --accent:#5b4594; --on-accent:#ffffff; --done:#efeafd; --done-ink:#392a66; --done-border:#d2c6f0; --done-pill:#e7dffb;
+  --green-2:#846dc2; --green-soft:#f4f1fc;
+  --amber:#a3540a; --amber-soft:#fbf2e2;
+  --red:#b91c1c; --red-solid:#b91c1c; --red-soft:#fdecec;
+  --line:#e3dcee; --dia:#6f6884;
+  --toast-bg:#241e38; --toast-ink:#ffffff; --toast-ic:#c4b5fd;
+  --shadow:0 10px 30px rgb(36 29 58 / .2);
+}
+html[data-theme="rose"]{
+  --ground:#fcf8f9; --card:#ffffff; --fill:#f5ecf0; --fill-2:#ecdfe4;
+  --ink:#3a1f29; --quiet:#6b4a55; --faint:#997681;
+  --accent:#943e54; --on-accent:#ffffff; --done:#fbecef; --done-ink:#632435; --done-border:#edc8d2; --done-pill:#f8dee5;
+  --green-2:#c4667e; --green-soft:#fdf2f5;
+  --amber:#a3540a; --amber-soft:#fbf2e2;
+  --red:#b91c1c; --red-solid:#b91c1c; --red-soft:#fdecec;
+  --line:#ead9df; --dia:#7d6670;
+  --toast-bg:#3a1f28; --toast-ink:#ffffff; --toast-ic:#fda4af;
+  --shadow:0 10px 30px rgb(58 31 40 / .2);
+}
+@media (prefers-color-scheme: dark){
+  :root, html[data-theme="sky"]{
+    --ground:#0f1a29; --card:#17263a; --fill:#1d2e45; --fill-2:#273b56;
+    --ink:#dbeafe; --quiet:#a9c1dc; --faint:#7f97b3;
+    --accent:#9fc5f5; --on-accent:#0f1a29; --done:#1d2e45; --done-ink:#dbeafe; --done-border:#3d5d85; --done-pill:#24395a;
+    --green-2:#7fb0ea; --green-soft:#1b3250;
+    --amber:#f0b061; --amber-soft:#3a2a12;
+    --red:#f28b8b; --red-solid:#b91c1c; --red-soft:#3b1e1e;
+    --line:#2f4563; --dia:#a8b6c4;
+    --toast-bg:#e8f0fb; --toast-ink:#0f1a29; --toast-ic:#2b5d9a;
+    --shadow:0 10px 30px rgb(0 0 0 / .5);
+  }
+  html[data-theme="peach"]{
+    --ground:#1a1310; --card:#261a15; --fill:#33241d; --fill-2:#45322a;
+    --ink:#fde7d8; --quiet:#d6b7a4; --faint:#a98a78;
+    --accent:#f2b38f; --on-accent:#1a1310; --done:#33241d; --done-ink:#fde7d8; --done-border:#6b4835; --done-pill:#40302a;
+    --green-2:#e09a72; --green-soft:#3a271d;
+    --amber:#f0b061; --amber-soft:#3b2a12;
+    --red:#f2938c; --red-solid:#b91c1c; --red-soft:#3f201c;
+    --line:#4a362c; --dia:#c4b2a6;
+    --toast-bg:#fdeee4; --toast-ink:#33241d; --toast-ic:#9f502e;
+    --shadow:0 10px 30px rgb(0 0 0 / .5);
+  }
+  html[data-theme="lavender"]{
+    --ground:#151122; --card:#201a30; --fill:#29223d; --fill-2:#352d4d;
+    --ink:#e9e2fb; --quiet:#b6abcf; --faint:#8d82a8;
+    --accent:#c4b0f5; --on-accent:#151122; --done:#29223d; --done-ink:#e9e2fb; --done-border:#51427a; --done-pill:#342c4e;
+    --green-2:#a78ee0; --green-soft:#2e2547;
+    --amber:#f0b061; --amber-soft:#35280f;
+    --red:#f28b93; --red-solid:#b91c1c; --red-soft:#3a1f2a;
+    --line:#3d3357; --dia:#b7aec8;
+    --toast-bg:#ece7fb; --toast-ink:#241c3a; --toast-ic:#5b4594;
+    --shadow:0 10px 30px rgb(0 0 0 / .5);
+  }
+  html[data-theme="rose"]{
+    --ground:#1b1014; --card:#281820; --fill:#362027; --fill-2:#452b33;
+    --ink:#fae0e6; --quiet:#d6b3bc; --faint:#a9848f;
+    --accent:#f3a8b8; --on-accent:#1b1014; --done:#362027; --done-ink:#fae0e6; --done-border:#6d3f4c; --done-pill:#452b33;
+    --green-2:#e08ca0; --green-soft:#3d222b;
+    --amber:#f0b061; --amber-soft:#3a2812;
+    --red:#ff8a8a; --red-solid:#b91c1c; --red-soft:#42201f;
+    --line:#4d2f39; --dia:#c9b2b8;
+    --toast-bg:#fbe6eb; --toast-ink:#3a2028; --toast-ic:#943e54;
+    --shadow:0 10px 30px rgb(0 0 0 / .5);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:hidden}
+html,body{margin:0;padding:0}
+html.modal-open,html.modal-open body{overflow:hidden}
+[hidden]{display:none !important}
+body{
+  background:var(--ground); color:var(--ink);
+  font-family:var(--font); font-size:16px; line-height:1.5;
+  word-break:keep-all; overflow-wrap:anywhere;
+  -webkit-tap-highlight-color:transparent;
+  font-variant-numeric:tabular-nums;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button{font:inherit; color:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;display:inline-block;vertical-align:middle}
+
+/* ---------- header / role switch ---------- */
+.app-head{position:sticky; top:0; z-index:30; background:var(--ground); padding:calc(8px + env(safe-area-inset-top)) 0 8px}
+.head-inner{max-width:640px; margin:0 auto; padding:0 14px}
+body.role-child .head-inner{max-width:1080px}
+.brand-row{display:flex; align-items:baseline; justify-content:space-between; gap:10px; padding:0 2px 7px}
+.brand{font-size:20px; font-weight:800; letter-spacing:-.02em; color:var(--accent); line-height:1.2}
+.brand-side{font-size:12.5px; font-weight:600; color:var(--quiet)}
+.role-switch{display:grid; grid-template-columns:1fr 1fr; gap:6px}
+.role-btn{
+  appearance:none; -webkit-appearance:none; border:1.5px solid transparent; background:var(--fill); color:var(--quiet);
+  min-height:56px; border-radius:999px; padding:0 8px; font-size:16px; font-weight:800; letter-spacing:-.01em;
+  display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer;
+  transition:transform 120ms ease-out, background-color 160ms ease-out, color 160ms ease-out, border-color 160ms ease-out;
+}
+.role-btn .ic{width:19px; height:19px}
+.role-btn.on{background:var(--done); color:var(--done-ink); border-color:var(--done-border)}
+.role-btn:active{transform:scale(.97)}
+
+/* ---------- wrap ---------- */
+.wrap{max-width:640px; margin:0 auto; padding:2px 14px calc(28px + env(safe-area-inset-bottom))}
+body.role-child .wrap{max-width:1080px}
+.disclaimer{margin-top:24px; padding:0 8px; text-align:center}
+.disclaimer p{margin:0; font-size:12.5px; line-height:1.55; color:var(--quiet)}
+
+/* ---------- senior ---------- */
+.greet{padding:6px 4px 12px}
+.greet-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.greet-date{margin:0; font-size:15px; font-weight:700; color:var(--quiet)}
+.greet-nick{font-size:14px; font-weight:800; color:var(--accent); background:var(--green-soft); border-radius:999px; padding:4px 12px; white-space:nowrap; max-width:55%; overflow:hidden; text-overflow:ellipsis}
+.greet-title{margin:2px 0 0; font-size:27px; font-weight:800; letter-spacing:-.03em; line-height:1.25; text-wrap:balance}
+.hero{background:var(--card); border-radius:var(--r); padding:15px 18px 16px; margin-bottom:12px}
+.hero-label{font-size:14px; font-weight:700; color:var(--quiet)}
+.hero-row{display:flex; align-items:flex-end; justify-content:space-between; gap:10px}
+.hero-figure{font-size:34px; font-weight:800; line-height:1.05; letter-spacing:-.03em; margin-top:2px}
+.hero-of{font-size:17px; font-weight:700; color:var(--quiet); letter-spacing:0}
+.hero-msg{font-size:15px; font-weight:700; color:var(--accent); padding-bottom:4px; text-align:right}
+.hero-bar{margin-top:12px; height:10px; border-radius:999px; background:var(--fill-2); overflow:hidden}
+.hero-bar span{display:block; height:100%; border-radius:999px; background:var(--green-2); transition:width 240ms ease-out}
+.hero-done{background:var(--done); color:var(--done-ink); border:1.5px solid var(--done-border); display:flex; align-items:center; gap:14px}
+.hero-check{width:46px; height:46px; border-radius:50%; background:var(--done-pill); color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--done-border); display:flex; align-items:center; justify-content:center; flex:none}
+.hero-check .ic{width:28px; height:28px; stroke-width:2.8}
+.hero-done .hero-title{font-size:21px; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:var(--done-ink)}
+.hero-done .hero-sub{font-size:14px; color:var(--quiet); margin-top:3px}
+.hero-title{font-size:20px; font-weight:800; letter-spacing:-.02em}
+.hero-sub{font-size:14px; color:var(--quiet); margin-top:3px}
+
+.dose-list{display:flex; flex-direction:column; gap:12px; margin-bottom:12px}
+.dose{background:var(--card); border:1.5px solid transparent; border-radius:var(--r); overflow:hidden; transition:background-color 180ms ease-out, border-color 180ms ease-out}
+.dose.done{background:var(--done); color:var(--done-ink); border-color:var(--done-border)}
+.dose-main{
+  appearance:none; -webkit-appearance:none; border:0; background:transparent; color:inherit; width:100%;
+  min-height:100px; padding:16px 14px 12px 18px; display:flex; align-items:center; gap:10px; text-align:left; cursor:pointer;
+  transition:transform 120ms ease-out;
+}
+.dose-main:active{transform:scale(.98)}
+.dose-text{display:flex; flex-direction:column; min-width:0; flex:1}
+.dose-name{font-size:23px; font-weight:800; letter-spacing:-.02em; line-height:1.25; color:var(--ink)}
+.dose-meta{font-size:15px; font-weight:600; color:var(--quiet); margin-top:5px}
+.dose-go{flex:none; width:70px; display:flex; flex-direction:column; align-items:center; gap:5px}
+.dose-ring{width:50px; height:50px; border-radius:50%; border:2.5px solid var(--green-2); color:var(--green-2); display:flex; align-items:center; justify-content:center}
+.dose-ring .ic{width:24px; height:24px; stroke-width:2.8}
+.dose-go-label{font-size:13.5px; font-weight:800; color:var(--accent); letter-spacing:-.01em}
+.dose-done{padding:15px 16px 12px; display:flex; flex-direction:column; align-items:flex-start; gap:10px}
+.done-top{display:flex; align-items:center; gap:12px; width:100%}
+.done-badge{width:38px; height:38px; border-radius:50%; background:var(--card); color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--done-border); display:flex; align-items:center; justify-content:center; flex:none}
+.done-badge .ic{width:24px; height:24px; stroke-width:3}
+.done-text{min-width:0; flex:1}
+.done-title{font-size:20px; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:var(--done-ink); white-space:normal}
+.done-sub{font-size:14px; font-weight:600; color:var(--quiet); margin-top:3px}
+.undo-btn{
+  appearance:none; -webkit-appearance:none; border:1.5px solid var(--done-border); background:var(--done-pill); color:var(--done-ink);
+  font-size:15px; font-weight:700; border-radius:999px; min-height:56px; padding:0 20px; cursor:pointer;
+  transition:transform 120ms ease-out, background-color 150ms ease-out;
+}
+.undo-btn:active{transform:scale(.97); background:var(--card)}
+
+.dose-photo{padding:0 12px 12px; position:relative}
+.file-in{position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; pointer-events:none}
+.photo-btn{
+  appearance:none; -webkit-appearance:none; border:0; width:100%; min-height:56px; border-radius:12px;
+  background:var(--fill); color:var(--ink); display:flex; align-items:center; justify-content:center; gap:8px;
+  font-size:15px; font-weight:700; cursor:pointer; padding:0 12px; transition:transform 120ms ease-out;
+}
+.photo-btn .ic{width:19px; height:19px; color:var(--quiet)}
+.photo-btn .opt{font-size:12.5px; font-weight:700; color:var(--quiet); background:var(--fill-2); border-radius:999px; padding:2px 8px}
+.photo-btn:active{transform:scale(.98)}
+.dose.done .photo-btn{background:var(--card); color:var(--done-ink); box-shadow:inset 0 0 0 1.5px var(--done-border)}
+.dose.done .photo-btn .ic{color:var(--accent)}
+.dose.done .photo-btn .opt{background:var(--done-pill); color:var(--done-ink)}
+.photo-has{display:flex; align-items:center; gap:8px; width:100%}
+.thumb-btn{appearance:none; -webkit-appearance:none; border:0; padding:0; width:56px; height:56px; border-radius:12px; overflow:hidden; flex:none; cursor:pointer; background:var(--fill-2)}
+.thumb-btn img{width:100%; height:100%; object-fit:cover; display:block}
+.photo-note{flex:1; min-width:0; font-size:13px; font-weight:700; color:var(--quiet); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.dose.done .photo-note{color:var(--quiet)}
+.photo-btn.slim{width:auto; flex:none; padding:0 14px; font-size:14px; gap:5px}
+.photo-btn.slim .ic{width:18px; height:18px}
+.photo-x{appearance:none; -webkit-appearance:none; border:0; width:56px; height:56px; border-radius:12px; background:var(--fill); color:var(--quiet); display:flex; align-items:center; justify-content:center; flex:none; cursor:pointer}
+.photo-x .ic{width:18px; height:18px}
+.dose.done .photo-x{background:var(--card); color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--done-border)}
+.photo-x:active, .thumb-btn:active, .photo-btn.slim:active{transform:scale(.96)}
+
+.hosp-card{background:var(--card); border-radius:var(--r); padding:14px 18px 16px; margin-bottom:12px}
+.hosp-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px}
+.hosp-label{display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:700; color:var(--quiet)}
+.hosp-label .ic{width:17px; height:17px}
+.hosp-dday{font-size:13px; font-weight:800; color:var(--accent); background:var(--green-soft); border-radius:999px; padding:3px 10px; white-space:nowrap}
+.hosp-dday.soon{color:var(--amber); background:var(--amber-soft)}
+.hosp-date{font-size:20px; font-weight:800; letter-spacing:-.01em; line-height:1.3}
+.hosp-clinic{font-size:17px; font-weight:700; margin-top:1px}
+.hosp-memo{font-size:14.5px; color:var(--quiet); margin-top:4px; line-height:1.45}
+.hosp-empty{font-size:15px; color:var(--quiet); margin-top:4px}
+
+.share-btn{
+  appearance:none; -webkit-appearance:none; border:1.5px solid var(--done-border); width:100%; min-height:64px; border-radius:999px;
+  background:var(--done); color:var(--done-ink); font-size:19px; font-weight:800; letter-spacing:-.02em;
+  display:flex; align-items:center; justify-content:center; gap:9px; cursor:pointer; margin-top:2px;
+  box-shadow:0 6px 16px rgb(15 23 42 / .10); transition:transform 120ms ease-out, box-shadow 150ms ease-out;
+}
+.share-btn .ic{width:22px; height:22px}
+.share-btn:active{transform:scale(.98); box-shadow:0 3px 10px rgb(15 23 42 / .12)}
+.share-hint{margin:10px 4px 0; text-align:center; font-size:13px; color:var(--quiet); line-height:1.45}
+
+/* ---------- child ---------- */
+.child-grid{column-width:330px; column-gap:14px}
+.csec{margin:0 0 14px; break-inside:avoid; -webkit-column-break-inside:avoid; page-break-inside:avoid}
+.card{background:var(--card); border-radius:var(--r); padding:16px}
+.sec-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; min-height:36px}
+.sec-head h2{margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
+.sec-range{font-size:12.5px; font-weight:700; color:var(--quiet); white-space:nowrap}
+.tag{font-size:12px; font-weight:800; color:var(--accent); background:var(--green-soft); border-radius:999px; padding:4px 10px; white-space:nowrap}
+
+.btn{
+  appearance:none; -webkit-appearance:none; border:0; font:inherit; font-weight:700; border-radius:12px;
+  min-height:48px; padding:0 16px; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  cursor:pointer; background:var(--fill); color:var(--ink); line-height:1.2;
+  transition:transform 120ms ease-out, background-color 140ms ease-out;
+}
+.btn:active{transform:scale(.97)}
+.btn .ic{width:18px; height:18px}
+.btn.sm{min-height:44px; padding:0 12px; font-size:14px; gap:5px; flex:none}
+.btn.sm .ic{width:16px; height:16px}
+.btn.primary{background:var(--done); color:var(--done-ink); border:1.5px solid var(--done-border)}
+.btn.primary-soft{background:var(--green-soft); color:var(--accent)}
+.btn.ghost{background:var(--fill); color:var(--ink)}
+.btn.danger{background:var(--red-solid); color:#fff}
+.btn.full{width:100%; min-height:52px; font-size:16px}
+
+.profile-card{display:flex; align-items:center; justify-content:space-between; gap:12px}
+.profile-main{min-width:0}
+.profile-name{font-size:24px; font-weight:800; letter-spacing:-.02em; line-height:1.25}
+.profile-sub{font-size:14px; color:var(--quiet); font-weight:600; margin-top:3px}
+.mode-note{margin:8px 4px 0; font-size:12.5px; color:var(--quiet); line-height:1.45}
+
+/* ---------- theme picker ---------- */
+.theme-card .sec-head{margin-bottom:6px}
+.theme-lead{margin:0 0 12px; font-size:13.5px; color:var(--quiet); line-height:1.5}
+.theme-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:8px}
+.theme-opt{
+  appearance:none; -webkit-appearance:none; border:0; background:var(--fill); color:var(--ink);
+  border-radius:16px; padding:12px 4px 10px; min-height:92px; min-width:44px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px;
+  cursor:pointer; transition:transform 120ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+.theme-opt:active{transform:scale(.96)}
+.theme-opt.on{background:var(--done); box-shadow:inset 0 0 0 2px var(--accent)}
+.theme-swatch{position:relative; width:46px; height:46px; border-radius:50%; border:2px solid var(--sw-border); background:var(--sw-fill); flex:none}
+.theme-swatch::after{content:""; position:absolute; left:50%; top:50%; width:18px; height:18px; margin:-9px 0 0 -9px; border-radius:50%; background:var(--sw-accent)}
+.theme-tick{display:none; position:absolute; right:-5px; bottom:-5px; width:20px; height:20px; border-radius:50%; background:var(--accent); color:var(--on-accent); align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--card)}
+.theme-tick .ic{width:12px; height:12px; stroke-width:3.2}
+.theme-opt.on .theme-tick{display:flex}
+.theme-name{font-size:14px; font-weight:700; color:var(--quiet); letter-spacing:-.01em; line-height:1.2}
+.theme-opt.on .theme-name{color:var(--accent); font-weight:800}
+.theme-opt[data-theme="sky"]{--sw-fill:#e6f0fc; --sw-border:#c2d7f2; --sw-accent:#2b5d9a}
+.theme-opt[data-theme="peach"]{--sw-fill:#fceee4; --sw-border:#f0ccb5; --sw-accent:#9f502e}
+.theme-opt[data-theme="lavender"]{--sw-fill:#efeafd; --sw-border:#d2c6f0; --sw-accent:#5b4594}
+.theme-opt[data-theme="rose"]{--sw-fill:#fbecef; --sw-border:#edc8d2; --sw-accent:#943e54}
+
+.stock-alert{background:var(--amber-soft); color:var(--amber)}
+.stock-head{display:flex; align-items:center; gap:8px; font-size:15.5px; font-weight:800; margin-bottom:6px}
+.stock-head .ic{width:20px; height:20px}
+.stock-line{margin:4px 0 0; font-size:14.5px; font-weight:600; line-height:1.45; color:var(--amber)}
+.stock-line b{font-weight:800}
+.stock-ok{display:flex; align-items:center; gap:8px; font-size:14.5px; font-weight:700; color:var(--accent); background:var(--green-soft)}
+.stock-ok .ic{width:19px; height:19px; stroke-width:2.6}
+
+.med-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:8px}
+.med-row{display:flex; align-items:center; gap:6px; background:var(--fill); border-radius:12px; padding:12px 4px 12px 14px; min-width:0}
+.med-info{flex:1; min-width:0}
+.med-name{font-size:16.5px; font-weight:800; letter-spacing:-.01em; line-height:1.3}
+.med-meta{font-size:13.5px; color:var(--quiet); font-weight:600; margin-top:2px}
+.med-stock{font-size:13px; font-weight:800; margin-top:4px; color:var(--accent)}
+.med-stock.warn{color:var(--amber)}
+.med-actions{display:flex; gap:2px; flex:none}
+.icon-btn{
+  appearance:none; -webkit-appearance:none; border:0; background:transparent; color:var(--quiet);
+  width:44px; height:44px; border-radius:12px; display:inline-flex; align-items:center; justify-content:center;
+  cursor:pointer; transition:transform 120ms ease-out, background-color 140ms ease-out; flex:none; padding:0;
+}
+.icon-btn .ic{width:20px; height:20px}
+.icon-btn:active{transform:scale(.94); background:var(--fill-2)}
+.icon-btn.danger{color:var(--red)}
+.empty-note{margin:4px 0 0; font-size:14px; color:var(--quiet); line-height:1.5}
+
+.adh-top{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin:2px 0 12px}
+.adh-pct{font-size:36px; font-weight:800; letter-spacing:-.03em; line-height:1.05}
+.adh-pct .unit{font-size:20px; font-weight:700; color:var(--quiet); margin-left:2px}
+.adh-sub{font-size:13.5px; color:var(--quiet); font-weight:600}
+.adh-sub.adh-note{color:var(--ink); font-weight:700}
+.cal-head{display:grid; grid-template-columns:repeat(7,1fr); text-align:center; font-size:12px; font-weight:700; color:var(--quiet); margin-bottom:2px}
+.cal-grid{display:grid; grid-template-columns:repeat(7,1fr); row-gap:2px}
+.cal-cell{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; height:40px; min-width:0}
+.cal-num{font-size:12.5px; font-weight:600; color:var(--quiet); line-height:1}
+.cal-cell.today .cal-num{color:var(--accent); font-weight:800}
+.cal-dot{width:9px; height:9px; border-radius:50%; display:block; background:transparent}
+.cal-cell.done .cal-dot{background:var(--green-2)}
+.cal-cell.partial .cal-dot{background:var(--amber)}
+.cal-cell.missed .cal-dot{background:var(--red-solid)}
+.cal-cell.pending .cal-dot{border:1.5px solid var(--quiet); background:transparent}
+.cal-cell.before .cal-dot{background:var(--line)}
+.cal-cell.none .cal-dot{background:transparent}
+.cal-legend{display:flex; gap:14px; flex-wrap:wrap; margin-top:10px; font-size:12.5px; color:var(--quiet); font-weight:600}
+.cal-legend span{display:inline-flex; align-items:center; gap:5px}
+.lg{width:9px; height:9px; border-radius:50%; display:inline-block}
+.lg.done{background:var(--green-2)}
+.lg.partial{background:var(--amber)}
+.lg.missed{background:var(--red-solid)}
+.lg.pending{border:1.5px solid var(--quiet)}
+.lg.none{background:transparent; border:1px solid var(--line)}
+
+.chart-block{margin-bottom:14px}
+.chart-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:2px}
+.chart-title{font-size:15px; font-weight:800}
+.chart-latest{font-size:20px; font-weight:800; margin-left:4px; letter-spacing:-.02em}
+.chart-latest small{font-size:12px; font-weight:700; color:var(--quiet); margin-left:1px}
+.chart-legend{display:flex; gap:10px; font-size:12px; color:var(--quiet); font-weight:600}
+.chart-legend span{display:inline-flex; align-items:center; gap:4px}
+.chart-legend i{width:8px; height:8px; border-radius:50%; display:inline-block}
+.lgi-sys{background:var(--green-2)}
+.lgi-dia{background:var(--dia)}
+.chart-svg{width:100%; height:auto; display:block; overflow:visible}
+.chart-svg .c-grid{stroke:var(--line); stroke-width:1}
+.chart-svg .c-txt{fill:var(--quiet); font-size:11px; font-weight:600; font-family:inherit}
+.chart-svg .c-line{fill:none; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
+.chart-svg .c-sys{stroke:var(--green-2)}
+.chart-svg .c-dia{stroke:var(--dia)}
+.chart-svg .c-sugar{stroke:var(--amber)}
+.chart-svg .c-area{stroke:none}
+.chart-svg .c-area-bp{fill:url(#g-bp)}
+.chart-svg .c-area-sugar{fill:url(#g-sugar)}
+.chart-svg .st-sys{stop-color:var(--green-2)}
+.chart-svg .st-sugar{stop-color:var(--amber)}
+.chart-svg .c-dot{fill:var(--card); stroke-width:2.2}
+.chart-svg .c-dot-sys{stroke:var(--green-2)}
+.chart-svg .c-dot-dia{stroke:var(--dia)}
+.chart-svg .c-dot-sugar{stroke:var(--amber)}
+.chart-empty{background:var(--fill); border-radius:12px; padding:22px 14px; text-align:center; font-size:13.5px; color:var(--quiet); font-weight:600}
+
+.vital-form{background:var(--fill); border-radius:12px; padding:12px; margin-top:4px}
+.field{display:flex; flex-direction:column; gap:5px; min-width:0}
+.field > span{font-size:12.5px; font-weight:700; color:var(--quiet)}
+.field > span small{font-size:11px; font-weight:600}
+.field input, .field select, .field textarea{
+  appearance:none; -webkit-appearance:none; width:100%; min-height:48px; border:0; border-radius:12px;
+  background:var(--fill); color:var(--ink); font:inherit; font-size:16px; font-weight:600; padding:10px 12px;
+  outline:none; box-shadow:inset 0 0 0 1.5px transparent;
+}
+.vital-form .field input{background:var(--card)}
+.field input:focus, .field select:focus, .field textarea:focus{box-shadow:inset 0 0 0 2px var(--accent)}
+.field select{
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2352606f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='M6 9l6 6 6-6'/></svg>");
+  background-repeat:no-repeat; background-position:right 10px center; background-size:18px 18px; padding-right:34px;
+}
+.field input::-webkit-inner-spin-button, .field input::-webkit-outer-spin-button{-webkit-appearance:none; margin:0}
+.field input[type=number]{-moz-appearance:textfield}
+.field input[type=date]::-webkit-calendar-picker-indicator{opacity:.7}
+.field-hint{font-size:12px; color:var(--quiet); line-height:1.45; margin-top:2px}
+.field-row{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.vf-date{margin-bottom:8px}
+.vf-row{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px}
+.vf-row .field input{padding:10px 6px; text-align:center}
+.form-err{margin:0 0 8px; font-size:13px; font-weight:700; color:var(--red); line-height:1.4}
+.vrec{margin-top:12px}
+.vrec-title{font-size:12.5px; font-weight:700; color:var(--quiet); margin-bottom:2px}
+.vrow{display:flex; align-items:center; gap:8px; min-height:46px}
+.vdate{font-size:13px; font-weight:800; color:var(--quiet); width:40px; flex:none}
+.vvals{flex:1; min-width:0; font-size:14px; font-weight:700}
+
+.summary-cta{display:flex; flex-direction:column; gap:12px; align-items:stretch}
+.summary-cta h2{margin:0; font-size:17px; font-weight:800; letter-spacing:-.02em}
+.summary-cta p{margin:5px 0 0; font-size:13.5px; color:var(--quiet); line-height:1.5}
+.summary-cta .btn{width:100%; min-height:52px; font-size:16px}
+
+.tips-lead{margin:0 0 10px; font-size:13.5px; color:var(--quiet); line-height:1.5}
+.tip-list{display:flex; flex-direction:column; gap:8px}
+.tip-item{position:relative; display:flex; align-items:flex-start; gap:10px; background:var(--fill); border-radius:12px; padding:12px; min-height:60px; cursor:pointer; -webkit-tap-highlight-color:transparent}
+.tip-item input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none}
+.tip-check{width:28px; height:28px; border-radius:9px; border:1.5px solid var(--quiet); display:flex; align-items:center; justify-content:center; flex:none; color:transparent; margin-top:1px; transition:background-color 140ms ease-out}
+.tip-check .ic{width:18px; height:18px; stroke-width:3}
+.tip-item.on .tip-check{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+.tip-item input:focus-visible + .tip-check{outline:2px solid var(--accent); outline-offset:2px}
+.tip-body{display:flex; flex-direction:column; min-width:0; flex:1}
+.tip-title{display:inline-flex; align-items:center; gap:6px; font-size:15px; font-weight:800; line-height:1.35}
+.tip-title .ic{width:17px; height:17px; color:var(--quiet)}
+.tip-desc{font-size:12.5px; color:var(--quiet); line-height:1.45; margin-top:2px}
+.stage2{display:flex; gap:9px; background:var(--green-soft); border-radius:12px; padding:12px; margin-top:12px; color:var(--accent)}
+.stage2 > .ic{width:19px; height:19px; margin-top:2px}
+.stage2-title{margin:0; font-size:13.5px; font-weight:800; line-height:1.4}
+.stage2-desc{margin:3px 0 0; font-size:12.5px; line-height:1.5; color:var(--accent)}
+
+/* ---------- modal / toast ---------- */
+.modal-backdrop{position:fixed; inset:0; background:rgba(15,23,42,.48); z-index:50; display:flex; align-items:flex-end; justify-content:center}
+.sheet{width:100%; max-width:520px; max-height:92vh; background:var(--card); border-radius:24px 24px 0 0; display:flex; flex-direction:column; overflow:hidden; box-shadow:var(--shadow); animation:sheetUp 180ms ease-out}
+@keyframes sheetUp{from{transform:translateY(20px); opacity:.75} to{transform:none; opacity:1}}
+.sheet-wide{max-width:600px}
+@media (min-width:600px){ .modal-backdrop{align-items:center; padding:24px} .sheet{border-radius:24px} }
+.sheet-head{display:flex; align-items:center; justify-content:space-between; gap:8px; padding:16px 12px 6px 20px; flex:none}
+.sheet-head h3{margin:0; font-size:19px; font-weight:800; letter-spacing:-.02em}
+.sheet-body{padding:8px 20px 14px; overflow-y:auto; -webkit-overflow-scrolling:touch; display:flex; flex-direction:column; gap:12px}
+.sheet-foot{display:flex; gap:8px; padding:10px 16px calc(14px + env(safe-area-inset-bottom)); flex:none; background:var(--card)}
+.sheet-foot .btn{flex:1; min-height:52px; font-size:16px; white-space:nowrap; padding:0 10px}
+#mCopySummary{flex:1.75; font-size:15.5px}
+.confirm-msg{margin:2px 0 4px; font-size:15px; line-height:1.6; color:var(--ink)}
+.confirm-msg b{font-weight:800}
+.photo-cap{margin:0; font-size:13px; color:var(--quiet); font-weight:600}
+.photo-full{width:100%; height:auto; border-radius:16px; display:block}
+.copy-text{width:100%; min-height:120px; border-radius:12px; background:var(--fill); color:var(--ink); font-size:15px; font-weight:600; padding:14px; line-height:1.6; white-space:pre-wrap; word-break:keep-all; overflow-wrap:anywhere; user-select:text; -webkit-user-select:text; cursor:text}
+
+.sum-card{background:var(--fill); border-radius:16px; padding:16px}
+.sum-top{display:flex; align-items:baseline; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:10px}
+.sum-name{font-size:20px; font-weight:800}
+.sum-date{font-size:12px; color:var(--quiet); font-weight:600}
+.sum-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px}
+.sum-stat{min-width:0}
+.sum-k{display:block; font-size:11.5px; font-weight:700; color:var(--quiet)}
+.sum-v{display:block; font-size:18px; font-weight:800; margin-top:2px; letter-spacing:-.02em; white-space:nowrap}
+.sum-v small{display:block; margin-top:1px; font-size:11px; font-weight:700; color:var(--quiet); letter-spacing:0}
+@media (max-width:359px){ .sum-v{font-size:16.5px} }
+.sum-sec{margin-top:10px}
+.sum-h{font-size:12.5px; font-weight:800; color:var(--quiet); margin-bottom:4px}
+.sum-list{margin:0; padding:0; list-style:none; font-size:13.5px; font-weight:600; line-height:1.55}
+.sum-list li{padding-left:10px; position:relative}
+.sum-list li::before{content:""; position:absolute; left:0; top:9px; width:4px; height:4px; border-radius:50%; background:var(--quiet)}
+.sum-text{font-size:13.5px; font-weight:600; line-height:1.55; margin:0}
+.sum-note{width:100%; min-height:76px; border:0; border-radius:12px; background:var(--card); color:var(--ink); font:inherit; font-size:15px; font-weight:600; padding:10px 12px; margin-top:4px; resize:vertical}
+.sum-note:focus{outline:none; box-shadow:inset 0 0 0 2px var(--accent)}
+.sum-disc{margin:8px 0 0; font-size:11.5px; color:var(--quiet); line-height:1.45}
+
+.toast{
+  position:fixed; left:50%; bottom:calc(22px + env(safe-area-inset-bottom)); transform:translate(-50%, 16px);
+  opacity:0; pointer-events:none; z-index:70; background:var(--toast-bg); color:var(--toast-ink);
+  border-radius:999px; padding:12px 18px; font-size:14.5px; font-weight:700; display:flex; align-items:center; gap:7px;
+  max-width:calc(100% - 28px); width:max-content; box-shadow:var(--shadow); line-height:1.4;
+  transition:opacity 180ms ease-out, transform 180ms ease-out;
+}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+.toast .ic{width:17px; height:17px; stroke-width:2.8; color:var(--toast-ic)}
+.toast.err{background:var(--red-solid); color:#fff}
+.toast.err .ic{color:#fff}
+html.modal-open .toast{top:calc(14px + env(safe-area-inset-top)); bottom:auto; transform:translate(-50%, -16px)}
+html.modal-open .toast.show{transform:translate(-50%, 0)}
+
+/* ---------- v3: onboarding / demo banner / stage-1 notice / settings ---------- */
+.onboard{background:var(--card); border-radius:var(--r); padding:26px 20px 22px; text-align:center; margin-bottom:12px}
+.onboard-ic{width:64px; height:64px; border-radius:50%; background:var(--done); color:var(--accent); box-shadow:inset 0 0 0 1.5px var(--done-border); display:flex; align-items:center; justify-content:center; margin:0 auto 14px}
+.onboard-ic .ic{width:34px; height:34px; stroke-width:2.2}
+.onboard-title{margin:0; font-size:23px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
+.onboard-lead{margin:8px 0 0; font-size:15.5px; line-height:1.6; color:var(--quiet); font-weight:600}
+.onboard-actions{display:flex; flex-direction:column; gap:10px; margin-top:18px}
+.onboard-actions .btn{min-height:56px; font-size:17px}
+.onboard-note{margin:14px 2px 0; font-size:12.5px; line-height:1.55; color:var(--quiet)}
+.onboard-steps{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:8px; text-align:left}
+.onboard-steps li{display:flex; gap:9px; align-items:flex-start; background:var(--fill); border-radius:12px; padding:11px 12px; font-size:13.5px; font-weight:600; line-height:1.5; color:var(--ink)}
+.onboard-steps .ic{width:18px; height:18px; color:var(--accent); margin-top:1px}
+
+.demo-bar{background:var(--amber-soft); color:var(--amber); border-radius:var(--r2); padding:12px 14px; margin:0 0 12px; display:flex; flex-direction:column; gap:10px}
+.demo-bar-text{display:flex; gap:8px; align-items:flex-start; font-size:13.5px; font-weight:700; line-height:1.5}
+.demo-bar-text .ic{width:19px; height:19px; margin-top:1px}
+.demo-bar b{font-weight:800}
+.demo-bar .btn{align-self:flex-start; background:var(--card); color:var(--accent); border:1.5px solid var(--done-border)}
+.stage1-banner{display:flex; gap:8px; align-items:flex-start; background:var(--amber-soft); color:var(--amber); border-radius:12px; padding:11px 12px; font-size:13.5px; font-weight:800; line-height:1.45; margin-bottom:10px}
+.stage1-banner .ic{width:19px; height:19px; margin-top:1px}
+.stage1-inline{margin:4px 4px 0; font-size:12.5px; font-weight:700; color:var(--amber); line-height:1.5}
+.hosp-past-note{margin:8px 0 0; font-size:13.5px; color:var(--quiet); font-weight:600; line-height:1.5}
+.hosp-del{margin-top:10px; width:100%; background:var(--fill); color:var(--red); border:1.5px solid var(--line)}
+
+.set-card .set-block{padding:12px 0; border-top:1px solid var(--line)}
+.set-card .set-block:first-of-type{border-top:0; padding-top:2px}
+.set-title{margin:0; font-size:15px; font-weight:800; line-height:1.4}
+.set-desc{margin:4px 0 9px; font-size:13px; color:var(--quiet); line-height:1.5; font-weight:600}
+.btn.danger-ghost{background:var(--red-soft); color:var(--red); border:1.5px solid var(--red)}
+.policy-box{background:var(--fill); border-radius:14px; padding:14px 14px 12px}
+.policy-lead{margin:0 0 8px; font-size:14px; line-height:1.6; font-weight:600; color:var(--ink)}
+.policy-list{margin:0; padding-left:18px; font-size:13px; line-height:1.6; color:var(--ink); font-weight:600}
+.policy-list li{margin:5px 0}
+.policy-list b{font-weight:800}
+.policy-disc{margin:0; font-size:12.5px; line-height:1.55; color:var(--quiet); font-weight:700}
+.policy-link{display:flex; align-items:center; justify-content:center; min-height:52px; border-radius:12px; background:var(--green-soft); color:var(--accent); font-size:15px; font-weight:800; text-decoration:underline; text-underline-offset:3px; padding:0 12px; text-align:center}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{transition:none !important; animation:none !important}
+}
+</style>
+<script>
+(function(){
+  var THEMES = ['sky','peach','lavender','rose'];
+  var t = 'sky';
+  try {
+    var raw = localStorage.getItem('yak_theme');
+    if (typeof raw === 'string') {
+      var v = raw.trim().replace(/^"|"$/g, '');
+      if (THEMES.indexOf(v) >= 0) t = v;
+    }
+  } catch(e){}
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+</head>
+<body class="role-senior">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.6l4.3 4.3L19 7.2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.2-2h5l1.2 2h1.8A2.5 2.5 0 0 1 20 8.5v9A2.5 2.5 0 0 1 17.5 20h-11A2.5 2.5 0 0 1 4 17.5v-9Z"/><circle cx="12" cy="12.8" r="3.4"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10.5 13.5"/><path d="M21 3l-6.5 18-4-7.5L3 9.5 21 3Z"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4.2L19.3 8.9a2.1 2.1 0 0 0 0-3l-1.2-1.2a2.1 2.1 0 0 0-3 0L4 15.8V20Z"/><path d="M13.5 6.2l4.3 4.3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4.8h6V7"/><path d="M6.5 7l.9 12.2A2 2 0 0 0 9.4 21h5.2a2 2 0 0 0 2-1.8L17.5 7"/><path d="M10 11v6M14 11v6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4 8.3 8.3 0 1 0 20 14.5Z"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2"/><path d="M6 11v2M9 11v2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10h16"/><path d="M8 3.5v4M16 3.5v4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 15.5H3L12 4Z"/><path d="M12 10v4"/><path d="M12 16.6v.2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.8 19c.6-3.2 3.1-4.8 6.2-4.8s5.6 1.6 6.2 4.8"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.6c2.7.2 4.7 1.6 5.2 4.4"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.2-4.5-7.2-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.2 2.6c0 5.7-7.2 10.2-7.2 10.2Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="app-head">
+  <div class="head-inner">
+    <div class="brand-row">
+      <span class="brand">약드셨어요?</span>
+      <span class="brand-side">복약 기록 도우미</span>
+    </div>
+    <div class="role-switch" role="tablist" aria-label="화면 선택">
+      <button type="button" class="role-btn on" id="roleSenior" role="tab" aria-selected="true" data-role="senior"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg>어르신 화면</button>
+      <button type="button" class="role-btn" id="roleChild" role="tab" aria-selected="false" data-role="child"><svg class="ic" aria-hidden="true"><use href="#i-users"></use></svg>자녀 화면</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="wrap">
+  <div id="seniorRoot"></div>
+
+  <div id="childRoot" hidden>
+    <div id="demoBarChild"></div>
+    <div class="child-grid">
+      <div class="csec" id="secProfile"></div>
+      <div class="csec" id="secTheme"></div>
+      <div class="csec" id="secStock"></div>
+      <div class="csec" id="secHospital"></div>
+      <div class="csec" id="secMeds"></div>
+      <div class="csec" id="secAdherence"></div>
+      <div class="csec" id="secVitals">
+        <div class="card">
+          <div class="sec-head"><h2>혈압 · 혈당 기록</h2></div>
+          <div id="vitalsChartBox"></div>
+          <form id="vitalForm" class="vital-form" novalidate>
+            <div class="vf-date">
+              <label class="field"><span>날짜</span><input type="date" id="vDate"></label>
+            </div>
+            <div class="vf-row">
+              <label class="field"><span>수축기 <small>mmHg</small></span><input type="number" id="vSys" inputmode="numeric" placeholder="120" min="60" max="260"></label>
+              <label class="field"><span>이완기 <small>mmHg</small></span><input type="number" id="vDia" inputmode="numeric" placeholder="80" min="30" max="160"></label>
+              <label class="field"><span>공복 혈당</span><input type="number" id="vSugar" inputmode="numeric" placeholder="100" min="40" max="600"></label>
+            </div>
+            <p class="form-err" id="vErr" hidden></p>
+            <button type="submit" class="btn primary full">기록 추가</button>
+          </form>
+          <div id="vitalsRecent"></div>
+        </div>
+      </div>
+      <div class="csec" id="secSummary">
+        <div class="card summary-cta">
+          <div>
+            <h2>병원 1페이지 요약지</h2>
+            <p>최근 30일 복약률, 평균 혈압·혈당, 복용 중인 약, 다음 병원과 메모를 한 장으로 정리했어요.</p>
+          </div>
+          <button type="button" class="btn primary" data-act="open-summary"><svg class="ic" aria-hidden="true"><use href="#i-copy"></use></svg>요약지 보기</button>
+        </div>
+      </div>
+      <div class="csec" id="secTips"></div>
+      <div class="csec" id="secSettings"></div>
+    </div>
+  </div>
+
+  <footer class="disclaimer">
+    <p>이 앱은 의료 진단·처방·예방·치료를 대체하지 않는 복약 기록 도우미입니다. 건강 이상 시 반드시 의료진과 상담하세요.</p>
+  </footer>
+</main>
+
+<div class="modal-backdrop" id="modal" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------------- helpers ---------------- */
+var KO_DAYS = ['일','월','화','수','목','금','토'];
+function pad2(n){ return String(n).padStart(2,'0'); }
+function dateKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth()+1) + '-' + pad2(d.getDate()); }
+function parseKey(s){ var p = String(s).split('-').map(Number); return new Date(p[0], (p[1]||1)-1, p[2]||1); }
+function todayDate(){ var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+function todayKey(){ return dateKey(todayDate()); }
+function addDays(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+function diffDays(aKey, bKey){ return Math.round((parseKey(aKey) - parseKey(bKey)) / 86400000); }
+function nowHM(){ var d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function ic(name){ return '<svg class="ic" aria-hidden="true"><use href="#i-' + name + '"></use></svg>'; }
+function fmtKoDate(d){ return (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + KO_DAYS[d.getDay()] + '요일'; }
+function fmtKoDateFull(dk){
+  var d = parseKey(dk);
+  return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일 (' + KO_DAYS[d.getDay()] + ')';
+}
+function fmtShareDate(dk){ var d = parseKey(dk); return (d.getMonth()+1) + '월 ' + d.getDate() + '일(' + KO_DAYS[d.getDay()] + ')'; }
+function fmtDotShort(dk){ var d = parseKey(dk); return (d.getMonth()+1) + '.' + d.getDate(); }
+/* 받침에 따라 조사 고르기: josa('점심 영양제', '을') → '를', josa('아침 혈압약', '을') → '을' */
+function josa(word, withB){
+  var noB = { '을':'를', '은':'는', '이':'가', '과':'와', '으로':'로', '란':'이란' };
+  var w = String(word || '').trim();
+  var hasB = true;
+  if (w) {
+    var c = w.charCodeAt(w.length - 1), ch = w.charAt(w.length - 1);
+    if (c >= 0xAC00 && c <= 0xD7A3) {
+      var jong = (c - 0xAC00) % 28;
+      hasB = jong !== 0;
+      if (withB === '으로' && jong === 8) hasB = false;
+    } else if (c >= 0x30 && c <= 0x39) {
+      hasB = '013678'.indexOf(ch) >= 0;
+    } else if (/[aeiouAEIOU]/.test(ch)) {
+      hasB = false;
+    }
+  }
+  return hasB ? withB : (noB[withB] || withB);
+}
+function isDateKey(s){ return /^\d{4}-\d{2}-\d{2}$/.test(String(s || '')) && dateKey(parseKey(s)) === s; }
+
+/* ---------------- storage (every key prefixed yak_) ---------------- */
+var store = {
+  get: function(k){ try { var raw = localStorage.getItem(k); return raw === null ? null : JSON.parse(raw); } catch(e){ return null; } },
+  set: function(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e){ return false; } },
+  rawGet: function(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  rawSet: function(k, v){ try { localStorage.setItem(k, v); return true; } catch(e){ return false; } },
+  remove: function(k){ try { localStorage.removeItem(k); } catch(e){} },
+  keys: function(){ var out = []; try { for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k) out.push(k); } } catch(e){} return out; }
+};
+
+/* ---------------- theme (yak_theme: sky | peach | lavender | rose) ---------------- */
+var THEMES = ['sky','peach','lavender','rose'];
+var THEME_NAMES = { sky:'하늘', peach:'피치', lavender:'라벤더', rose:'로즈' };
+function normalizeTheme(v){
+  if (typeof v !== 'string') return 'sky';
+  var s = v.trim().replace(/^"|"$/g, '');
+  return THEMES.indexOf(s) >= 0 ? s : 'sky';
+}
+function getTheme(){ return normalizeTheme(store.rawGet('yak_theme')); }
+function applyTheme(theme, save){
+  theme = normalizeTheme(theme);
+  document.documentElement.setAttribute('data-theme', theme);
+  if (save) return store.rawSet('yak_theme', theme);
+  return true;
+}
+
+var DEMO_MEDS = [
+  { id:'m1', name:'아침 혈압약', slot:'아침', time:'08:00', timing:'식후 30분', stockDays:5 },
+  { id:'m2', name:'점심 영양제', slot:'점심', time:'12:30', timing:'식사 직후', stockDays:24 },
+  { id:'m3', name:'저녁 당뇨약', slot:'저녁', time:'19:00', timing:'식후 30분', stockDays:14 }
+];
+var SAVE_FAIL_MSG = '저장 공간이 부족해 저장하지 못했어요. 오래된 사진을 정리하거나 기록을 초기화해 주세요.';
+
+function isDemoMode(){ return store.get('yak_demo_active') === true; }
+function demoDismissed(){ return store.get('yak_demo_dismissed') === true; }
+function hasAnyUserData(){
+  if (getMedOrder().length) return true;
+  var h = getHospital();
+  if (h.date || h.clinic || h.memo) return true;
+  var keys = store.keys();
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    if (k.indexOf('yak_med_') === 0 && k !== 'yak_med_order') return true;
+    if (k.indexOf('yak_doses_') === 0 || k.indexOf('yak_vital_') === 0 || k.indexOf('yak_photo_') === 0) return true;
+  }
+  return false;
+}
+function isEmptyState(){ return !isDemoMode() && !hasAnyUserData(); }
+
+/* 이전 버전이 첫 실행 때 몰래 넣던 예시 시드와 똑같은 데이터인지 판별 (지우지 않고 '체험용 예시 데이터' 배너만 띄움) */
+function looksLikeLegacySeed(){
+  var order = getMedOrder();
+  if (order.length !== DEMO_MEDS.length) return false;
+  for (var i = 0; i < DEMO_MEDS.length; i++) {
+    var m = getMed(DEMO_MEDS[i].id);
+    if (!m || m.name !== DEMO_MEDS[i].name || m.createdAt) return false;
+  }
+  var h = getHospital();
+  return h.clinic === 'OO내과';
+}
+
+/* 체험용 예시 데이터: 사용자가 '예시 화면 둘러보기'를 눌렀을 때만 저장함 */
+function loadDemoData(){
+  var t = todayKey();
+  var today = todayDate();
+  var startKey = dateKey(addDays(today, -29));
+  var ok = true;
+  function put(k, v){ if (!store.set(k, v)) ok = false; }
+  put('yak_med_order', DEMO_MEDS.map(function(m){ return m.id; }));
+  DEMO_MEDS.forEach(function(m){
+    put('yak_med_' + m.id, { id:m.id, name:m.name, slot:m.slot, time:m.time, timing:m.timing, stockDays:m.stockDays, stockDate:t, createdAt: startKey });
+  });
+  if (store.rawGet('yak_nickname') === null) put('yak_nickname', '어머니');
+  put('yak_hospital', { date: dateKey(addDays(today, 7)), clinic: 'OO내과', memo: '혈압 확인 · 처방전 받기' });
+  put('yak_summary_note', '아침 약을 꾸준히 챙겨 드림. 가끔 어지러울 때가 있어 혈압 확인 상담이 필요해요.');
+  ['yak_tip_reminder','yak_tip_dnd','yak_tip_battery'].forEach(function(k){
+    if (store.rawGet(k) === null) put(k, false);
+  });
+
+  /* 30-day dose history (mostly taken, a few partial / missed) */
+  var missed = { 6: true };
+  var partial = { 3: ['m1','m2'], 11: ['m1','m3'], 22: ['m2','m3'], 27: ['m1','m2'] };
+  for (var ago = 29; ago >= 0; ago--) {
+    var dk = dateKey(addDays(today, -ago));
+    var key = 'yak_doses_' + dk;
+    if (store.rawGet(key) !== null) continue;
+    var log = {};
+    if (ago === 0) {
+      log = { m1: '08:12' };
+    } else if (missed[ago]) {
+      log = {};
+    } else if (partial[ago]) {
+      partial[ago].forEach(function(id){
+        log[id] = id === 'm2' ? '12:' + pad2(40 + (ago % 9)) : (id === 'm1' ? '08:' + pad2(6 + (ago % 10)) : '18:' + pad2(50 + (ago % 8)));
+      });
+    } else {
+      log = { m1: '08:' + pad2(5 + (ago % 14)), m2: '12:' + pad2(32 + (ago % 18)), m3: '18:' + pad2(48 + (ago % 12)) };
+    }
+    put(key, log);
+  }
+
+  /* demo vitals for the chart */
+  var vit = [
+    { ago:28, sys:138, dia:88, sugar:114 },
+    { ago:26, sys:136, dia:86, sugar:110 },
+    { ago:24, sys:133, dia:85, sugar:108 },
+    { ago:21, sys:135, dia:86, sugar:112 },
+    { ago:19, sys:131, dia:83, sugar:106 },
+    { ago:16, sys:129, dia:82, sugar:104 },
+    { ago:14, sys:132, dia:84, sugar:107 },
+    { ago:12, sys:128, dia:81, sugar:103 },
+    { ago:9,  sys:130, dia:82, sugar:105 },
+    { ago:7,  sys:127, dia:80, sugar:102 },
+    { ago:5,  sys:129, dia:82, sugar:104 },
+    { ago:3,  sys:126, dia:80, sugar:101 },
+    { ago:2,  sys:128, dia:81, sugar:103 },
+    { ago:1,  sys:127, dia:80, sugar:102 }
+  ];
+  vit.forEach(function(v, i){
+    var k = 'yak_vital_v' + (i + 1);
+    put(k, { id:'v' + (i + 1), date: dateKey(addDays(today, -v.ago)), sys:v.sys, dia:v.dia, sugar:v.sugar, at: Date.now() - v.ago * 86400000 });
+  });
+  put('yak_demo_active', true);
+  put('yak_demo_dismissed', false);
+  return ok;
+}
+
+/* ---------------- photo storage helpers ---------------- */
+function photoKeysInfo(){
+  var out = [];
+  store.keys().forEach(function(k){
+    if (k.indexOf('yak_photo_') !== 0) return;
+    var dk = k.slice('yak_photo_'.length, 'yak_photo_'.length + 10);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dk)) out.push({ key: k, date: dk });
+  });
+  return out;
+}
+/* 찍은 날로부터 14일이 지난 사진은 자동 삭제 */
+function pruneOldPhotos(){
+  var tk = todayKey(), removed = 0;
+  photoKeysInfo().forEach(function(p){
+    if (diffDays(tk, p.date) >= 15) { store.remove(p.key); removed++; }
+  });
+  return removed;
+}
+function prunePhotosBeforeToday(){
+  var tk = todayKey(), n = 0;
+  photoKeysInfo().forEach(function(p){ if (p.date < tk) { store.remove(p.key); n++; } });
+  return n;
+}
+
+function wipeAllYakKeys(keepTheme){
+  store.keys().forEach(function(k){
+    if (k.indexOf('yak_') !== 0) return;
+    if (keepTheme && k === 'yak_theme') return;
+    store.remove(k);
+  });
+}
+function startDemo(){
+  var ok = loadDemoData();
+  renderAll();
+  if (!ok) toast(SAVE_FAIL_MSG, 'error');
+  else toast('예시 화면을 불러왔어요. 체험용 예시 데이터예요.');
+}
+function wipeDemo(){
+  wipeAllYakKeys(true);
+  store.set('yak_demo_dismissed', true);
+  renderAll();
+  toast('예시 데이터를 지웠어요. 이제 내 기록을 시작해 보세요.');
+}
+function resetAllRecords(){
+  wipeAllYakKeys(true);
+  store.set('yak_demo_dismissed', true);
+  try {
+    els.vSys.value = ''; els.vDia.value = ''; els.vSugar.value = '';
+    els.vDate.value = todayKey(); els.vErr.hidden = true;
+  } catch(e){}
+  renderAll();
+  toast('모든 기록을 지웠어요. 처음부터 다시 시작할 수 있어요.');
+}
+function initData(){
+  pruneOldPhotos();
+  if (isDemoMode()) return;
+  if (!hasAnyUserData()) return; // 깨끗한 빈 상태 → 온보딩 카드
+  if (looksLikeLegacySeed()) store.set('yak_demo_active', true);
+}
+
+/* ---------------- getters ---------------- */
+function getNickname(){ var v = store.get('yak_nickname'); return (typeof v === 'string' && v.trim()) ? v.trim() : '어머니'; }
+function getHospital(){ var v = store.get('yak_hospital'); return (v && typeof v === 'object') ? v : { date:'', clinic:'', memo:'' }; }
+function getMedOrder(){ var v = store.get('yak_med_order'); return Array.isArray(v) ? v : []; }
+function getMed(id){ var v = store.get('yak_med_' + id); return (v && typeof v === 'object') ? v : null; }
+function getMeds(){
+  return getMedOrder().map(function(id){
+    var m = getMed(id);
+    return m ? Object.assign({ id: id }, m) : null;
+  }).filter(Boolean).sort(function(a, b){
+    return String(a.time || '99:99').localeCompare(String(b.time || '99:99')) || String(a.name || '').localeCompare(String(b.name || ''), 'ko');
+  });
+}
+function getLog(dk){ var v = store.get('yak_doses_' + dk); return (v && typeof v === 'object') ? v : {}; }
+function saveLog(dk, log){ if (Object.keys(log).length === 0) { store.remove('yak_doses_' + dk); return true; } return store.set('yak_doses_' + dk, log); }
+function photoKey(dk, id){ return 'yak_photo_' + dk + '_' + id; }
+
+function stockInfo(med){
+  if (med.stockDays === '' || med.stockDays == null || isNaN(Number(med.stockDays))) return null;
+  var base = med.stockDate || todayKey();
+  var elapsed = Math.max(0, diffDays(todayKey(), base));
+  var days = Math.max(0, Math.round(Number(med.stockDays)) - elapsed);
+  return { days: days };
+}
+function shortMedName(name){
+  var n = String(name || '').trim();
+  var stripped = n.replace(/^(아침|점심|저녁|자기\s*전|취침\s*전)\s+/, '');
+  return stripped || n;
+}
+function getVitals(){
+  var list = [];
+  store.keys().forEach(function(k){
+    if (k.indexOf('yak_vital_') === 0) {
+      var v = store.get(k);
+      if (v && v.id) list.push(v);
+    }
+  });
+  return list.sort(function(a, b){
+    if (a.date !== b.date) return String(a.date).localeCompare(String(b.date));
+    return (a.at || 0) - (b.at || 0);
+  });
+}
+function vitalsStats(){
+  var all = getVitals();
+  var from = dateKey(addDays(todayDate(), -29));
+  var tk = todayKey();
+  var recent = all.filter(function(v){ return v.date >= from && v.date <= tk; });
+  var bps = recent.filter(function(v){ return typeof v.sys === 'number' && typeof v.dia === 'number'; });
+  var sugars = recent.filter(function(v){ return typeof v.sugar === 'number'; });
+  function avg(arr){ return arr.length ? Math.round(arr.reduce(function(a, b){ return a + b; }, 0) / arr.length) : null; }
+  return {
+    avgSys: avg(bps.map(function(v){ return v.sys; })),
+    avgDia: avg(bps.map(function(v){ return v.dia; })),
+    avgSugar: avg(sugars.map(function(v){ return v.sugar; })),
+    bpCount: bps.length,
+    sugarCount: sugars.length,
+    all: all
+  };
+}
+/* 약별 등록일(createdAt). createdAt가 없는 예전 기록은 그 약의 첫 복용 기록 날짜, 없으면 오늘로 본다. */
+function medCreatedMap(meds){
+  var tk = todayKey();
+  var firstDose = {};
+  store.keys().forEach(function(k){
+    if (k.indexOf('yak_doses_') !== 0) return;
+    var dk = k.slice('yak_doses_'.length);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dk)) return;
+    var log = getLog(dk);
+    Object.keys(log).forEach(function(id){
+      if (!firstDose[id] || dk < firstDose[id]) firstDose[id] = dk;
+    });
+  });
+  var map = {};
+  meds.forEach(function(m){
+    var c = m.createdAt;
+    if (!isDateKey(c)) c = firstDose[m.id] || tk;
+    if (c > tk) c = tk;
+    map[m.id] = c;
+  });
+  return map;
+}
+/* 복약률: 약이 등록된 날(createdAt)부터만 집계. 등록 전 날짜는 '기록 전'으로 분모에서 뺀다.
+   오늘은 아직 드시기 전이면 '오늘 예정'으로 분모에서 빼고, 하나라도 드셨으면 집계에 넣는다. */
+function adherenceData(meds){
+  var end = todayDate();
+  var start = addDays(end, -29);
+  var tk = todayKey();
+  var created = medCreatedMap(meds);
+  var cells = [];
+  var sum = 0, denom = 0, fullDays = 0, partialDays = 0, missedDays = 0, pendingDays = 0;
+  for (var i = 0; i < 30; i++) {
+    var d = addDays(start, i);
+    var dk = dateKey(d);
+    var log = getLog(dk);
+    var state = 'before';
+    if (meds.length) {
+      var active = meds.filter(function(m){ return created[m.id] <= dk; });
+      if (active.length) {
+        var taken = active.reduce(function(n, m){ return n + (log[m.id] ? 1 : 0); }, 0);
+        var ratio = taken / active.length;
+        if (dk === tk && taken === 0) {
+          state = 'pending'; pendingDays++;
+        } else {
+          denom += 1; sum += ratio;
+          if (ratio >= 1) { state = 'done'; fullDays++; }
+          else if (ratio > 0) { state = 'partial'; partialDays++; }
+          else { state = 'missed'; missedDays++; }
+        }
+      }
+    }
+    cells.push({ dk: dk, day: d.getDate(), dow: d.getDay(), state: state, isToday: dk === tk });
+  }
+  var anyBeforeToday = meds.some(function(m){ return created[m.id] < tk; });
+  return {
+    cells: cells,
+    pct: denom > 0 ? Math.round(sum / denom * 100) : null,
+    denom: denom, fullDays: fullDays, partialDays: partialDays,
+    missedDays: missedDays, pendingDays: pendingDays,
+    newTodayOnly: meds.length > 0 && !anyBeforeToday,
+    rangeStart: dateKey(start), rangeEnd: tk
+  };
+}
+function adherenceSummaryText(ad){
+  if (ad.pct == null) return ad.newTodayOnly ? '오늘 등록한 약 · 내일부터 복약률이 쌓여요' : '복용 기록이 없어요';
+  var t = ad.denom + '일 중 ' + ad.fullDays + '일 모두 복용';
+  if (ad.partialDays) t += ' · 일부 ' + ad.partialDays + '일';
+  if (ad.missedDays) t += ' · 미복용 ' + ad.missedDays + '일';
+  return t;
+}
+
+/* ---------------- chart ---------------- */
+function chartAriaLabel(kind, entries){
+  var last = entries[entries.length - 1];
+  if (kind === 'bp') return '혈압 변화 그래프. 최근 ' + entries.length + '회 기록, 마지막 ' + last.sys + '/' + last.dia + ' mmHg.';
+  return '공복 혈당 변화 그래프. 최근 ' + entries.length + '회 기록, 마지막 ' + last.sugar + ' mg/dL.';
+}
+function buildChart(kind, entries){
+  var W = 340, H = 172, L = 38, R = 12, T = 12, B = 26;
+  var iw = W - L - R, ih = H - T - B;
+  var vals = [];
+  entries.forEach(function(en){
+    if (kind === 'bp') { vals.push(en.sys, en.dia); } else { vals.push(en.sugar); }
+  });
+  var vmin = Math.min.apply(null, vals), vmax = Math.max.apply(null, vals);
+  if (kind === 'bp') { vmin = Math.floor((vmin - 6) / 10) * 10; vmax = Math.ceil((vmax + 6) / 10) * 10; }
+  else { vmin = Math.floor((vmin - 10) / 10) * 10; vmax = Math.ceil((vmax + 10) / 10) * 10; }
+  if (vmax - vmin < 20) vmax = vmin + 20;
+  var niceSteps = [5, 10, 20, 25, 50, 100];
+  var step = 100;
+  for (var si = 0; si < niceSteps.length; si++) {
+    if (Math.ceil((vmax - vmin) / niceSteps[si]) <= 4) { step = niceSteps[si]; break; }
+  }
+  var tickCount = Math.ceil((vmax - vmin) / step);
+  vmax = vmin + tickCount * step;
+  var n = entries.length;
+  function xAt(i){ return n === 1 ? L + iw / 2 : L + (iw * i / (n - 1)); }
+  function yAt(v){ return T + ih - ((v - vmin) / (vmax - vmin)) * ih; }
+
+  var out = '<svg class="chart-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(chartAriaLabel(kind, entries)) + '">';
+  out += '<defs><linearGradient id="g-bp" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="st-sys" stop-opacity=".18"/><stop offset="100%" class="st-sys" stop-opacity="0"/></linearGradient>';
+  out += '<linearGradient id="g-sugar" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" class="st-sugar" stop-opacity=".18"/><stop offset="100%" class="st-sugar" stop-opacity="0"/></linearGradient></defs>';
+
+  for (var i = 0; i <= tickCount; i++) {
+    var val = vmax - step * i;
+    var yy = T + ih * i / tickCount;
+    out += '<line class="c-grid" x1="' + L + '" y1="' + yy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + yy.toFixed(1) + '"/>';
+    out += '<text class="c-txt" x="' + (L - 7) + '" y="' + (yy + 4).toFixed(1) + '" text-anchor="end">' + val + '</text>';
+  }
+  var idxs = n === 1 ? [0] : (n === 2 ? [0, 1] : [0, Math.floor((n - 1) / 2), n - 1]);
+  var seen = {};
+  idxs.forEach(function(idx){
+    if (seen[idx]) return; seen[idx] = true;
+    var xx = xAt(idx);
+    var anchor = n === 1 ? 'middle' : (idx === 0 ? 'start' : (idx === n - 1 ? 'end' : 'middle'));
+    out += '<text class="c-txt" x="' + xx.toFixed(1) + '" y="' + (H - 7) + '" text-anchor="' + anchor + '">' + esc(fmtDotShort(entries[idx].date)) + '</text>';
+  });
+
+  function drawSeries(getter, cls, withArea){
+    var pts = [];
+    entries.forEach(function(en, i){
+      var v = getter(en);
+      if (typeof v === 'number') pts.push({ x: xAt(i), y: yAt(v) });
+    });
+    if (!pts.length) return '';
+    var s = '';
+    if (pts.length > 1) {
+      var d = 'M' + pts.map(function(p){ return p.x.toFixed(1) + ' ' + p.y.toFixed(1); }).join(' L');
+      if (withArea) {
+        s += '<path class="c-area c-area-' + kind + '" d="' + d + ' L ' + pts[pts.length - 1].x.toFixed(1) + ' ' + (T + ih).toFixed(1) + ' L ' + pts[0].x.toFixed(1) + ' ' + (T + ih).toFixed(1) + ' Z"/>';
+      }
+      s += '<path class="c-line c-' + cls + '" d="' + d + '"/>';
+    }
+    pts.forEach(function(p){
+      s += '<circle class="c-dot c-dot-' + cls + '" cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="' + (pts.length === 1 ? 5 : 3.4) + '"/>';
+    });
+    return s;
+  }
+  if (kind === 'bp') {
+    out += drawSeries(function(en){ return en.dia; }, 'dia', false);
+    out += drawSeries(function(en){ return en.sys; }, 'sys', true);
+  } else {
+    out += drawSeries(function(en){ return en.sugar; }, 'sugar', true);
+  }
+  out += '</svg>';
+  return out;
+}
+
+/* ---------------- text builders ---------------- */
+function buildShareText(){
+  var meds = getMeds();
+  var log = getLog(todayKey());
+  var taken = [], notYet = [];
+  meds.forEach(function(m){
+    if (log[m.id]) taken.push(m.name + '(' + log[m.id] + ')');
+    else notYet.push(m.name);
+  });
+  var text;
+  if (!meds.length) {
+    text = '오늘 등록된 약이 없어요.';
+  } else if (!taken.length) {
+    text = '오늘 아직 드신 약이 없어요.';
+  } else if (!notYet.length) {
+    text = '오늘 약을 모두 드셨어요! (' + taken.join(', ') + ')';
+  } else {
+    text = '오늘 ' + taken.join(', ') + ' 먹었어요! 아직 안 드신 약: ' + notYet.join(', ') + '.';
+  }
+  var hosp = getHospital();
+  if (hosp.date && hosp.date >= todayKey()) {
+    text += ' 다음 병원: ' + fmtKoDateFull(hosp.date) + (hosp.clinic ? ' ' + hosp.clinic : '');
+  }
+  return text;
+}
+function buildSummaryData(){
+  var meds = getMeds();
+  var note = store.get('yak_summary_note');
+  return {
+    meds: meds,
+    ad: adherenceData(meds),
+    st: vitalsStats(),
+    hosp: getHospital(),
+    note: typeof note === 'string' ? note : '',
+    nick: getNickname(),
+    dk: todayKey()
+  };
+}
+function buildSummaryText(d){
+  var lines = [];
+  lines.push('[병원 진료용 요약] ' + d.nick);
+  lines.push('기준일: ' + d.dk + ' · 최근 30일');
+  lines.push('');
+  if (d.ad.pct == null) {
+    lines.push('· 복약률: ' + (d.ad.newTodayOnly ? '오늘 등록한 약 · 내일부터 집계' : '기록 없음'));
+  } else {
+    var parts = ['모두 복용 ' + d.ad.fullDays + '일'];
+    if (d.ad.partialDays) parts.push('일부 복용 ' + d.ad.partialDays + '일');
+    if (d.ad.missedDays) parts.push('미복용 ' + d.ad.missedDays + '일');
+    lines.push('· 복약률: ' + d.ad.pct + '% (' + d.ad.denom + '일 집계: ' + parts.join(', ') + (d.ad.pendingDays ? ', 오늘은 진행 중' : '') + ')');
+  }
+  lines.push('· 평균 혈압: ' + (d.st.avgSys != null ? d.st.avgSys + '/' + d.st.avgDia + ' mmHg (' + d.st.bpCount + '회 측정)' : '기록 없음'));
+  lines.push('· 평균 공복 혈당: ' + (d.st.avgSugar != null ? d.st.avgSugar + ' mg/dL (' + d.st.sugarCount + '회 측정)' : '기록 없음'));
+  lines.push('· 복용 중인 약:');
+  if (d.meds.length) {
+    d.meds.forEach(function(m){
+      var s = stockInfo(m);
+      lines.push('  - ' + m.name + ' · ' + (m.time || '') + (m.timing ? ' · ' + m.timing : '') + (s ? ' · 남은 약 ' + s.days + '일치' : ''));
+    });
+  } else {
+    lines.push('  - 없음');
+  }
+  if (d.hosp.date) {
+    var past = d.hosp.date < d.dk;
+    lines.push('· ' + (past ? '지난 진료' : '다음 병원') + ': ' + fmtKoDateFull(d.hosp.date) + ' ' + (d.hosp.clinic || '') + (d.hosp.memo ? ' — ' + d.hosp.memo : ''));
+  } else {
+    lines.push('· 다음 병원: 예정 없음');
+  }
+  lines.push('· 메모: ' + (d.note || '없음'));
+  lines.push('');
+  lines.push('※ 이 요약지는 복약 기록을 정리한 참고 자료이며 의료 진단·처방·예방·치료를 대체하지 않습니다. 건강 이상 시 반드시 의료진과 상담하세요.');
+  return lines.join('\n');
+}
+
+function copyText(text){
+  // 내장 브라우저 화면에서는 클립보드 API가 동작하지 않을 수 있어요.
+  // execCommand 복사를 먼저 시도하고, 안 되면 화면에 보이는 글을 길게 눌러 복사하도록 안내해요.
+  return Promise.resolve(legacyCopy(text));
+}
+function legacyCopy(text){
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  } catch(e){ return false; }
+}
+
+/* ---------------- elements ---------------- */
+var els = {
+  roleSenior: document.getElementById('roleSenior'),
+  roleChild: document.getElementById('roleChild'),
+  seniorRoot: document.getElementById('seniorRoot'),
+  childRoot: document.getElementById('childRoot'),
+  secProfile: document.getElementById('secProfile'),
+  secTheme: document.getElementById('secTheme'),
+  secStock: document.getElementById('secStock'),
+  secHospital: document.getElementById('secHospital'),
+  secMeds: document.getElementById('secMeds'),
+  secAdherence: document.getElementById('secAdherence'),
+  secTips: document.getElementById('secTips'),
+  secSettings: document.getElementById('secSettings'),
+  demoBarChild: document.getElementById('demoBarChild'),
+  vitalsChartBox: document.getElementById('vitalsChartBox'),
+  vitalsRecent: document.getElementById('vitalsRecent'),
+  vitalForm: document.getElementById('vitalForm'),
+  vDate: document.getElementById('vDate'),
+  vSys: document.getElementById('vSys'),
+  vDia: document.getElementById('vDia'),
+  vSugar: document.getElementById('vSugar'),
+  vErr: document.getElementById('vErr'),
+  modal: document.getElementById('modal'),
+  toast: document.getElementById('toast')
+};
+
+/* ---------------- toast / modal ---------------- */
+var toastTimer = null;
+function toast(msg, kind){
+  var isErr = kind === 'error';
+  els.toast.className = 'toast' + (isErr ? ' err' : '');
+  els.toast.innerHTML = ic(isErr ? 'alert' : 'check') + '<span>' + esc(msg) + '</span>';
+  els.toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ els.toast.classList.remove('show'); }, isErr ? 4200 : 2800);
+}
+function toastSaveFail(){ toast(SAVE_FAIL_MSG, 'error'); }
+
+/* Android 뒤로가기(웹뷰 history back)로도 모달을 닫히게 history 항목 1개를 모달 동안 유지 */
+var modalHist = 0;
+var suppressPop = false;
+function releaseModalHistory(){
+  if (modalHist > 0) {
+    modalHist = 0; suppressPop = true;
+    try { history.back(); } catch(e){ suppressPop = false; }
+  }
+}
+function openModal(inner){
+  els.modal.innerHTML = '<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">' + inner + '</div>';
+  els.modal.hidden = false;
+  document.documentElement.classList.add('modal-open');
+  if (modalHist === 0) {
+    try { history.pushState({ yakModal: 1 }, ''); modalHist = 1; } catch(e){ modalHist = 0; }
+  }
+  requestAnimationFrame(function(){
+    var target = els.modal.querySelector('[autofocus], input:not([type=hidden]), textarea, select, button');
+    if (target) { try { target.focus({ preventScroll: true }); } catch(e){} }
+  });
+}
+function closeModal(keepHistory){
+  els.modal.hidden = true;
+  els.modal.innerHTML = '';
+  document.documentElement.classList.remove('modal-open');
+  if (!keepHistory) releaseModalHistory();
+}
+if (window.addEventListener) {
+  window.addEventListener('popstate', function(){
+    if (suppressPop) { suppressPop = false; return; }
+    if (!els.modal.hidden) { closeModal(true); modalHist = 0; }
+    else if (modalHist > 0) { modalHist = 0; }
+  });
+}
+function showErr(el, msg){ el.textContent = msg; el.hidden = false; }
+function sheetHead(title){
+  return '<div class="sheet-head"><h3 id="mTitle">' + esc(title) + '</h3><button type="button" class="icon-btn" data-close aria-label="닫기">' + ic('close') + '</button></div>';
+}
+function confirmModal(opts){
+  openModal(
+    sheetHead(opts.title) +
+    '<div class="sheet-body"><p class="confirm-msg">' + opts.html + '</p></div>' +
+    '<div class="sheet-foot"><button type="button" class="btn ghost" data-close>' + esc(opts.cancel) + '</button>' +
+    '<button type="button" class="btn ' + (opts.tone || 'primary') + '" id="mConfirm">' + esc(opts.confirm) + '</button></div>'
+  );
+  document.getElementById('mConfirm').addEventListener('click', function(){
+    closeModal(true);
+    opts.onConfirm();
+    if (els.modal.hidden) releaseModalHistory(); // 확인 후 새 모달이 안 열렸으면 history 항목 정리
+  });
+}
+
+/* ---------------- senior render ---------------- */
+function hospPast(h){ return !!(h && h.date && h.date < todayKey()); }
+function hospDdayHtml(dk){
+  var dd = diffDays(dk, todayKey());
+  var txt, cls = '';
+  if (dd === 0) { txt = '오늘'; cls = ' soon'; }
+  else if (dd > 0) { txt = 'D-' + dd; if (dd <= 3) cls = ' soon'; }
+  else { txt = '지난 진료'; cls = ' soon'; }
+  return '<span class="hosp-dday' + cls + '">' + txt + '</span>';
+}
+function demoBarHtml(){
+  return '<div class="demo-bar" role="status">' +
+    '<div class="demo-bar-text">' + ic('info') + '<span><b>체험용 예시 데이터</b>로 보여 드리는 화면이에요. 실제 기록이 아니에요.</span></div>' +
+    '<button type="button" class="btn sm" data-action="demo-wipe" data-act="demo-wipe">' + ic('trash') + '예시 지우고 내 기록 시작하기</button>' +
+  '</div>';
+}
+function onboardingHtml(){
+  return '<section class="onboard">' +
+    '<span class="onboard-ic" aria-hidden="true">' + ic('heart') + '</span>' +
+    '<h2 class="onboard-title">어서 오세요!</h2>' +
+    '<p class="onboard-lead">아직 등록된 약이 없어요.<br>첫 약을 등록하면 오늘 드신 약을 큰 버튼으로 쉽게 기록할 수 있어요.</p>' +
+    '<ul class="onboard-steps">' +
+      '<li>' + ic('check') + '<span>큰 글씨 버튼 한 번으로 오늘 복용 기록</span></li>' +
+      '<li>' + ic('check') + '<span>자녀 화면에서 30일 복약률·혈압·혈당·병원 일정 확인</span></li>' +
+      '<li>' + ic('check') + '<span>광고 없음 · 기록은 이 기기 안에만 저장</span></li>' +
+    '</ul>' +
+    '<div class="onboard-actions">' +
+      '<button type="button" class="btn primary full" data-action="onboard-add">' + ic('plus') + '첫 약 등록하기</button>' +
+      '<button type="button" class="btn ghost full" data-action="onboard-demo">예시 화면 둘러보기</button>' +
+    '</div>' +
+    '<p class="onboard-note">예시 화면은 <b>체험용 예시 데이터</b>로 보여 드려요. 실제 기록과 섞이지 않고, 한 번에 지울 수 있어요.</p>' +
+  '</section>';
+}
+function renderDoseCard(m, log){
+  var dk = todayKey();
+  var t = log[m.id];
+  var done = !!t;
+  var photo = store.rawGet(photoKey(dk, m.id));
+  var slot = m.slot || '오늘';
+  var name = esc(m.name || '약');
+  var meta = esc(m.time || '') + (m.timing ? ' · ' + esc(m.timing) : '');
+  var card = '<article class="dose' + (done ? ' done' : '') + '" data-id="' + esc(m.id) + '">';
+  if (done) {
+    card += '<div class="dose-done">' +
+      '<div class="done-top">' +
+        '<span class="done-badge" aria-hidden="true">' + ic('check') + '</span>' +
+        '<div class="done-text">' +
+          '<div class="done-title">오늘 ' + esc(slot) + ' 약 완료! ' + esc(t) + '</div>' +
+          '<div class="done-sub">' + name + ' · ' + meta + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="undo-btn" data-action="undo">실수로 눌렀어요</button>' +
+    '</div>';
+  } else {
+    card += '<button type="button" class="dose-main" data-action="take" aria-label="' + name + ' ' + esc(m.time || '') + ' 먹었어요 기록">' +
+      '<span class="dose-text">' +
+        '<span class="dose-name">' + name + '</span>' +
+        '<span class="dose-meta">' + meta + '</span>' +
+      '</span>' +
+      '<span class="dose-go" aria-hidden="true">' +
+        '<span class="dose-ring">' + ic('check') + '</span>' +
+        '<span class="dose-go-label">먹었어요</span>' +
+      '</span>' +
+    '</button>';
+  }
+  card += '<div class="dose-photo">';
+  if (photo) {
+    card += '<div class="photo-has">' +
+      '<button type="button" class="thumb-btn" data-action="photo-view" aria-label="빈 약통 사진 크게 보기"><img src="' + photo + '" alt="빈 약통 사진"></button>' +
+      '<span class="photo-note">사진 남김</span>' +
+      '<button type="button" class="photo-btn slim" data-action="photo-pick">' + ic('camera') + '다시 찍기</button>' +
+      '<button type="button" class="photo-x" data-action="photo-del" aria-label="약통 사진 지우기">' + ic('close') + '</button>' +
+    '</div>';
+  } else {
+    card += '<button type="button" class="photo-btn" data-action="photo-pick">' + ic('camera') +
+      '<span>빈 약통 사진 찍어 남기기</span><span class="opt">선택</span></button>';
+  }
+  card += '<input type="file" accept="image/*" capture="environment" class="file-in" data-photo-for="' + esc(m.id) + '" tabindex="-1" aria-hidden="true">';
+  card += '</div></article>';
+  return card;
+}
+function renderSenior(){
+  var meds = getMeds();
+  var dk = todayKey();
+  var log = getLog(dk);
+  var total = meds.length;
+  var takenCount = meds.filter(function(m){ return !!log[m.id]; }).length;
+  var allDone = total > 0 && takenCount === total;
+  var nickname = getNickname();
+  var hosp = getHospital();
+  var html = '';
+
+  if (isDemoMode()) html += demoBarHtml();
+
+  html += '<section class="greet">' +
+    '<div class="greet-top"><p class="greet-date">' + esc(fmtKoDate(todayDate())) + '</p>' +
+    (isEmptyState() ? '' : '<span class="greet-nick">' + esc(nickname) + '</span>') + '</div>' +
+    '<h1 class="greet-title">오늘도 건강하세요!</h1>' +
+  '</section>';
+
+  if (isEmptyState()) {
+    html += onboardingHtml();
+    els.seniorRoot.innerHTML = html;
+    return;
+  }
+
+  if (allDone) {
+    html += '<section class="hero hero-done" aria-live="polite">' +
+      '<span class="hero-check" aria-hidden="true">' + ic('check') + '</span>' +
+      '<div><div class="hero-title">오늘 약을 모두 드셨어요!</div>' +
+      '<div class="hero-sub">' + esc(nickname) + ' 오늘도 잘 챙기셨어요.</div></div>' +
+    '</section>';
+  } else if (total === 0) {
+    html += '<section class="hero"><div class="hero-title">오늘 드실 약이 없어요</div>' +
+      '<div class="hero-sub">자녀 화면에서 약을 추가해 주세요.</div></section>';
+  } else {
+    var remaining = total - takenCount;
+    var pct = Math.round(takenCount / total * 100);
+    var msg = takenCount === 0 ? '첫 약을 챙겨 드세요' : (remaining === 1 ? '한 개만 남았어요' : '남은 약 ' + remaining + '개');
+    html += '<section class="hero">' +
+      '<div class="hero-row">' +
+        '<div><div class="hero-label">오늘 드실 약</div>' +
+        '<div class="hero-figure">' + takenCount + '<span class="hero-of"> / ' + total + '개</span></div></div>' +
+        '<div class="hero-msg">' + msg + '</div>' +
+      '</div>' +
+      '<div class="hero-bar" role="img" aria-label="오늘 복약 ' + takenCount + '개 중 ' + total + '개"><span style="width:' + pct + '%"></span></div>' +
+    '</section>';
+  }
+
+  if (meds.length) {
+    html += '<section class="dose-list" aria-label="오늘 드실 약 목록">';
+    meds.forEach(function(m){ html += renderDoseCard(m, log); });
+    html += '</section>';
+  }
+
+  if (hosp.date) {
+    var past = hospPast(hosp);
+    html += '<section class="hosp-card">' +
+      '<div class="hosp-head"><span class="hosp-label">' + ic('calendar') + (past ? '병원 일정' : '다음 병원') + '</span>' + (past ? '<span class="hosp-dday soon">지난 진료</span>' : hospDdayHtml(hosp.date)) + '</div>' +
+      '<div class="hosp-date">' + esc(fmtKoDateFull(hosp.date)) + '</div>' +
+      '<div class="hosp-clinic">' + esc(hosp.clinic || '병원') + '</div>' +
+      (hosp.memo ? '<div class="hosp-memo">' + esc(hosp.memo) + '</div>' : '') +
+    '</section>';
+  } else {
+    html += '<section class="hosp-card"><div class="hosp-label">' + ic('calendar') + '다음 병원</div>' +
+      '<div class="hosp-empty">아직 잡힌 병원 일정이 없어요.</div></section>';
+  }
+
+  html += '<button type="button" class="share-btn" data-action="share">' + ic('send') + '<span>가족에게 안심 톡 보내기</span></button>' +
+    '<p class="share-hint">오늘 복약 소식을 복사해서 가족 대화방에 붙여넣어 보내요.</p>';
+
+  els.seniorRoot.innerHTML = html;
+}
+
+/* ---------------- child renders ---------------- */
+function renderProfile(){
+  var meds = getMeds();
+  var log = getLog(todayKey());
+  var taken = meds.filter(function(m){ return !!log[m.id]; }).length;
+  var ad = adherenceData(meds);
+  var tail = ad.pct != null ? ' · 최근 30일 ' + ad.pct + '%' : (ad.newTodayOnly ? ' · 내일부터 복약률이 쌓여요' : '');
+  var sub = meds.length ? ('오늘 복약 ' + taken + '/' + meds.length + tail) : '등록된 약이 없어요';
+  els.secProfile.innerHTML =
+    '<div class="card profile-card">' +
+      '<div class="profile-main">' +
+        '<div class="profile-name">' + esc(getNickname()) + '</div>' +
+        '<div class="profile-sub">' + esc(sub) + '</div>' +
+      '</div>' +
+      '<button type="button" class="btn sm" data-act="edit-nick">' + ic('edit') + '이름 수정</button>' +
+    '</div>' +
+    '<p class="mode-note">여기서 바꾼 내용은 어르신 화면에 바로 반영돼요.</p>' +
+    '<p class="stage1-inline">1단계: 화면 복용 체크 &amp; 기록 (OS 자동 알림은 2단계 업데이트 예정)</p>';
+}
+function renderStock(){
+  var meds = getMeds();
+  if (!meds.length) { els.secStock.innerHTML = ''; els.secStock.hidden = true; return; }
+  var low = [];
+  meds.forEach(function(m){
+    var s = stockInfo(m);
+    if (s && s.days <= 7) low.push({ m: m, days: s.days });
+  });
+  els.secStock.hidden = false;
+  if (low.length) {
+    els.secStock.innerHTML =
+      '<div class="card stock-alert" role="status">' +
+        '<div class="stock-head">' + ic('alert') + '<span>약이 얼마 안 남았어요</span></div>' +
+        low.map(function(x){
+          return '<p class="stock-line"><b>' + esc(shortMedName(x.m.name)) + '</b> ' +
+            (x.days > 0 ? x.days + '일치 남음' : '다 드셨어요') + ' — 병원 예약 챙기세요!</p>';
+        }).join('') +
+      '</div>';
+  } else {
+    els.secStock.innerHTML = '<div class="card stock-ok">' + ic('check') + '<span>복용 중인 약 재고가 모두 넉넉해요.</span></div>';
+  }
+}
+function renderHospital(){
+  var hosp = getHospital();
+  var past = hospPast(hosp);
+  els.secHospital.innerHTML =
+    '<section class="card">' +
+      '<div class="sec-head"><h2>병원 일정</h2>' +
+        '<button type="button" class="btn sm" data-act="edit-hosp">' + ic('edit') + '수정</button></div>' +
+      (hosp.date
+        ? '<div class="hosp-head"><span class="hosp-label">' + ic('calendar') + (past ? '지난 진료' : '다음 병원') + '</span>' + (past ? '<span class="hosp-dday soon">지난 진료</span>' : hospDdayHtml(hosp.date)) + '</div>' +
+          '<div class="hosp-date">' + esc(fmtKoDateFull(hosp.date)) + '</div>' +
+          '<div class="hosp-clinic">' + esc(hosp.clinic || '병원') + '</div>' +
+          (hosp.memo ? '<div class="hosp-memo">' + esc(hosp.memo) + '</div>' : '') +
+          (past ? '<p class="hosp-past-note">지난 일정이에요. 새 일정을 적거나 아래에서 지울 수 있어요.</p>' : '') +
+          '<button type="button" class="btn sm hosp-del" data-act="del-hosp">' + ic('trash') + '일정 지우기</button>'
+        : '<div class="hosp-empty">아직 등록된 병원 일정이 없어요. 수정을 눌러 다음 진료를 적어 주세요.</div>') +
+    '</section>';
+}
+function renderMeds(){
+  var meds = getMeds();
+  var rows = meds.map(function(m){
+    var s = stockInfo(m);
+    var lowCls = s && s.days <= 7 ? ' warn' : '';
+    var stockTxt = s ? (s.days > 0 ? '남은 약 ' + s.days + '일치' : '남은 약 0일치 · 다 드셨어요') : '';
+    return '<li class="med-row">' +
+      '<div class="med-info">' +
+        '<div class="med-name">' + esc(m.name) + '</div>' +
+        '<div class="med-meta">' + esc(m.slot || '') + ' · ' + esc(m.time || '') + (m.timing ? ' · ' + esc(m.timing) : '') + '</div>' +
+        (s ? '<div class="med-stock' + lowCls + '">' + stockTxt + '</div>' : '') +
+      '</div>' +
+      '<div class="med-actions">' +
+        '<button type="button" class="icon-btn" data-act="edit-med" data-id="' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 수정">' + ic('edit') + '</button>' +
+        '<button type="button" class="icon-btn danger" data-act="del-med" data-id="' + esc(m.id) + '" aria-label="' + esc(m.name) + ' 삭제">' + ic('trash') + '</button>' +
+      '</div>' +
+    '</li>';
+  }).join('');
+  els.secMeds.innerHTML =
+    '<section class="card">' +
+      '<div class="sec-head"><h2>복용 중인 약</h2><button type="button" class="btn sm primary-soft" data-act="add-med">' + ic('plus') + '약 추가</button></div>' +
+      (meds.length ? '<ul class="med-list">' + rows + '</ul>' : '<p class="empty-note">아직 등록된 약이 없어요. 약 추가로 어르신께 드실 약을 등록해 주세요.</p>') +
+    '</section>';
+}
+function stateKo(s){
+  return s === 'done' ? '완료' : (s === 'partial' ? '일부 복용' : (s === 'missed' ? '미복용' : (s === 'pending' ? '오늘 예정' : '기록 없음')));
+}
+function renderAdherence(){
+  var meds = getMeds();
+  var ad = adherenceData(meds);
+  var pctTxt = ad.pct == null ? '—' : ad.pct + '<span class="unit">%</span>';
+  var firstDow = parseKey(ad.rangeStart).getDay();
+  var grid = '';
+  for (var i = 0; i < firstDow; i++) grid += '<span class="cal-cell blank" aria-hidden="true"></span>';
+  ad.cells.forEach(function(c){
+    grid += '<span class="cal-cell ' + c.state + (c.isToday ? ' today' : '') + '" title="' + esc(c.dk + ' ' + stateKo(c.state)) + '"><span class="cal-num">' + c.day + '</span><span class="cal-dot"></span></span>';
+  });
+  var range = fmtDotShort(ad.rangeStart) + ' – ' + fmtDotShort(ad.rangeEnd);
+  var subCls = ad.pct == null ? ' adh-sub adh-note' : ' adh-sub';
+  els.secAdherence.innerHTML =
+    '<section class="card">' +
+      '<div class="sec-head"><h2>최근 30일 복약률</h2><span class="sec-range">' + range + '</span></div>' +
+      '<div class="adh-top">' +
+        '<div class="adh-pct">' + pctTxt + '</div>' +
+        '<div class="' + subCls + '">' + esc(adherenceSummaryText(ad)) + '</div>' +
+      '</div>' +
+      '<div class="cal-head">' + KO_DAYS.map(function(d){ return '<span>' + d + '</span>'; }).join('') + '</div>' +
+      '<div class="cal-grid">' + grid + '</div>' +
+      '<div class="cal-legend">' +
+        '<span><i class="lg done"></i>완료</span>' +
+        '<span><i class="lg partial"></i>일부</span>' +
+        '<span><i class="lg missed"></i>미복용</span>' +
+        '<span><i class="lg pending"></i>오늘</span>' +
+        '<span><i class="lg before"></i>기록 전</span>' +
+      '</div>' +
+    '</section>';
+}
+function renderVitals(){
+  var st = vitalsStats();
+  var all = st.all;
+  var bpEntries = all.filter(function(v){ return typeof v.sys === 'number' && typeof v.dia === 'number'; }).slice(-14);
+  var sugarEntries = all.filter(function(v){ return typeof v.sugar === 'number'; }).slice(-14);
+  var lastBp = bpEntries[bpEntries.length - 1];
+  var lastSugar = sugarEntries[sugarEntries.length - 1];
+  var html = '';
+  html += '<div class="chart-block">' +
+    '<div class="chart-head">' +
+      '<div class="chart-title">혈압 <span class="chart-latest">' + (lastBp ? lastBp.sys + '/' + lastBp.dia : '—') + '<small> mmHg</small></span></div>' +
+      '<div class="chart-legend"><span><i class="lgi-sys"></i>수축기</span><span><i class="lgi-dia"></i>이완기</span></div>' +
+    '</div>' +
+    (bpEntries.length ? buildChart('bp', bpEntries) : '<div class="chart-empty">아직 혈압 기록이 없어요. 아래에서 첫 수치를 기록해 보세요.</div>') +
+  '</div>';
+  html += '<div class="chart-block">' +
+    '<div class="chart-head">' +
+      '<div class="chart-title">공복 혈당 <span class="chart-latest">' + (lastSugar ? lastSugar.sugar : '—') + '<small> mg/dL</small></span></div>' +
+    '</div>' +
+    (sugarEntries.length ? buildChart('sugar', sugarEntries) : '<div class="chart-empty">아직 혈당 기록이 없어요. 아래에서 첫 수치를 기록해 보세요.</div>') +
+  '</div>';
+  els.vitalsChartBox.innerHTML = html;
+
+  var rec = all.slice().reverse().slice(0, 5);
+  els.vitalsRecent.innerHTML = rec.length
+    ? '<div class="vrec"><div class="vrec-title">최근 기록</div>' + rec.map(function(v){
+        var parts = [];
+        if (typeof v.sys === 'number' && typeof v.dia === 'number') parts.push('혈압 ' + v.sys + '/' + v.dia);
+        if (typeof v.sugar === 'number') parts.push('혈당 ' + v.sugar);
+        return '<div class="vrow">' +
+          '<span class="vdate">' + esc(fmtDotShort(v.date)) + '</span>' +
+          '<span class="vvals">' + esc(parts.join(' · ')) + '</span>' +
+          '<button type="button" class="icon-btn" data-act="del-vital" data-id="' + esc(v.id) + '" aria-label="' + esc(v.date) + ' 기록 삭제">' + ic('trash') + '</button>' +
+        '</div>';
+      }).join('') + '</div>'
+    : '';
+}
+function renderTips(){
+  var items = [
+    { key:'yak_tip_reminder', title:'알림 권한 허용', desc:'2단계 자동 알림이 열리면 설정 > 앱 > 약드셨어요? > 알림 허용으로 바꿔 주세요.', icon:'bell' },
+    { key:'yak_tip_dnd', title:'방해금지 예외', desc:'방해금지 모드에서도 약드셨어요? 알림이 오도록 예외에 넣어 주세요.', icon:'moon' },
+    { key:'yak_tip_battery', title:'배터리 최적화 해제', desc:'배터리 절약 설정에서 약드셨어요?를 최적화 예외로 지정해 주세요.', icon:'battery' }
+  ];
+  var checkedCount = items.filter(function(it){ return store.get(it.key) === true; }).length;
+  els.secTips.innerHTML =
+    '<section class="card tips-card">' +
+      '<div class="sec-head"><h2>2단계 자동 알림 준비 점검</h2><span class="tag">' + checkedCount + '/3 확인</span></div>' +
+      '<div class="stage1-banner">' + ic('info') + '<span>1단계: 화면 복용 체크 &amp; 기록 (OS 자동 알림은 2단계 업데이트 예정)</span></div>' +
+      '<p class="tips-lead">지금 1단계에서는 휴대폰 알림이 울리지 않아요. 기기에 설정해 둔 알람 시계를 함께 써 주세요. 아래 3가지는 2단계 업데이트에서 자동 알림이 열렸을 때 ' + esc(getNickname()) + ' 폰에서 확인할 항목이에요.</p>' +
+      '<div class="tip-list">' +
+        items.map(function(it){
+          var on = store.get(it.key) === true;
+          return '<label class="tip-item' + (on ? ' on' : '') + '">' +
+            '<input type="checkbox" data-tip="' + it.key + '"' + (on ? ' checked' : '') + '>' +
+            '<span class="tip-check" aria-hidden="true">' + ic('check') + '</span>' +
+            '<span class="tip-body">' +
+              '<span class="tip-title">' + ic(it.icon) + esc(it.title) + '</span>' +
+              '<span class="tip-desc">' + esc(it.desc) + '</span>' +
+            '</span>' +
+          '</label>';
+        }).join('') +
+      '</div>' +
+      '<div class="stage2">' + ic('info') +
+        '<div>' +
+          '<p class="stage2-title">2단계 업데이트에서 열리는 것</p>' +
+          '<p class="stage2-desc">가족이 보낸 알림이 어르신 폰에 자동으로 울리고, 무음·배터리 절약으로 알림이 꺼진 상태를 감지해 알려 드려요. 1단계는 어르신 화면에서 직접 기록하고 가족에게 안심 톡을 보내는 방식이에요.</p>' +
+        '</div>' +
+      '</div>' +
+    '</section>';
+}
+function renderSettings(){
+  var photos = photoKeysInfo();
+  var oldPhotos = photos.filter(function(p){ return p.date < todayKey(); }).length;
+  els.secSettings.innerHTML =
+    '<section class="card set-card">' +
+      '<div class="sec-head"><h2>설정 · 안내</h2></div>' +
+      '<div class="set-block">' +
+        '<p class="set-title">빈 약통 사진</p>' +
+        '<p class="set-desc">보관 중인 사진 ' + photos.length + '장 · 찍은 날로부터 14일이 지나면 자동으로 지워져요.' + (oldPhotos ? ' (오늘 이전 사진 ' + oldPhotos + '장)' : '') + '</p>' +
+        (photos.length ? '<button type="button" class="btn ghost sm" data-act="prune-photos">' + ic('trash') + '오래된 사진 정리</button>' : '') +
+      '</div>' +
+      '<div class="set-block">' +
+        '<p class="set-title">개인정보처리방침</p>' +
+        '<p class="set-desc">이 앱은 기록을 기기 안에만 저장하며 서버로 보내지 않아요.</p>' +
+        '<button type="button" class="btn ghost sm" data-act="open-policy">' + ic('info') + '개인정보처리방침 보기</button>' +
+      '</div>' +
+      '<div class="set-block">' +
+        '<p class="set-title">기록 전체 초기화</p>' +
+        '<p class="set-desc">약·복약 기록·혈압·혈당·병원 일정·사진을 모두 지워요. 두 번 확인 후 지워지며 되돌릴 수 없어요.</p>' +
+        '<button type="button" class="btn danger-ghost sm" data-act="reset-all">' + ic('trash') + '기록 전체 초기화</button>' +
+      '</div>' +
+    '</section>';
+}
+function renderTheme(){
+  var cur = getTheme();
+  var opts = THEMES.map(function(t){
+    var on = t === cur;
+    return '<button type="button" class="theme-opt' + (on ? ' on' : '') + '" data-act="theme" data-theme="' + t + '" role="radio" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + THEME_NAMES[t] + ' 테마">' +
+      '<span class="theme-swatch" aria-hidden="true"><span class="theme-tick">' + ic('check') + '</span></span>' +
+      '<span class="theme-name">' + THEME_NAMES[t] + '</span>' +
+    '</button>';
+  }).join('');
+  els.secTheme.innerHTML =
+    '<section class="card theme-card">' +
+      '<div class="sec-head"><h2>화면 테마</h2><span class="tag">' + THEME_NAMES[cur] + '</span></div>' +
+      '<p class="theme-lead">눈이 편한 색으로 골라 주세요. 어르신 화면과 자녀 화면에 바로 바뀌어요.</p>' +
+      '<div class="theme-grid" role="radiogroup" aria-label="화면 테마 선택">' + opts + '</div>' +
+    '</section>';
+}
+function renderChild(){
+  els.demoBarChild.innerHTML = isDemoMode() ? demoBarHtml() : '';
+  renderProfile(); renderTheme(); renderStock(); renderHospital(); renderMeds(); renderAdherence(); renderVitals(); renderTips(); renderSettings();
+}
+function renderAll(){ renderSenior(); renderChild(); }
+
+/* ---------------- role ---------------- */
+var currentRole = 'senior';
+try { if (sessionStorage.getItem('yak_role') === 'child') currentRole = 'child'; } catch(e){}
+function setRole(role, save){
+  currentRole = role;
+  if (save !== false) { try { sessionStorage.setItem('yak_role', role); } catch(e){} }
+  var senior = role === 'senior';
+  document.body.classList.toggle('role-child', !senior);
+  document.body.classList.toggle('role-senior', senior);
+  els.seniorRoot.hidden = !senior;
+  els.childRoot.hidden = senior;
+  els.roleSenior.classList.toggle('on', senior);
+  els.roleSenior.setAttribute('aria-selected', senior ? 'true' : 'false');
+  els.roleChild.classList.toggle('on', !senior);
+  els.roleChild.setAttribute('aria-selected', !senior ? 'true' : 'false');
+  if (senior) renderSenior(); else renderChild();
+  try { window.scrollTo(0, 0); } catch(e){}
+}
+
+/* ---------------- senior actions ---------------- */
+function takeDose(id){
+  var dk = todayKey();
+  var log = getLog(dk);
+  if (log[id]) return; // double-dose lock
+  var med = getMed(id);
+  if (!med) return;
+  log[id] = nowHM();
+  if (!saveLog(dk, log)) { toastSaveFail(); return; }
+  renderSenior();
+  var meds = getMeds();
+  var taken = meds.filter(function(m){ return !!log[m.id]; }).length;
+  if (meds.length && taken === meds.length) toast('오늘 약을 모두 드셨어요! 정말 잘하셨어요.');
+  else toast('오늘 ' + (med.slot || '') + ' 약을 기록했어요.');
+}
+function askUndo(id){
+  var med = getMed(id);
+  if (!med) return;
+  confirmModal({
+    title: '되돌릴까요?',
+    html: '<b>' + esc(med.name) + '</b>' + josa(med.name, '을') + ' 오늘 먹지 않은 것으로 되돌려요.<br>남긴 약통 사진이 있으면 사진도 함께 지워져요.',
+    cancel: '그대로 둘게요',
+    confirm: '되돌리기',
+    tone: 'primary',
+    onConfirm: function(){
+      var dk = todayKey();
+      var log = getLog(dk);
+      delete log[id];
+      if (!saveLog(dk, log)) { toastSaveFail(); return; }
+      store.remove(photoKey(dk, id));
+      renderSenior();
+      toast('되돌렸어요. 드셨으면 다시 눌러 주세요.');
+    }
+  });
+}
+function compressPhoto(file){
+  return new Promise(function(resolve, reject){
+    if (!file || !/^image\//.test(file.type)) { reject(new Error('type')); return; }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try { URL.revokeObjectURL(url); } catch(e){}
+      try {
+        var maxDim = 320;
+        var dataUrl = '';
+        var iw = img.naturalWidth || img.width;
+        var ih = img.naturalHeight || img.height;
+        for (var attempt = 0; attempt < 6; attempt++) {
+          var scale = Math.min(1, maxDim / Math.max(iw, ih));
+          var w = Math.max(1, Math.round(iw * scale));
+          var h = Math.max(1, Math.round(ih * scale));
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var q = 0.72;
+          dataUrl = c.toDataURL('image/jpeg', q);
+          while (dataUrl.length > 52000 && q > 0.3) {
+            q -= 0.1;
+            dataUrl = c.toDataURL('image/jpeg', q);
+          }
+          if (dataUrl.length <= 52000) break;
+          maxDim = Math.round(maxDim * 0.78);
+        }
+        if (!dataUrl || dataUrl.length > 52000) { reject(new Error('size')); return; }
+        resolve(dataUrl);
+      } catch (err) { reject(err); }
+    };
+    img.onerror = function(){ try { URL.revokeObjectURL(url); } catch(e){} reject(new Error('decode')); };
+    img.src = url;
+  });
+}
+function handlePhotoFile(id, file){
+  compressPhoto(file).then(function(dataUrl){
+    var key = photoKey(todayKey(), id);
+    if (!store.rawSet(key, dataUrl)) { toast('사진을 저장할 공간이 부족해요. 설정에서 오래된 사진을 정리해 주세요.', 'error'); return; }
+    renderSenior();
+    toast('빈 약통 사진을 남겼어요.');
+  }, function(){
+    toast('사진을 불러오지 못했어요. 다른 사진으로 다시 시도해 주세요.', 'error');
+  });
+}
+function openPhotoModal(id){
+  var photo = store.rawGet(photoKey(todayKey(), id));
+  if (!photo) return;
+  var med = getMed(id);
+  openModal(
+    sheetHead('빈 약통 사진') +
+    '<div class="sheet-body"><p class="photo-cap">' + esc(med ? med.name : '약') + ' · 오늘 ' + esc(fmtKoDate(todayDate())) + '</p>' +
+    '<img class="photo-full" src="' + photo + '" alt="빈 약통 사진"></div>' +
+    '<div class="sheet-foot"><button type="button" class="btn ghost" data-close>닫기</button>' +
+    '<button type="button" class="btn danger" id="mDelPhoto">사진 지우기</button></div>'
+  );
+  document.getElementById('mDelPhoto').addEventListener('click', function(){ closeModal(true); askDeletePhoto(id); });
+}
+function askDeletePhoto(id){
+  confirmModal({
+    title: '약통 사진을 지울까요?',
+    html: '오늘 남긴 빈 약통 사진을 지워요. 복약 완료 기록은 그대로 남아요.',
+    cancel: '취소',
+    confirm: '지우기',
+    tone: 'danger',
+    onConfirm: function(){ store.remove(photoKey(todayKey(), id)); renderSenior(); toast('약통 사진을 지웠어요.'); }
+  });
+}
+function openCopyModal(title, text, intro){
+  openModal(
+    sheetHead(title) +
+    '<div class="sheet-body">' +
+      '<p class="confirm-msg" id="copyIntro">' + esc(intro) + '</p>' +
+      '<div class="copy-text" id="copyArea" tabindex="0">' + esc(text) + '</div>' +
+    '</div>' +
+    '<div class="sheet-foot"><button type="button" class="btn ghost" data-close>닫기</button>' +
+    '<button type="button" class="btn primary" id="mTryCopy">' + ic('copy') + '복사하기</button></div>'
+  );
+  document.getElementById('mTryCopy').addEventListener('click', function(){
+    copyText(text).then(function(ok){
+      var intro = document.getElementById('copyIntro');
+      if (ok) {
+        if (intro) intro.textContent = '복사했어요! 가족 대화방에 붙여넣어 보내세요.';
+        toast('복사됐어요! 가족 대화방에 붙여넣어 보내세요.');
+      } else {
+        if (intro) intro.textContent = '자동 복사가 되지 않아요. 위 글을 길게 눌러 복사를 눌러 주세요.';
+        toast('글을 길게 눌러 복사해 주세요.');
+      }
+    });
+  });
+}
+function handleShare(){
+  var text = buildShareText();
+  copyText(text).then(function(ok){
+    openCopyModal(
+      '가족에게 보낼 안심 톡',
+      text,
+      ok ? '안심 톡을 복사했어요! 가족 대화방에 붙여넣어 보내세요.' : '아래 글을 길게 눌러 복사한 뒤 가족 대화방에 붙여넣어 보내세요.'
+    );
+    toast(ok ? '안심 톡을 복사했어요. 가족 대화방에 붙여넣어 보내세요!' : '보낼 내용을 준비했어요. 글을 길게 눌러 복사해 주세요.');
+  });
+}
+
+/* ---------------- child actions ---------------- */
+function openNickModal(){
+  openModal(
+    sheetHead('이름 수정') +
+    '<div class="sheet-body">' +
+      '<label class="field"><span>어르신을 부르는 이름</span><input type="text" id="fNick" maxlength="12" placeholder="예: 어머니" value="' + esc(getNickname()) + '" autocomplete="off"><small class="field-hint">어르신 화면 인사말과 병원 요약지에 쓰여요.</small></label>' +
+      '<p class="form-err" id="mErr" hidden></p>' +
+    '</div>' +
+    '<div class="sheet-foot"><button type="button" class="btn ghost" data-close>취소</button><button type="button" class="btn primary" id="mSave">저장</button></div>'
+  );
+  var input = document.getElementById('fNick');
+  function save(){
+    var v = input.value.trim();
+    var err = document.getElementById('mErr');
+    if (!v) { showErr(err, '이름을 입력해 주세요.'); input.focus(); return; }
+    if (!store.set('yak_nickname', v.slice(0, 12))) { showErr(err, SAVE_FAIL_MSG); toastSaveFail(); return; }
+    closeModal(); renderAll(); toast('이름을 저장했어요.');
+  }
+  document.getElementById('mSave').addEventListener('click', save);
+  input.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); save(); } });
+}
+function openHospModal(){
+  var h = getHospital();
+  openModal(
+    sheetHead('다음 병원 일정') +
+    '<div class="sheet-body">' +
+      '<label class="field"><span>진료 날짜</span><input type="date" id="fHDate" value="' + esc(h.date || '') + '"></label>' +
+      '<label class="field"><span>병원 이름</span><input type="text" id="fHClinic" maxlength="24" placeholder="예: OO내과" value="' + esc(h.clinic || '') + '" autocomplete="off"></label>' +
+      '<label class="field"><span>메모</span><input type="text" id="fHMemo" maxlength="60" placeholder="예: 혈압 확인 · 처방전 받기" value="' + esc(h.memo || '') + '" autocomplete="off"></label>' +
+      '<p class="form-err" id="mErr" hidden></p>' +
+    '</div>' +
+    '<div class="sheet-foot"><button type="button" class="btn ghost" data-close>취소</button><button type="button" class="btn primary" id="mSave">저장</button></div>'
+  );
+  function save(){
+    var date = document.getElementById('fHDate').value;
+    var clinic = document.getElementById('fHClinic').value.trim();
+    var memo = document.getElementById('fHMemo').value.trim();
+    var err = document.getElementById('mErr');
+    if (!date) { showErr(err, '진료 날짜를 골라 주세요.'); return; }
+    if (!store.set('yak_hospital', { date: date, clinic: clinic, memo: memo })) { showErr(err, SAVE_FAIL_MSG); toastSaveFail(); return; }
+    closeModal(); renderAll(); toast('병원 일정을 저장했어요.');
+  }
+  document.getElementById('mSave').addEventListener('click', save);
+}
+function openMedModal(id){
+  var editing = id ? getMed(id) : null;
+  var m = editing || { name:'', slot:'아침', time:'08:00', timing:'식후 30분', stockDays:'' };
+  var slots = ['아침','점심','저녁','자기 전'];
+  var timings = ['식후 30분','식사 직후','식사와 함께','식전 30분','상관없음'];
+  openModal(
+    sheetHead(editing ? '약 수정' : '약 추가') +
+    '<div class="sheet-body">' +
+      '<label class="field"><span>약 이름</span><input type="text" id="fName" maxlength="24" placeholder="예: 아침 혈압약" value="' + esc(m.name || '') + '" autocomplete="off"></label>' +
+      '<div class="field-row">' +
+        '<label class="field"><span>복용 때</span><select id="fSlot">' + slots.map(function(s){ return '<option value="' + s + '"' + (m.slot === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></label>' +
+        '<label class="field"><span>복용 시간</span><input type="time" id="fTime" value="' + esc(m.time || '08:00') + '"></label>' +
+      '</div>' +
+      '<label class="field"><span>식사와의 관계</span><select id="fTiming">' + timings.map(function(s){ return '<option value="' + s + '"' + (m.timing === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></label>' +
+      '<label class="field"><span>남은 약 (일수)</span><input type="number" id="fStock" inputmode="numeric" min="0" max="180" placeholder="예: 5" value="' + (m.stockDays === '' || m.stockDays == null ? '' : esc(m.stockDays)) + '"><small class="field-hint">남은 일수를 적으면 다 떨어지기 전에 병원 예약을 알려 드려요. 비워도 괜찮아요.</small></label>' +
+      '<p class="form-err" id="mErr" hidden></p>' +
+    '</div>' +
+    '<div class="sheet-foot"><button type="button" class="btn ghost" data-close>취소</button><button type="button" class="btn primary" id="mSave">저장</button></div>'
+  );
+  function save(){
+    var name = document.getElementById('fName').value.trim();
+    var slot = document.getElementById('fSlot').value;
+    var time = document.getElementById('fTime').value || '08:00';
+    var timing = document.getElementById('fTiming').value;
+    var stockRaw = document.getElementById('fStock').value.trim();
+    var err = document.getElementById('mErr');
+    if (!name) { showErr(err, '약 이름을 입력해 주세요. 예: 아침 혈압약'); document.getElementById('fName').focus(); return; }
+    var stockDays = '';
+    if (stockRaw !== '') {
+      var n = Number(stockRaw);
+      if (!isFinite(n) || n < 0 || n > 180) { showErr(err, '남은 일수는 0에서 180 사이로 적어 주세요.'); return; }
+      stockDays = Math.round(n);
+    }
+    var t = todayKey();
+    if (editing) {
+      var prev = getMed(id) || {};
+      /* 남은 일수 값이 그대로면 재고 기준일(stockDate)을 유지해요. 값이 바뀔 때만 오늘로 다시 시작 */
+      var prevStock = (prev.stockDays === '' || prev.stockDays == null) ? '' : Math.round(Number(prev.stockDays));
+      var stockDate = (stockDays === prevStock && prev.stockDate) ? prev.stockDate : t;
+      var next = Object.assign({}, prev, { id: id, name: name, slot: slot, time: time, timing: timing, stockDays: stockDays, stockDate: stockDate });
+      if (!next.createdAt) { var cmap = medCreatedMap([Object.assign({ id: id }, prev)]); next.createdAt = cmap[id] || t; }
+      if (!store.set('yak_med_' + id, next)) { showErr(err, SAVE_FAIL_MSG); toastSaveFail(); return; }
+    } else {
+      var nid = 'm' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100);
+      var order = getMedOrder();
+      if (!store.set('yak_med_' + nid, { id: nid, name: name, slot: slot, time: time, timing: timing, stockDays: stockDays, stockDate: t, createdAt: t })) { showErr(err, SAVE_FAIL_MSG); toastSaveFail(); return; }
+      order.push(nid);
+      if (!store.set('yak_med_order', order)) { store.remove('yak_med_' + nid); showErr(err, SAVE_FAIL_MSG); toastSaveFail(); return; }
+    }
+    closeModal(); renderAll();
+    toast(editing ? '약 정보를 저장했어요.' : '약을 추가했어요. 어르신 화면에 바로 보여요.');
+  }
+  document.getElementById('mSave').addEventListener('click', save);
+  document.getElementById('fName').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); save(); } });
+}
+function askDeleteMed(id){
+  var med = getMed(id);
+  if (!med) return;
+  confirmModal({
+    title: '약을 삭제할까요?',
+    html: '<b>' + esc(med.name) + '</b>' + josa(med.name, '을') + ' 복용 목록에서 지워요. 이 약의 복용 기록은 복약률에서 빠지고 남은 약 기준으로 다시 계산돼요.',
+    cancel: '취소',
+    confirm: '삭제하기',
+    tone: 'danger',
+    onConfirm: function(){
+      var order = getMedOrder().filter(function(x){ return x !== id; });
+      if (!store.set('yak_med_order', order)) { toastSaveFail(); return; }
+      store.remove('yak_med_' + id);
+      renderAll();
+      toast('약을 삭제했어요.');
+    }
+  });
+}
+function askDeleteVital(id){
+  var v = store.get('yak_vital_' + id);
+  if (!v) return;
+  var parts = [];
+  if (typeof v.sys === 'number' && typeof v.dia === 'number') parts.push('혈압 ' + v.sys + '/' + v.dia);
+  if (typeof v.sugar === 'number') parts.push('혈당 ' + v.sugar);
+  confirmModal({
+    title: '기록을 지울까요?',
+    html: '<b>' + esc(fmtDotShort(v.date)) + '</b> 기록(' + esc(parts.join(' · ')) + ')을 지워요.',
+    cancel: '취소',
+    confirm: '지우기',
+    tone: 'danger',
+    onConfirm: function(){
+      store.remove('yak_vital_' + id);
+      renderVitals();
+      toast('수치 기록을 지웠어요.');
+    }
+  });
+}
+function openSummaryModal(){
+  var d = buildSummaryData();
+  var st = d.st;
+  var bpTxt = st.avgSys != null ? st.avgSys + '/' + st.avgDia : '—';
+  var medList = d.meds.length
+    ? d.meds.map(function(m){
+        var s = stockInfo(m);
+        return '<li>' + esc(m.name) + ' · ' + esc(m.time || '') + (m.timing ? ' · ' + esc(m.timing) : '') + (s ? ' · 남은 약 ' + s.days + '일치' : '') + '</li>';
+      }).join('')
+    : '<li>등록된 약 없음</li>';
+  var hPast = hospPast(d.hosp);
+  var hospTxt = d.hosp.date
+    ? (hPast ? '<b>지난 진료</b> · ' : '') + esc(fmtKoDateFull(d.hosp.date)) + ' ' + esc(d.hosp.clinic || '') + (d.hosp.memo ? ' — ' + esc(d.hosp.memo) : '')
+    : '예정 없음';
+  var adSub = d.ad.pct == null ? adherenceSummaryText(d.ad) : (d.ad.denom + '일 집계' + (d.ad.pendingDays ? ' · 오늘 진행 중' : ''));
+  openModal(
+    sheetHead('병원 1페이지 요약지') +
+    '<div class="sheet-body">' +
+      '<div class="sum-card">' +
+        '<div class="sum-top"><span class="sum-name">' + esc(d.nick) + '</span><span class="sum-date">' + esc(d.dk) + ' 기준 · 최근 30일</span></div>' +
+        '<div class="sum-stats">' +
+          '<div class="sum-stat"><span class="sum-k">복약률</span><span class="sum-v">' + (d.ad.pct == null ? '—' : d.ad.pct + '<small>%</small>') + '</span></div>' +
+          '<div class="sum-stat"><span class="sum-k">평균 혈압</span><span class="sum-v">' + bpTxt + '<small>mmHg</small></span></div>' +
+          '<div class="sum-stat"><span class="sum-k">평균 공복 혈당</span><span class="sum-v">' + (st.avgSugar != null ? st.avgSugar + '<small>mg/dL</small>' : '—') + '</span></div>' +
+        '</div>' +
+        '<p class="sum-text" style="margin:0 0 4px">' + esc(adSub) + '</p>' +
+        '<div class="sum-sec"><div class="sum-h">복용 중인 약</div><ul class="sum-list">' + medList + '</ul></div>' +
+        '<div class="sum-sec"><div class="sum-h">' + (hPast ? '지난 병원' : '다음 병원') + '</div><p class="sum-text">' + hospTxt + '</p></div>' +
+        '<div class="sum-sec"><div class="sum-h">병원에 여쭐 메모</div><textarea class="sum-note" id="sumNote" maxlength="300">' + esc(d.note) + '</textarea></div>' +
+        '<p class="sum-disc">※ 이 요약지는 복약 기록을 정리한 참고 자료이며 의료 진단·처방·예방·치료를 대체하지 않습니다. 건강 이상 시 반드시 의료진과 상담하세요.</p>' +
+      '</div>' +
+    '</div>' +
+    '<div class="sheet-foot"><button type="button" class="btn ghost" data-close>닫기</button>' +
+    '<button type="button" class="btn primary" id="mCopySummary">' + ic('copy') + '요약 복사하기</button></div>'
+  );
+  var noteEl = document.getElementById('sumNote');
+  function persistNote(){ return store.set('yak_summary_note', noteEl.value.slice(0, 300)); }
+  noteEl.addEventListener('change', function(){ if (!persistNote()) toastSaveFail(); });
+  document.getElementById('mCopySummary').addEventListener('click', function(){
+    var noteOk = persistNote();
+    if (!noteOk) { toastSaveFail(); return; }
+    d.note = noteEl.value.slice(0, 300);
+    var text = buildSummaryText(d);
+    copyText(text).then(function(ok){
+      if (ok) { toast('병원 요약지를 복사했어요. 진료 때 보여 주세요!'); }
+      else openCopyModal('복사용 병원 요약지', text, '자동 복사가 되지 않았어요. 아래 글을 길게 눌러 복사해 주세요.');
+    });
+  });
+}
+function askDeleteHosp(){
+  var h = getHospital();
+  if (!h.date) return;
+  confirmModal({
+    title: '병원 일정을 지울까요?',
+    html: '<b>' + esc(fmtKoDateFull(h.date)) + '</b> 병원 일정을 지워요.',
+    cancel: '취소', confirm: '지우기', tone: 'danger',
+    onConfirm: function(){
+      store.remove('yak_hospital');
+      renderAll();
+      toast('병원 일정을 지웠어요.');
+    }
+  });
+}
+function openPolicyModal(){
+  openModal(
+    sheetHead('개인정보처리방침 안내') +
+    '<div class="sheet-body">' +
+      '<div class="policy-box">' +
+        '<p class="policy-lead">약드셨어요?는 회원가입도, 서버도, 광고도 없어요. 입력한 기록은 <b>이 기기 안에만</b> 저장되고 외부로 전송되지 않아요.</p>' +
+        '<ul class="policy-list">' +
+          '<li><b>기기에 저장하는 것:</b> 어르신 호칭, 약 정보(이름·복용 때·시간·식사 관계·남은 일수), 복약 기록, 혈압·혈당 수치, 병원 일정·메모, 화면 테마, 선택한 빈 약통 사진</li>' +
+          '<li><b>빈 약통 사진(선택):</b> 이용자가 누를 때만 촬영·선택하고 최대 320px로 줄여 기기에만 저장해요. 찍은 날부터 14일이 지나면 자동으로 지워지며, 설정의 “오래된 사진 정리”로 바로 정리할 수도 있어요.</li>' +
+          '<li><b>수집·공유·국외 이전:</b> 없음 — 개인정보를 수집하지 않고 제3자에게 제공하거나 외부로 보내지 않아요. 광고·분석 도구도 사용하지 않아요.</li>' +
+          '<li><b>지우는 방법:</b> 자녀 화면 &gt; 설정 · 안내 &gt; 기록 전체 초기화(두 번 확인), 개별 기록 삭제, 또는 기기 설정 &gt; 애플리케이션 &gt; 약드셨어요? &gt; 저장공간 &gt; 데이터 삭제</li>' +
+          '<li><b>문의:</b> gloculartmedia@naver.com (운영자 최종진)</li>' +
+        '</ul>' +
+      '</div>' +
+      '<p class="policy-disc">이 기록은 의료 진단·처방·예방·치료를 대체하지 않습니다. 건강 이상 시 반드시 의료진과 상담하세요.</p>' +
+      '<a class="policy-link" href="https://gloculartmedia-eng.github.io/yak-check/privacy-policy.html" target="_blank" rel="noopener">전체 개인정보처리방침 보기</a>' +
+    '</div>' +
+    '<div class="sheet-foot"><button type="button" class="btn primary" data-close>확인</button></div>'
+  );
+}
+function askResetAll(){
+  confirmModal({
+    title: '기록 전체 초기화',
+    html: '약·복약 기록·혈압·혈당·병원 일정·빈 약통 사진을 <b>모두</b> 지워요.<br>되돌릴 수 없어요. 계속할까요?',
+    cancel: '취소', confirm: '계속', tone: 'danger',
+    onConfirm: function(){
+      confirmModal({
+        title: '정말 지울까요?',
+        html: '한 번 더 확인할게요. 이 기기에 저장된 <b>모든 기록</b>이 지워집니다. 화면 테마만 그대로 남아요.',
+        cancel: '그만두기', confirm: '모두 지우기', tone: 'danger',
+        onConfirm: function(){ resetAllRecords(); }
+      });
+    }
+  });
+}
+function askPrunePhotos(){
+  var n = photoKeysInfo().filter(function(p){ return p.date < todayKey(); }).length;
+  if (!n) { toast('정리할 이전 날짜 사진이 없어요.'); return; }
+  confirmModal({
+    title: '오래된 사진을 정리할까요?',
+    html: '오늘 이전에 남긴 빈 약통 사진 <b>' + n + '장</b>을 지워요. 오늘 사진은 그대로 남아요.',
+    cancel: '취소', confirm: '정리하기', tone: 'danger',
+    onConfirm: function(){
+      var removed = prunePhotosBeforeToday();
+      renderAll();
+      toast(removed + '장의 사진을 정리했어요.');
+    }
+  });
+}
+
+/* ---------------- event wiring ---------------- */
+els.roleSenior.addEventListener('click', function(){ if (currentRole !== 'senior') setRole('senior'); });
+els.roleChild.addEventListener('click', function(){ if (currentRole !== 'child') setRole('child'); });
+
+els.seniorRoot.addEventListener('click', function(e){
+  var el = e.target.closest('[data-action]');
+  if (!el || !els.seniorRoot.contains(el)) return;
+  var action = el.getAttribute('data-action');
+  var card = el.closest('.dose');
+  var id = card ? card.getAttribute('data-id') : null;
+  if (action === 'take' && id) takeDose(id);
+  else if (action === 'undo' && id) askUndo(id);
+  else if (action === 'photo-pick' && id) {
+    var inp = card.querySelector('input[type=file]');
+    if (inp) inp.click();
+  }
+  else if (action === 'photo-view' && id) openPhotoModal(id);
+  else if (action === 'photo-del' && id) askDeletePhoto(id);
+  else if (action === 'share') handleShare();
+  else if (action === 'onboard-add') openMedModal(null);
+  else if (action === 'onboard-demo') startDemo();
+  else if (action === 'demo-wipe') wipeDemo();
+});
+els.seniorRoot.addEventListener('change', function(e){
+  var inp = e.target;
+  if (inp && inp.matches && inp.matches('input[data-photo-for]')) {
+    var id = inp.getAttribute('data-photo-for');
+    var file = inp.files && inp.files[0];
+    if (file && id) handlePhotoFile(id, file);
+  }
+});
+
+els.childRoot.addEventListener('click', function(e){
+  var el = e.target.closest('[data-act]');
+  if (!el) return;
+  var act = el.getAttribute('data-act');
+  var id = el.getAttribute('data-id');
+  if (act === 'edit-nick') openNickModal();
+  else if (act === 'theme') {
+    var th = el.getAttribute('data-theme');
+    if (THEMES.indexOf(th) >= 0) {
+      var saved = applyTheme(th, true);
+      renderTheme();
+      if (saved) toast('화면 테마를 ' + THEME_NAMES[th] + '로 바꿨어요.');
+      else toastSaveFail();
+    }
+  }
+  else if (act === 'edit-hosp') openHospModal();
+  else if (act === 'del-hosp') askDeleteHosp();
+  else if (act === 'add-med') openMedModal(null);
+  else if (act === 'edit-med') openMedModal(id);
+  else if (act === 'del-med') askDeleteMed(id);
+  else if (act === 'del-vital') askDeleteVital(id);
+  else if (act === 'open-summary') openSummaryModal();
+  else if (act === 'open-policy') openPolicyModal();
+  else if (act === 'reset-all') askResetAll();
+  else if (act === 'prune-photos') askPrunePhotos();
+  else if (act === 'demo-wipe') wipeDemo();
+});
+els.childRoot.addEventListener('change', function(e){
+  var inp = e.target;
+  if (inp && inp.matches && inp.matches('input[data-tip]')) {
+    var key = inp.getAttribute('data-tip');
+    if (!store.set(key, !!inp.checked)) toastSaveFail();
+    renderTips();
+  }
+});
+
+els.modal.addEventListener('click', function(e){
+  if (e.target === els.modal) { closeModal(); return; }
+  if (e.target.closest('[data-close]')) closeModal();
+});
+document.addEventListener('keydown', function(e){
+  if (e.key === 'Escape' && !els.modal.hidden) closeModal();
+});
+
+els.vitalForm.addEventListener('submit', function(e){
+  e.preventDefault();
+  var err = els.vErr;
+  err.hidden = true;
+  var date = els.vDate.value || todayKey();
+  if (!isDateKey(date)) { showErr(err, '날짜를 골라 주세요.'); return; }
+  if (date > todayKey()) { showErr(err, '오늘 이후 날짜는 기록할 수 없어요.'); return; }
+  var sysS = els.vSys.value.trim(), diaS = els.vDia.value.trim(), sugS = els.vSugar.value.trim();
+  if (!sysS && !diaS && !sugS) { showErr(err, '혈압이나 공복 혈당 수치를 하나 이상 입력해 주세요.'); return; }
+  if ((sysS && !diaS) || (!sysS && diaS)) { showErr(err, '혈압은 수축기와 이완기를 함께 입력해 주세요.'); return; }
+  var entry = { id: 'v' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100), date: date, at: Date.now() };
+  if (sysS && diaS) {
+    var sys = Number(sysS), dia = Number(diaS);
+    if (!isFinite(sys) || sys < 60 || sys > 260) { showErr(err, '수축기 혈압은 60에서 260 사이로 적어 주세요.'); return; }
+    if (!isFinite(dia) || dia < 30 || dia > 160) { showErr(err, '이완기 혈압은 30에서 160 사이로 적어 주세요.'); return; }
+    if (dia >= sys) { showErr(err, '이완기 혈압은 수축기보다 낮아야 해요.'); return; }
+    entry.sys = Math.round(sys);
+    entry.dia = Math.round(dia);
+  }
+  if (sugS) {
+    var sug = Number(sugS);
+    if (!isFinite(sug) || sug < 40 || sug > 600) { showErr(err, '공복 혈당은 40에서 600 사이로 적어 주세요.'); return; }
+    entry.sugar = Math.round(sug);
+  }
+  if (!store.set('yak_vital_' + entry.id, entry)) { showErr(err, '저장 공간이 부족해 기록하지 못했어요. 오래된 사진을 정리해 주세요.'); toastSaveFail(); return; }
+  els.vSys.value = ''; els.vDia.value = ''; els.vSugar.value = '';
+  els.vDate.value = todayKey();
+  renderVitals();
+  toast('건강 수치를 기록했어요.');
+});
+
+/* ---------------- init ---------------- */
+applyTheme(getTheme(), false);
+initData();
+els.vDate.value = todayKey();
+try { els.vDate.max = todayKey(); } catch(e){}
+setRole(currentRole, false);
+/* 자정이 지나면 날짜·화면을 새 날 기준으로 다시 그려요 */
+var lastRenderedDay = todayKey();
+function checkDayRollover(){
+  var tk = todayKey();
+  if (tk === lastRenderedDay) return;
+  lastRenderedDay = tk;
+  try { els.vDate.max = tk; els.vDate.value = tk; } catch(e){}
+  renderAll();
+}
+setInterval(checkDayRollover, 30000);
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) checkDayRollover(); });
+window.addEventListener('focus', checkDayRollover);
+
+})();
+</script>
+</body>
+</html>

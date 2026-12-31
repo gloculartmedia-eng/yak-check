@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<!--
+  약드셨어요? 개인정보처리방침 (Google Play 제출용 단일 HTML · 외부 자산 0개)
+  운영자: 최종진 · 연락처: gloculartmedia@naver.com · 시행일: 2027년 1월 1일
+  이 파일은 그대로 GitHub Pages 등에 올려 HTTPS 주소로 게시할 수 있습니다.
+  최초 작성: 2026-12-31 (KST) · v1.1 개정: 빈 약통 사진 14일 자동 삭제·오래된 사진 정리·앱 내 기록 전체 초기화·체험용 예시 데이터 안내 반영
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="약드셨어요?(부모님 안심 복약 기록 도우미) 개인정보처리방침">
+<meta name="theme-color" content="#2b5d9a">
+<title>약드셨어요? 개인정보처리방침</title>
+<style>
+  :root{
+    --blue:#2b5d9a; --blue-deep:#1e3a5f; --sky:#e6f0fc; --sky-soft:#f3f8fe;
+    --ink:#17283c; --muted:#4a5f78; --line:#d7e2f0; --bg:#eef4fc; --card:#ffffff;
+    --coral:#e8836c;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px; line-height:1.78; word-break:keep-all; overflow-wrap:anywhere;
+  }
+  .top{
+    background:linear-gradient(135deg,#1e3a5f 0%,#2b5d9a 62%,#3d74b8 100%);
+    color:#fff; padding:34px 20px 30px;
+  }
+  .top-inner{max-width:860px;margin:0 auto}
+  .brand{display:inline-flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.01em;font-size:17px;color:#fff}
+  .brand .dot{width:12px;height:12px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 4px rgba(230,240,252,.22)}
+  .top h1{margin:14px 0 6px;font-size:30px;line-height:1.3;letter-spacing:-.01em}
+  .top p.sub{margin:0;color:#d5e4f6;font-size:15px}
+  .top .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    display:inline-block;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 12px;font-size:13px;color:#f2f8ff
+  }
+  .chip b{color:#cfe3fb;font-weight:700}
+  main{max-width:860px;margin:0 auto;padding:22px 16px 56px}
+  .sheet{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    box-shadow:0 6px 22px rgba(30,58,95,.07);padding:28px 26px 34px;margin-top:-26px;position:relative
+  }
+  .toc{
+    background:var(--sky-soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 22px
+  }
+  .toc h2{margin:0 0 8px;font-size:15px;color:var(--blue-deep);letter-spacing:.01em}
+  .toc ol{margin:0;padding-left:20px;columns:2;column-gap:28px;font-size:14px}
+  .toc li{margin:2px 0;break-inside:avoid}
+  .toc a{color:var(--blue);text-decoration:none;border-bottom:1px solid transparent}
+  .toc a:hover{border-bottom-color:var(--blue)}
+  section{margin:26px 0 0;scroll-margin-top:16px}
+  h2.sec{
+    font-size:19px;line-height:1.4;color:var(--blue-deep);margin:0 0 10px;padding-bottom:8px;
+    border-bottom:2px solid var(--blue);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap
+  }
+  h2.sec .num{color:var(--blue);font-weight:800;font-size:15px;white-space:nowrap}
+  h3{font-size:16px;margin:16px 0 6px;color:var(--blue)}
+  p{margin:6px 0 10px}
+  ul,ol{margin:6px 0 12px;padding-left:22px}
+  li{margin:4px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0 14px;font-size:14.5px;table-layout:auto}
+  th,td{border:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+  th{background:var(--sky-soft);color:var(--blue-deep);font-weight:700}
+  td.no{color:var(--blue);font-weight:700}
+  .callout{
+    background:var(--sky-soft);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;
+    padding:12px 16px;margin:12px 0;font-size:15px
+  }
+  .callout.sky{background:var(--sky);border-left-color:var(--blue-deep)}
+  .callout.warn{background:#fff6ec;border-left-color:#c97a1c}
+  .summary{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:14px 0 4px
+  }
+  .summary .box{background:var(--sky-soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-width:0}
+  .summary .box b{display:block;color:var(--blue-deep);font-size:14px;margin-bottom:2px}
+  .summary .box span{font-size:13.5px;color:var(--muted)}
+  .contact{
+    background:linear-gradient(135deg,#1e3a5f,#2b5d9a);color:#fff;border-radius:14px;
+    padding:20px 22px;margin:18px 0 4px
+  }
+  .contact h3{color:#cfe3fb;margin:0 0 6px;font-size:17px}
+  .contact a{color:#fff;font-weight:700;text-decoration:underline;text-decoration-color:rgba(230,240,252,.7);text-underline-offset:3px}
+  .contact p{margin:4px 0;color:#dbe7f6;font-size:14.5px}
+  footer{
+    max-width:860px;margin:0 auto;padding:0 16px 44px;color:var(--muted);font-size:13.5px;line-height:1.7
+  }
+  footer .foot-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  footer table{margin:0;font-size:13.5px}
+  footer th{background:var(--sky-soft);width:132px}
+  .revhistory{margin-top:12px}
+  .small{font-size:13.5px;color:var(--muted)}
+  a{color:#1f4f86}
+  @media (max-width:640px){
+    .top h1{font-size:24px}
+    .sheet{padding:20px 16px 26px;border-radius:14px}
+    .toc ol{columns:1}
+    th{white-space:normal}
+    table{font-size:13.6px}
+    th,td{padding:8px 9px}
+    footer th{width:96px}
+  }
+  @media print{
+    body{background:#fff}
+    .top{background:#fff;color:#000;padding:0 0 10px;border-bottom:2px solid #000}
+    .top p.sub,.top .meta{display:none}
+    .brand{color:#000}
+    .toc{display:none}
+    .sheet{box-shadow:none;border:none;padding:0;margin:0}
+    .contact{background:#fff;color:#000;border:1px solid #000}
+    .contact h3,.contact p,.contact a{color:#000}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <span class="brand"><span class="dot" aria-hidden="true"></span>약드셨어요?</span>
+    <h1>개인정보처리방침</h1>
+    <p class="sub">약드셨어요? — 부모님 안심 복약 기록 도우미 (Android 앱)</p>
+    <div class="meta">
+      <span class="chip">시행일 <b>2027년 1월 1일</b></span>
+      <span class="chip">최초 작성 <b>2026년 12월 31일</b></span>
+      <span class="chip">최종 개정 <b>2026년 12월 31일</b></span>
+      <span class="chip">운영자 <b>최종진</b></span>
+      <span class="chip">버전 <b>1.1</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <article class="sheet">
+
+    <!-- 목차 -->
+    <nav class="toc" aria-label="목차">
+      <h2>목차</h2>
+      <ol>
+        <li><a href="#s1">목적 및 적용 범위</a></li>
+        <li><a href="#s2">의료기기 아님 및 면책 안내</a></li>
+        <li><a href="#s3">수집하는 개인정보 항목</a></li>
+        <li><a href="#s4">기기 내 저장 정보(localStorage)</a></li>
+        <li><a href="#s5">선택적 카메라·사진(빈 약통 사진) 처리</a></li>
+        <li><a href="#s6">이용·제3자 제공·국외 이전</a></li>
+        <li><a href="#s7">아동의 개인정보</a></li>
+        <li><a href="#s8">이용자의 권리와 행사 방법</a></li>
+        <li><a href="#s9">개인정보의 안전성 확보조치</a></li>
+        <li><a href="#s10">2단계(가족 자동 알림·Firebase) 도입 시 고지</a></li>
+        <li><a href="#s11">방침의 변경·운영자 정보·개정 이력</a></li>
+        <li><a href="#s12">개인정보 보호 문의처</a></li>
+      </ol>
+    </nav>
+
+    <div class="summary" aria-label="핵심 요약">
+      <div class="box"><b>회원가입·로그인</b><span>없음 — 계정을 만들지 않습니다</span></div>
+      <div class="box"><b>서버 전송</b><span>없음 — 모든 기록은 기기 안에서만 처리</span></div>
+      <div class="box"><b>수집 항목</b><span>없음 — 개인정보를 수집하지 않습니다</span></div>
+      <div class="box"><b>기기 내 저장</b><span>복약 기록·수치·일정만 기기에 저장</span></div>
+      <div class="box"><b>카메라·사진</b><span>선택 — 빈 약통 사진은 기기에만, 14일 뒤 자동 삭제</span></div>
+      <div class="box"><b>광고·분석 SDK</b><span>없음 (2026년 12월 31일 기준)</span></div>
+    </div>
+
+    <!-- 1 -->
+    <section id="s1">
+      <h2 class="sec"><span class="num">제1조</span> 목적 및 적용 범위</h2>
+      <p>이 개인정보처리방침은 <b>약드셨어요?</b>(정식 명칭: <b>약드셨어요? — 부모님 안심 복약 기록 도우미</b>, 이하 "앱")를 운영하는 운영자(이하 "운영자")가 이용자의 개인정보를 어떻게 처리하는지 안내하기 위해 작성되었습니다. 운영자는 <b>최종진</b>입니다.</p>
+      <p>운영자는 「개인정보 보호법」, 「정보통신망 이용촉진 및 정보보호 등에 관한 법률」 등 관련 법령과 Google Play 정책을 준수합니다. 이 방침은 Android용 앱 <b>약드셨어요?</b>에 적용됩니다.</p>
+      <div class="callout">
+        <b>한눈에 보는 요약:</b> 약드셨어요?는 회원가입도, 서버도, 광고도 없습니다. 약 이름·복용 기록·혈압·혈당 수치·병원 일정 등 이용자가 입력한 내용과 선택적으로 찍은 빈 약통 사진은 <b>이용자 기기 안에만 저장</b>되며 외부로 전송되지 않습니다. 운영자는 어떤 개인정보도 수집·보관·제공하지 않습니다.
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section id="s2">
+      <h2 class="sec"><span class="num">제2조</span> 의료기기 아님 및 면책 안내</h2>
+      <div class="callout sky">
+        <b>약드셨어요?는 의료 진단·처방·예방·치료를 대체하지 않는 복약 기록 도우미입니다. 건강 이상 시 반드시 의료진과 상담하세요.</b>
+      </div>
+      <ul>
+        <li>이 앱은 <b>의료기기가 아니며</b>, 질병을 진단·처방·치료·예방하거나 처방을 대신하지 않습니다. <b>이 기록은 의료 진단·처방·예방·치료를 대체하지 않습니다. 건강 이상 시 반드시 의료진과 상담하세요.</b></li>
+        <li>앱이 보여 주는 복약률·혈압·공복 혈당 수치·추이 그래프·병원 요약지는 이용자가 입력한 기록을 정리해 보여 주는 <b>참고 자료</b>이며, 의학적 판단이나 약 복용 결정의 근거가 될 수 없습니다.</li>
+        <li>약의 종류·용량·복용 시각·중단 여부는 반드시 <b>처방전, 약사의 복약 안내, 담당 의료진의 지시</b>를 따라 주세요.</li>
+        <li>이 앱은 1단계(2026년 12월 31일 기준)에서 <b>기기 안에서만 동작하는 기록 도우미</b>이며, 자동 알림은 아직 제공하지 않습니다. 알림·방해금지·배터리 절전 설정 등 기기 상태에 따라 복약 시각을 놓칠 수 있으므로, 앱의 기록만으로 복용 여부를 판단하지 마세요.</li>
+        <li>응급 상황이나 건강 이상이 느껴지면 즉시 의료기관·응급실로 연락해 주세요.</li>
+      </ul>
+    </section>
+
+    <!-- 3 -->
+    <section id="s3">
+      <h2 class="sec"><span class="num">제3조</span> 수집하는 개인정보 항목</h2>
+      <p>약드셨어요?는 <b>어떤 개인정보도 수집하지 않습니다.</b> 입력한 내용은 기기 안에만 저장되며 운영자나 제3자에게 전송되지 않습니다.</p>
+      <table>
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">내용</th><th scope="col">수집 여부</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>회원가입·로그인 정보</td><td>아이디, 비밀번호, 이름, 이메일, 전화번호 등</td><td class="no">수집하지 않음</td></tr>
+          <tr><td>계정 연동 정보</td><td>Google 계정, 소셜 로그인 정보</td><td class="no">수집하지 않음</td></tr>
+          <tr><td>위치 정보</td><td>GPS, 네트워크 기반 위치, 대략적 위치</td><td class="no">수집하지 않음</td></tr>
+          <tr><td>기기 정보</td><td>광고 ID, 기기 식별자, IMEI, IP 주소, 기기 모델 등</td><td class="no">수집하지 않음</td></tr>
+          <tr><td>이용 기록</td><td>앱 사용 이력, 클릭 로그, 분석 정보</td><td class="no">수집하지 않음</td></tr>
+          <tr><td>연락처·마이크·저장소</td><td>주소록, 음성, 기기 저장소의 다른 파일</td><td class="no">수집하지 않음</td></tr>
+          <tr><td>카메라·사진</td><td>이용자가 <b>선택적으로</b> 찍는 빈 약통 사진 (제5조 참고)</td><td class="no">기기 안에만 저장 · 전송 없음</td></tr>
+          <tr><td>결제 정보</td><td>카드 번호, 결제 내역 (인앱 결제 없음)</td><td class="no">수집하지 않음</td></tr>
+          <tr><td>쿠키·광고 식별자·분석 도구</td><td>쿠키, 광고 ID, 제3자 분석 SDK</td><td class="no">사용하지 않음</td></tr>
+        </tbody>
+      </table>
+      <p>앱은 위치, 연락처, 마이크, 저장소 등 어떤 기기 권한도 요청하지 않습니다. 카메라(또는 사진 선택)는 이용자가 <b>‘빈 약통 사진 찍어 남기기’를 눌렀을 때만</b> 동작하며, 찍지 않아도 모든 기능을 그대로 사용할 수 있습니다.</p>
+    </section>
+
+    <!-- 4 -->
+    <section id="s4">
+      <h2 class="sec"><span class="num">제4조</span> 기기 내 저장 정보(localStorage)</h2>
+      <p>약드셨어요?는 이용자가 입력하거나 앱이 만든 기록을 <b>이용자 기기의 앱 저장소(localStorage)</b>에만 저장합니다. 이 정보는 다음에 앱을 열었을 때도 기록을 그대로 보여 드리기 위한 것이며, <b>외부 서버로 전송되지 않고 운영자가 열람할 수 없습니다.</b></p>
+      <table>
+        <thead>
+          <tr><th scope="col">저장 항목</th><th scope="col">예시</th><th scope="col">저장 위치</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>어르신 호칭(닉네임)</td><td>어머니, 아버지 등 자녀가 정한 이름</td><td>이용자 기기</td></tr>
+          <tr><td>복용 중인 약 정보</td><td>약 이름, 복용 때(아침·점심·저녁·자기 전), 복용 시간, 식사와의 관계, 남은 약 일수, <b>약을 등록한 날짜(복약률 계산 시작일)</b></td><td>이용자 기기</td></tr>
+          <tr><td>복약 기록</td><td>날짜별 복용 완료 시각, 최근 30일 복약 기록</td><td>이용자 기기</td></tr>
+          <tr><td>건강 수치 기록</td><td>날짜별 수축기·이완기 혈압, 공복 혈당 수치</td><td>이용자 기기</td></tr>
+          <tr><td>병원 일정·메모</td><td>다음 진료 날짜, 병원 이름, 메모, 병원에 여쭐 메모</td><td>이용자 기기</td></tr>
+          <tr><td>화면 설정·점검 상태</td><td>선택한 화면 테마(하늘·피치·라벤더·로즈), 2단계 자동 알림 준비 점검 체크 여부</td><td>이용자 기기</td></tr>
+          <tr><td>빈 약통 사진(선택)</td><td>복용 완료 시 찍은 빈 약통 사진 — 찍은 날부터 <b>14일 뒤 자동 삭제</b> (제5조 참고)</td><td>이용자 기기</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><b>저장 목적:</b> 복약 기록 표시, 복약률 계산, 혈압·혈당 추이 그래프, 병원 1페이지 요약지 등 이용자 편의에 한정됩니다.</li>
+        <li><b>보관 기간:</b> 이용자가 삭제할 때까지 기기에 보관됩니다. 다만 빈 약통 사진은 찍은 날부터 <b>14일이 지나면 자동으로 삭제</b>됩니다.</li>
+        <li><b>전송·제공:</b> 서버 전송이나 제3자 제공이 없습니다. 국외로 이전되는 정보도 없습니다.</li>
+        <li><b>삭제 방법:</b> ① 자녀 화면의 <b>설정 · 안내 &gt; 기록 전체 초기화</b>(두 번 확인 후 실행, 선택한 화면 테마만 남기고 모두 삭제) 또는 개별 기록(약, 병원 일정, 수치 기록, 약통 사진) 삭제, ② 기기 <b>설정 &gt; 애플리케이션 &gt; 약드셨어요? &gt; 저장공간 &gt; 데이터 삭제</b>, ③ 앱을 삭제하면 저장된 값이 모두 삭제됩니다.</li>
+        <li><b>체험용 예시 데이터:</b> 처음 화면에서 ‘예시 화면 둘러보기’를 누른 경우에만, 실제 기록이 아닌 <b>체험용 예시 데이터</b>가 저장되며 화면 상단에 ‘체험용 예시 데이터’ 안내와 <b>‘예시 지우고 내 기록 시작하기’</b> 버튼이 항상 함께 표시됩니다. 이 버튼 한 번으로 예시 데이터를 모두 지울 수 있습니다.</li>
+      </ul>
+      <p class="small">※ 기기 내 저장값은 기기를 떠나지 않으므로 개인정보 보호법상 운영자의 '개인정보 수집'이나 '개인정보 처리'에 해당하지 않습니다.</p>
+    </section>
+
+    <!-- 5 -->
+    <section id="s5">
+      <h2 class="sec"><span class="num">제5조</span> 선택적 카메라·사진(빈 약통 사진) 처리</h2>
+      <p>약드셨어요?는 복용을 마친 뒤 <b>빈 약통 사진을 선택적으로</b> 남길 수 있습니다. 이 기능은 이용자가 원할 때만 동작하며, 찍지 않아도 모든 기능을 사용할 수 있습니다.</p>
+      <ul>
+        <li><b>촬영 방식:</b> 이용자가 ‘빈 약통 사진 찍어 남기기’를 누르면 기기의 카메라 또는 사진 선택 화면이 열립니다.</li>
+        <li><b>처리·저장:</b> 사진은 앱이 촬영·선택한 <b>그 사진 한 장만</b>을 최대 320픽셀로 줄여 압축한 뒤 <b>이용자 기기 안에만</b> 저장합니다. 다른 사진이나 파일을 읽지 않습니다.</li>
+        <li><b>보관 기간·자동 삭제:</b> 빈 약통 사진은 <b>찍은 날로부터 14일이 지나면 앱을 열 때 자동으로 삭제</b>됩니다. 화면에는 그날(오늘) 찍은 사진만 보입니다.</li>
+        <li><b>직접 정리·삭제:</b> ① 사진을 눌러 크게 보기 화면의 ‘사진 지우기’, ② 복용 기록을 되돌릴 때의 자동 삭제, ③ 자녀 화면의 <b>설정 · 안내 &gt; 오래된 사진 정리</b>(오늘 이전 사진 한 번에 정리), ④ <b>설정 · 안내 &gt; 기록 전체 초기화</b>, 또는 기기 설정의 앱 데이터 삭제·앱 삭제로 언제든 지울 수 있습니다.</li>
+        <li><b>전송·공유:</b> 사진은 서버로 전송되지 않으며, 운영자나 제3자가 볼 수 없습니다.</li>
+        <li><b>기기 백업:</b> Android의 기기 백업 기능을 이용자가 켠 경우, 앱 데이터가 Google 계정의 백업에 포함될 수 있습니다. 이는 이용자 기기의 설정에 따르며 운영자는 접근할 수 없습니다.</li>
+      </ul>
+    </section>
+
+    <!-- 6 -->
+    <section id="s6">
+      <h2 class="sec"><span class="num">제6조</span> 개인정보의 이용·제3자 제공·국외 이전</h2>
+      <ul>
+        <li>운영자는 수집한 개인정보가 없으므로 개인정보를 이용·제공·이전하지 않습니다.</li>
+        <li>앱은 외부 서버·외부 API·제3자 SDK(광고, 분석, 결제)에 연결하지 않습니다.</li>
+        <li>법령에 따라 수사기관 등으로부터 적법한 요청이 있는 경우에도 운영자가 보유한 개인정보가 없어 제공할 정보가 없습니다.</li>
+        <li>이용자가 앱에 입력한 값은 기기 안에서만 기록 표시와 계산에 사용되며, 운영자나 제3자에게 전달되지 않습니다.</li>
+      </ul>
+    </section>
+
+    <!-- 7 -->
+    <section id="s7">
+      <h2 class="sec"><span class="num">제7조</span> 아동의 개인정보</h2>
+      <p>약드셨어요?는 <b>만 14세 미만 아동을 대상으로 하지 않으며</b>, 아동의 개인정보를 알면서 수집하지 않습니다. 앱은 회원가입·채팅·게시물 등 이용자 간 소통 기능이 없습니다.</p>
+      <p>만 14세 미만 아동이 보호자(법정대리인)와 함께 이용하더라도 아동의 개인정보가 수집되지 않으므로 법정대리인 동의 절차가 필요하지 않습니다. 만약 아동의 개인정보가 수집되었다고 판단되면 아래 제12조 문의처로 알려 주시면 즉시 확인·조치합니다.</p>
+    </section>
+
+    <!-- 8 -->
+    <section id="s8">
+      <h2 class="sec"><span class="num">제8조</span> 이용자의 권리와 행사 방법</h2>
+      <p>이용자는 자신의 개인정보에 대해 열람·정정·삭제·처리 정지를 요구할 권리가 있습니다. 다만 운영자는 이용자의 개인정보를 수집·보관하지 않으므로, <b>기기 내 저장 정보</b>는 이용자가 아래 방법으로 언제든 직접 확인·삭제할 수 있습니다.</p>
+      <ul>
+        <li>자녀 화면에서 약 정보·남은 약(재고)을 수정하거나 약을 삭제할 수 있고, 병원 일정은 ‘수정’ 또는 <b>‘일정 지우기’</b>로 지울 수 있습니다.</li>
+        <li>혈압·혈당 기록은 ‘최근 기록’의 휴지통 버튼으로 하나씩 지울 수 있습니다.</li>
+        <li>빈 약통 사진은 사진 크게 보기 화면의 ‘사진 지우기’로 지우거나, <b>찍은 날부터 14일이 지나면 자동으로 삭제</b>됩니다. ‘오래된 사진 정리’로 오늘 이전 사진을 한 번에 지울 수도 있습니다.</li>
+        <li>저장된 값을 한 번에 모두 지우려면 자녀 화면의 <b>설정 · 안내 &gt; 기록 전체 초기화</b>(두 번 확인)를 이용하세요. 선택한 화면 테마만 남고 나머지 기록이 모두 삭제됩니다.</li>
+        <li>앱을 통하지 않고 지우려면 기기 <b>설정 &gt; 애플리케이션 &gt; 약드셨어요? &gt; 저장공간 &gt; 데이터 삭제</b> 또는 앱 삭제를 이용하세요.</li>
+      </ul>
+    </section>
+
+    <!-- 9 -->
+    <section id="s9">
+      <h2 class="sec"><span class="num">제9조</span> 개인정보의 안전성 확보조치</h2>
+      <ul>
+        <li><b>최소 처리:</b> 앱은 개인정보를 수집·전송하지 않고, 기록을 기기 안에서만 처리합니다.</li>
+        <li><b>권한 최소화:</b> 위치·연락처·마이크·저장소 권한을 요청하지 않으며, 카메라(사진 선택)는 이용자가 빈 약통 사진을 남길 때만 사용합니다.</li>
+        <li><b>네트워크 분리:</b> 앱은 기록을 외부로 보내는 통신 기능이 없습니다.</li>
+        <li><b>기기 보호:</b> 기기 내 저장 정보의 보호는 이용자 기기의 화면 잠금·암호화 등 기기 자체 보안 설정에 따릅니다. 기기를 잃어버리거나 다른 사람과 함께 쓰는 경우 기기 잠금을 설정해 주세요.</li>
+      </ul>
+    </section>
+
+    <!-- 10 -->
+    <section id="s10">
+      <h2 class="sec"><span class="num">제10조</span> 2단계(가족 자동 알림·Firebase) 도입 시 고지</h2>
+      <div class="callout warn">
+        <b>현재(2026년 12월 31일 기준)</b> 약드셨어요?는 <b>1단계</b>로, 기기 안에서만 동작하며 자동 알림·가족 계정·클라우드 동기화 기능이 <b>없습니다.</b>
+      </div>
+      <p>운영자는 앞으로 앱에 <b>2단계 기능(가족 자동 알림·계정 연결·클라우드 동기화)</b>을 도입할 수 있습니다. 이 경우 운영자는 <b>도입 전에 이 방침을 개정</b>하여 아래 내용을 이 페이지에 게시하고, 앱 업데이트 또는 앱 내 공지를 통해 안내합니다. 2단계 기능은 <b>이용자가 직접 동의(선택)한 경우에만</b> 켜지며, 동의하지 않으면 지금처럼 기기 안에서만 동작합니다.</p>
+      <ul>
+        <li><b>도입 예정 서비스:</b> Google Firebase(인증, Cloud Firestore 등 데이터베이스, Cloud Messaging 푸시 알림, 필요한 경우 Cloud Functions·Crashlytics 등)</li>
+        <li><b>처리될 수 있는 정보:</b> 가족 연결을 위한 계정 식별 정보(예: 이메일 또는 6자리 초대코드), 어르신 호칭, 복약 기록·약 정보, 건강 수치(혈압·혈당), 병원 일정, 알림 발송을 위한 기기 푸시 토큰</li>
+        <li><b>이용 목적:</b> 가족 간 복약 정보 공유, 복약 시간·미복용 알림 발송, 무음·배터리 절전 등으로 알림이 꺼진 상태 감지 및 안내, 서비스 안정성 개선</li>
+        <li><b>보관 위치·이전:</b> Google LLC의 클라우드 서버(국외 포함)에 저장될 수 있으며, 도입 시 이전 국가·시점·방법을 안내합니다.</li>
+        <li><b>이용자의 선택 권리:</b> 2단계 기능은 선택 사항이며, 언제든 연결 해제·계정 삭제·수집 동의 철회를 요청할 수 있습니다. 철회하면 서버에 저장된 해당 정보는 지체 없이 삭제합니다.</li>
+        <li><b>함께 갱신할 사항:</b> 기능 도입 시 Google Play 데이터 보안 섹션과 콘텐츠 등급도 함께 갱신합니다.</li>
+      </ul>
+    </section>
+
+    <!-- 11 -->
+    <section id="s11">
+      <h2 class="sec"><span class="num">제11조</span> 방침의 변경·운영자 정보·개정 이력</h2>
+      <p>운영자는 이 방침을 변경할 때 시행일 최소 7일 전(이용자에게 중대한 영향을 미치는 변경은 30일 전)부터 이 페이지에 변경 내용과 시행일을 게시합니다. 변경된 방침은 시행일부터 적용됩니다.</p>
+      <table>
+        <tbody>
+          <tr><th scope="row">앱 이름</th><td>약드셨어요? — 부모님 안심 복약 기록 도우미</td></tr>
+          <tr><th scope="row">운영자</th><td>최종진 (개인 개발자)</td></tr>
+          <tr><th scope="row">사업자 정보</th><td>해당 없음(개인 개발자)</td></tr>
+          <tr><th scope="row">연락처</th><td><a href="mailto:gloculartmedia@naver.com">gloculartmedia@naver.com</a></td></tr>
+          <tr><th scope="row">시행일</th><td>2027년 1월 1일</td></tr>
+        </tbody>
+      </table>
+      <div class="revhistory">
+        <h3>개정 이력</h3>
+        <table>
+          <thead>
+            <tr><th scope="col">버전</th><th scope="col">날짜</th><th scope="col">내용</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1.1</td><td>2026-12-31 개정 · 2027-01-01 시행</td><td>빈 약통 사진 14일 자동 삭제·설정의 ‘오래된 사진 정리’·앱 내 ‘기록 전체 초기화’·‘체험용 예시 데이터’ 안내 반영, 면책 문구에 ‘예방 · 의료진과 상담’ 추가, 앱 명칭에서 ‘알림’ 제거</td></tr>
+            <tr><td>1.0</td><td>2026-12-31 작성 · 2027-01-01 시행</td><td>최초 제정 (1단계 기기 내 저장 방식 · 선택적 빈 약통 사진 · 2단계 Firebase 도입 시 고지 포함)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 12 -->
+    <section id="s12">
+      <h2 class="sec"><span class="num">제12조</span> 개인정보 보호 문의처</h2>
+      <div class="contact">
+        <h3>개인정보 보호 문의처</h3>
+        <p>운영자: 최종진</p>
+        <p>이메일: <a href="mailto:gloculartmedia@naver.com">gloculartmedia@naver.com</a></p>
+        <p>개인정보 처리, 기록 삭제, 오류 신고 등에 대해 문의해 주시면 확인 후 성실히 답변드립니다.</p>
+      </div>
+      <p class="small">※ 이 방침은 한국어로 작성되었으며, 다른 언어로 번역된 내용과 차이가 있을 경우 한국어 원문을 기준으로 합니다.</p>
+    </section>
+
+  </article>
+</main>
+
+<footer>
+  <div class="foot-card">
+    <table>
+      <tbody>
+        <tr><th scope="row">문서</th><td>약드셨어요? 개인정보처리방침 v1.1</td></tr>
+        <tr><th scope="row">운영자</th><td>최종진</td></tr>
+        <tr><th scope="row">문의</th><td><a href="mailto:gloculartmedia@naver.com">gloculartmedia@naver.com</a></td></tr>
+        <tr><th scope="row">시행일</th><td>2027년 1월 1일</td></tr>
+      </tbody>
+    </table>
+  </div>
+</footer>
+
+</body>
+</html>

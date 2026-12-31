@@ -1,0 +1,21 @@
+{
+  "name": "yak-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "약드셨어요? - 부모님 안심 복약 기록 도우미 (Capacitor 8 Android 패키지)",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:sync": "cap sync android",
+    "android:assets": "capacitor-assets generate --android --iconBackgroundColor #e6f0fc --iconBackgroundColorDark #e6f0fc --splashBackgroundColor #e6f0fc --splashBackgroundColorDark #0f1a29",
+    "android:apk": "cd android && ./gradlew assembleDebug",
+    "android:aab": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/core": "^8.7.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.7.2"
+  }
+}

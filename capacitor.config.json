@@ -1,0 +1,11 @@
+{
+  "appId": "com.yakcheck.app",
+  "appName": "약드셨어요?",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "adjustMarginsForEdgeToEdge": "force"
+  }
+}
