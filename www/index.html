@@ -668,6 +668,54 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{transition:none !important; animation:none !important}
 }
+
+/* ---------- v4.1: splash / title cover (auto 1.5s + tap to open) ---------- */
+.splash{
+  position:fixed; inset:0; z-index:9999;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));
+  overflow:hidden; touch-action:none; overscroll-behavior:contain;
+  user-select:none; -webkit-user-select:none; cursor:pointer;
+  background:
+    radial-gradient(92% 58% at 12% 4%, var(--accent-soft) 0%, transparent 64%),
+    radial-gradient(86% 54% at 90% 100%, var(--accent-soft) 0%, transparent 62%),
+    linear-gradient(172deg, var(--ground) 0%, var(--ground-2) 100%);
+  opacity:1; transform:none;
+  transition:opacity 420ms cubic-bezier(.22,1,.36,1), transform 420ms cubic-bezier(.22,1,.36,1);
+  will-change:opacity, transform;
+  -webkit-tap-highlight-color:transparent;
+}
+.splash.leaving{opacity:0; transform:translateY(-16px) scale(1.02)}
+.splash.gone{display:none; pointer-events:none}
+.splash-bg{position:absolute; inset:0; overflow:hidden; pointer-events:none}
+.sp-blob{position:absolute; display:block; border-radius:50%; will-change:transform}
+.sp-b1{width:240px; height:240px; left:-84px; top:-76px; background:radial-gradient(circle at 38% 38%, var(--accent-soft) 0%, transparent 70%); animation:spDrift 9s ease-in-out infinite alternate}
+.sp-b2{width:330px; height:330px; right:-136px; bottom:-136px; background:radial-gradient(circle at 42% 42%, var(--fill-2) 0%, transparent 70%); opacity:.62; animation:spDrift 11s ease-in-out -3.5s infinite alternate-reverse}
+.sp-b3{width:150px; height:150px; right:8%; top:13%; background:radial-gradient(circle at 50% 50%, var(--accent-soft) 0%, transparent 70%); animation:spDrift 8s ease-in-out -2s infinite alternate}
+.sp-b4{width:130px; height:130px; left:5%; bottom:15%; background:radial-gradient(circle at 50% 50%, var(--fill) 0%, transparent 70%); animation:spDrift 10s ease-in-out -5s infinite alternate-reverse}
+@keyframes spDrift{from{transform:translate3d(0,0,0) scale(1)} to{transform:translate3d(0,-14px,0) scale(1.07)}}
+.splash-center{position:relative; display:flex; flex-direction:column; align-items:center; text-align:center; max-width:340px}
+.splash-logo{width:116px; height:116px; filter:drop-shadow(0 18px 28px rgb(15 30 60 / .22)) drop-shadow(0 3px 8px rgb(15 30 60 / .10)); animation:spPop 640ms cubic-bezier(.22,1,.36,1) both}
+.splash-logo svg{display:block; width:100%; height:100%; animation:spFloat 3.6s ease-in-out 760ms infinite}
+@keyframes spPop{from{opacity:0; transform:scale(.82) translateY(10px)} to{opacity:1; transform:none}}
+@keyframes spFloat{0%,100%{transform:translateY(0)} 50%{transform:translateY(-5px)}}
+.splash-title{margin:24px 0 0; font-size:clamp(34px, 10.4vw, 40px); line-height:1.15; font-weight:800; letter-spacing:-.04em; color:var(--accent); animation:spRise 560ms cubic-bezier(.22,1,.36,1) 110ms both}
+.splash-sub{margin:10px 0 0; font-size:15.5px; line-height:1.5; font-weight:600; letter-spacing:-.015em; color:var(--quiet); animation:spRise 560ms cubic-bezier(.22,1,.36,1) 210ms both}
+@keyframes spRise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+.splash-foot{position:absolute; left:0; right:0; bottom:calc(34px + env(safe-area-inset-bottom)); padding:0 24px; display:flex; flex-direction:column; align-items:center; gap:14px; animation:spRise 600ms cubic-bezier(.22,1,.36,1) 360ms both}
+.splash-bar{position:relative; width:132px; height:4px; border-radius:999px; background:var(--fill-2); overflow:hidden}
+.splash-bar-fill{display:block; width:100%; height:100%; border-radius:999px; transform-origin:left center; transform:scaleX(0); background:linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 50%, var(--accent) 100%); background-size:200% 100%; animation:spBar 1500ms cubic-bezier(.33,.1,.3,1) forwards, spShine 850ms linear infinite}
+@keyframes spBar{from{transform:scaleX(0)} to{transform:scaleX(1)}}
+@keyframes spShine{from{background-position:100% 0} to{background-position:-100% 0}}
+.splash-hint{display:inline-flex; align-items:center; gap:7px; min-height:36px; padding:8px 16px 8px 12px; border-radius:999px; background:var(--card); color:var(--quiet); border:1px solid var(--line); box-shadow:var(--shadow-sm); font-size:13.5px; font-weight:700; letter-spacing:-.01em; line-height:1.3; white-space:nowrap}
+.splash-hint .sp-tap{width:17px; height:17px; flex:none; color:var(--accent); animation:spTap 1.2s ease-in-out infinite}
+@keyframes spTap{0%,100%{transform:scale(1); opacity:1} 50%{transform:scale(.78); opacity:.55}}
+@media (prefers-reduced-motion: reduce){
+  .splash{transition:opacity 160ms linear !important}
+  .splash.leaving{transform:none}
+  .splash-logo, .splash-logo svg, .splash-title, .splash-sub, .splash-foot, .sp-blob, .splash-hint .sp-tap{animation:none !important}
+  .splash-bar-fill{animation:none !important; transform:scaleX(1); opacity:.6}
+}
 </style>
 <script>
 (function(){
@@ -685,6 +733,90 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
 </script>
 </head>
 <body class="role-senior">
+
+<!-- v4.1 시작 표지: 1.5초 뒤 스르륵 자동으로 열리고, 화면을 누르면 바로 열려요 (localStorage 무변경) -->
+<div class="splash" id="splash" role="region" aria-label="약드셨어요? 시작 표지. 화면을 누르면 바로 시작해요.">
+  <div class="splash-bg" aria-hidden="true">
+    <span class="sp-blob sp-b1"></span>
+    <span class="sp-blob sp-b2"></span>
+    <span class="sp-blob sp-b3"></span>
+    <span class="sp-blob sp-b4"></span>
+  </div>
+  <div class="splash-center">
+    <div class="splash-logo" aria-hidden="true">
+      <svg viewBox="0 0 120 120" focusable="false">
+        <defs>
+          <linearGradient id="spTile" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef5ff"/><stop offset="1" stop-color="#c3daf6"/></linearGradient>
+          <linearGradient id="spCap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3f80c9"/><stop offset="1" stop-color="#22518c"/></linearGradient>
+          <clipPath id="spClip"><rect x="10" y="10" width="100" height="100" rx="30"/></clipPath>
+        </defs>
+        <rect x="10" y="10" width="100" height="100" rx="30" fill="url(#spTile)"/>
+        <g clip-path="url(#spClip)">
+          <circle cx="105" cy="15" r="30" fill="#ffffff" opacity=".45"/>
+          <circle cx="12" cy="108" r="26" fill="#9fc0e8" opacity=".35"/>
+          <g transform="rotate(-38 60 60)">
+            <rect x="15" y="41.25" width="90" height="37.5" rx="18.75" fill="#ffffff" stroke="#d3e2f5" stroke-width="2.5"/>
+            <path d="M60 41.25h26.25a18.75 18.75 0 0 1 0 37.5H60Z" fill="url(#spCap)"/>
+            <path transform="translate(26.5 45.5) scale(1.1)" d="M12 20.2s-7.2-4.5-7.2-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.2 2.6c0 5.7-7.2 10.2-7.2 10.2Z" fill="#ef7d6b"/>
+            <path d="M71 60.75l6.25 6.25 13-14" fill="none" stroke="#ffffff" stroke-width="6.25" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <h1 class="splash-title">약드셨어요?</h1>
+    <p class="splash-sub">부모님 복약 기록 · 가족 안심 도우미</p>
+  </div>
+  <div class="splash-foot">
+    <div class="splash-bar" aria-hidden="true"><span class="splash-bar-fill"></span></div>
+    <div class="splash-hint"><svg class="sp-tap" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.4" fill="currentColor"/><path d="M12 2.8v3.2M12 18v3.2M2.8 12H6M18 12h3.2M5.4 5.4l2.3 2.3M16.3 16.3l2.3 2.3M18.6 5.4l-2.3 2.3M7.7 16.3l-2.3 2.3" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>화면을 누르면 바로 시작해요</div>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var el = document.getElementById('splash');
+  if (!el) return;
+  var done = false, timer = 0, fallback = 0;
+  function finish(){
+    if (el.hidden) return;
+    el.classList.add('gone');
+    el.hidden = true;
+    el.setAttribute('aria-hidden', 'true');
+    el.removeEventListener('pointerdown', dismiss);
+    el.removeEventListener('click', dismiss);
+    document.removeEventListener('keydown', onKey);
+  }
+  function dismiss(){
+    if (done) return;
+    done = true;
+    clearTimeout(timer); clearTimeout(fallback);
+    el.classList.add('leaving');
+    el.setAttribute('aria-hidden', 'true');
+    var ended = false;
+    function onEnd(e){
+      if (e && e.target !== el) return;
+      if (ended) return;
+      ended = true;
+      el.removeEventListener('transitionend', onEnd);
+      finish();
+    }
+    el.addEventListener('transitionend', onEnd);
+    fallback = setTimeout(finish, 520);
+  }
+  function onKey(e){
+    if (done) return;
+    var k = e.key;
+    if (k === 'Enter' || k === ' ' || k === 'Spacebar' || k === 'Escape' || k === 'Esc') {
+      if (e.cancelable) e.preventDefault();
+      dismiss();
+    }
+  }
+  el.addEventListener('pointerdown', dismiss);
+  el.addEventListener('click', dismiss);
+  document.addEventListener('keydown', onKey);
+  timer = setTimeout(dismiss, 1500);
+})();
+</script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <defs>
