@@ -1,6 +1,9 @@
 /*!
- * 약드셨어요? — 2단계 Firebase 동기화 어댑터 (client/firebase-sync.js)
+ * 약드셨어요? — 2단계 Firebase 동기화 어댑터 (client/firebase-sync.js) · v2 (2027-01-02)
  * ============================================================================
+ * v2에서 더한 것: ocrMedication(imageBase64, mimeType) — 약봉투 사진 → 약 추가 초안,
+ *                leaveFamily() — 서버 구성원 문서 삭제(가족 연결 해제).
+ *                (v1의 모든 메서드·설정값·FIREBASE_CONFIG 는 그대로 유지)
  * 1단계의 localStorage(yak_* 키)는 그대로 두고, 그 "옆에서" Firebase 와 동기화하는
  * 얇은 어댑터입니다. 인터넷이 없거나 Firebase 설정이 비어 있으면 아무 일도 하지 않고
  * 1단계처럼 기기 안에서만 동작합니다(오프라인 우선).
@@ -350,7 +353,9 @@
     }, function (err) {
       var raw = (err && err.code) ? String(err.code) : '';
       var code = raw.indexOf('functions/') === 0 ? raw.slice('functions/'.length) : (raw || 'call-failed');
-      throw makeErr(code, (err && err.message) || '요청을 처리하지 못했어요.');
+      var e = makeErr(code, (err && err.message) || '요청을 처리하지 못했어요.');
+      if (err && err.details !== undefined) e.details = err.details;   // v2: child-limit 등 서버 reason 전달
+      throw e;
     });
   }
 
@@ -469,6 +474,66 @@
     unsubscribeAll();
     clearFamilyCache();
     return snapshot();
+  }
+
+  /**
+   * 서버의 내 구성원 문서(members/{uid})를 지워 가족 연결을 해제한다(v2 · leaveFamily 함수).
+   * 성공하면 로컬 캐시·구독도 정리한다. 실패(오프라인·함수 미배포 등)하면 오류를 그대로 던지므로,
+   * 호출부에서 leaveFamilyLocal() 로 대체하고 "이 기기 연결만 해제됨"을 정직하게 안내하면 됩니다.
+   * @returns {Promise<Object>} snapshot + { left, remainingMembers, familyDeleted }
+   */
+  function leaveFamily() {
+    return ready().then(function () {
+      if (!state.familyId) return Object.assign(snapshot(), { left: false, remainingMembers: null, familyDeleted: false });
+      var familyId = state.familyId;
+      return callFn('leaveFamily', { familyId: familyId }).then(function (res) {
+        unsubscribeAll();
+        clearFamilyCache();
+        return Object.assign(snapshot(), {
+          left: true,
+          remainingMembers: res && typeof res.remainingMembers === 'number' ? res.remainingMembers : null,
+          familyDeleted: !!(res && res.familyDeleted)
+        });
+      });
+    });
+  }
+
+  /**
+   * 약봉투·처방전 사진을 서버(ocrMedication)로 보내 약 추가 초안을 받는다(v2).
+   * 사진은 저장되지 않으며, 돌아온 결과는 "초안"이므로 사용자가 확인·수정한 뒤 저장해야 합니다.
+   * @param {string} imageBase64  data:image/...;base64, 접두사가 있어도 됩니다.
+   * @param {string} [mimeType]   image/jpeg | image/png | image/webp
+   * @returns {Promise<{ok: boolean, meds: Array<Object>, warnings: Array<string>, plan: string, remainingFree: number|null}>}
+   */
+  function ocrMedication(imageBase64, mimeType) {
+    return ready().then(function () {
+      if (!state.familyId) throw makeErr('no-family', '가족 연결을 마친 뒤 사진 인식을 사용할 수 있어요.');
+      var raw = typeof imageBase64 === 'string' ? imageBase64.trim() : '';
+      if (!raw) throw makeErr('invalid-argument', '사진이 비어 있어요.');
+      var mime = String(mimeType || '').toLowerCase().trim();
+      var dataPrefix = /^data:([^;,]+);base64,/i.exec(raw);
+      if (dataPrefix) {
+        if (!mime) mime = dataPrefix[1].toLowerCase();
+        raw = raw.slice(dataPrefix[0].length);
+      }
+      if (mime === 'image/jpg') mime = 'image/jpeg';
+      if (['image/jpeg', 'image/png', 'image/webp'].indexOf(mime) < 0) {
+        mime = 'image/jpeg';
+      }
+      raw = raw.replace(/\s+/g, '');
+      if (!raw) throw makeErr('invalid-argument', '사진이 비어 있어요.');
+      return callFn('ocrMedication', { familyId: state.familyId, imageBase64: raw, mimeType: mime }).then(function (res) {
+        var meds = (res && Array.isArray(res.meds)) ? res.meds : [];
+        return {
+          ok: !!(res && res.ok !== false),
+          meds: meds,
+          warnings: (res && Array.isArray(res.warnings)) ? res.warnings : [],
+          plan: res && res.plan ? res.plan : 'free',
+          remainingFree: (res && typeof res.remainingFree === 'number') ? res.remainingFree : null,
+          model: res && res.model ? String(res.model) : ''
+        };
+      });
+    });
   }
 
   /* ---------------------------------------------------------------------- */
@@ -861,6 +926,8 @@
     generateInviteCode: generateInviteCode,
     joinFamily: joinFamily,
     leaveFamilyLocal: leaveFamilyLocal,
+    leaveFamily: leaveFamily,
+    ocrMedication: ocrMedication,
     pushDoseLog: pushDoseLog,
     syncTodaySchedule: syncTodaySchedule,
     saveMed: saveMed,
