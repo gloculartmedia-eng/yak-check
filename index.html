@@ -716,6 +716,81 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
   .splash-logo, .splash-logo svg, .splash-title, .splash-sub, .splash-foot, .sp-blob, .splash-hint .sp-tap{animation:none !important}
   .splash-bar-fill{animation:none !important; transform:scaleX(1); opacity:.6}
 }
+
+/* ---------- v4.3: family auto-alert (가족 자동 알림 · 초대코드 연결) ---------- */
+.btn:disabled{cursor:not-allowed; transform:none; box-shadow:none; background-color:var(--fill); background-image:none; color:var(--quiet); border-color:transparent}
+.btn:disabled:active{transform:none}
+
+/* 자녀 화면 상단 카드 */
+.fam-card{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0 0 14px; padding:14px 16px}
+.fam-card-main{display:flex; align-items:center; gap:12px; flex:1 1 200px; min-width:0}
+.fam-card-ic{width:46px; height:46px; border-radius:15px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; flex:none}
+.fam-card-ic .ic{width:24px; height:24px}
+.fam-card-body{min-width:0; flex:1}
+.fam-card-top{display:flex; align-items:center; flex-wrap:wrap; gap:4px 8px}
+.fam-card-top h2{margin:0; font-size:16.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
+.fam-badge{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; border-radius:999px; padding:3px 10px; white-space:nowrap; line-height:1.4; letter-spacing:-.01em}
+.fam-badge::before{content:""; width:6px; height:6px; border-radius:50%; background:currentColor; flex:none}
+.fam-badge.local{background:var(--amber-soft); color:var(--amber)}
+.fam-badge.on{background:var(--accent-soft); color:var(--accent)}
+.fam-card-desc{margin:4px 0 0; font-size:13px; font-weight:600; line-height:1.5; color:var(--quiet)}
+.fam-open-btn{width:100%; min-height:48px; padding:0 14px; font-size:14.5px; font-weight:800; border-radius:14px; flex:none}
+.fam-open-btn .ic{width:17px; height:17px}
+@media (min-width:600px){
+  .fam-card{flex-wrap:nowrap}
+  .fam-open-btn{width:auto; padding:0 18px}
+}
+
+/* 어르신 화면 안심 톡 아래 안내 */
+.fam-entry{margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:9px}
+.fam-entry-line{margin:0; display:flex; align-items:flex-start; justify-content:center; gap:6px; font-size:13.5px; font-weight:700; line-height:1.5; color:var(--quiet); text-align:center}
+.fam-entry-line .ic{width:16px; height:16px; margin-top:2px; color:var(--accent)}
+.fam-entry-btn{background:var(--card); color:var(--accent); border:1.5px solid var(--line); box-shadow:var(--shadow-sm); font-weight:800; font-size:14px; min-height:46px; padding:0 16px}
+.fam-entry-btn .ic{width:16px; height:16px}
+
+/* 가족 자동 알림 모달 */
+.fam-body{gap:10px; padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.fam-body > *{flex-shrink:0}
+.fam-status{display:flex; align-items:flex-start; gap:9px; background:var(--fill); border-radius:16px; padding:11px 13px}
+.fam-status-dot{width:9px; height:9px; border-radius:50%; margin-top:5px; flex:none; background:var(--amber)}
+.fam-status.on .fam-status-dot{background:var(--accent)}
+.fam-status-body{min-width:0; flex:1}
+.fam-status-k{display:block; font-size:11.5px; font-weight:700; color:var(--quiet); line-height:1.35; letter-spacing:-.01em}
+.fam-status-v{display:block; margin-top:1px; font-size:13.5px; font-weight:800; color:var(--ink); line-height:1.4; letter-spacing:-.01em}
+
+.fam-consent{position:relative; display:flex; align-items:flex-start; gap:10px; background:var(--fill); border-radius:16px; padding:12px; min-height:60px; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background-color 150ms ease-out, box-shadow 150ms ease-out}
+.fam-consent input{position:absolute; opacity:0; width:1px; height:1px; margin:0; pointer-events:none}
+.fam-consent-box{width:28px; height:28px; border-radius:9px; border:1.5px solid var(--quiet); background:var(--card); display:flex; align-items:center; justify-content:center; flex:none; color:transparent; margin-top:1px; transition:background-color 140ms ease-out, border-color 140ms ease-out}
+.fam-consent-box .ic{width:18px; height:18px; stroke-width:3}
+.fam-consent.on{background:var(--accent-soft); box-shadow:inset 0 0 0 1.5px var(--accent-line)}
+.fam-consent.on .fam-consent-box{background:var(--accent); border-color:var(--accent); color:var(--on-accent)}
+.fam-consent input:focus-visible + .fam-consent-box{outline:2px solid var(--accent); outline-offset:2px}
+.fam-consent-text{display:flex; flex-direction:column; min-width:0; flex:1}
+.fam-consent-text b{font-size:14px; font-weight:800; line-height:1.4; letter-spacing:-.01em; color:var(--ink)}
+.fam-consent-text small{display:block; margin-top:3px; font-size:12px; font-weight:600; line-height:1.5; color:var(--quiet)}
+
+.fam-tabs{display:grid; grid-template-columns:1fr 1fr; gap:4px; background:var(--fill); border-radius:16px; padding:4px}
+.fam-tab{appearance:none; -webkit-appearance:none; border:0; background:transparent; color:var(--quiet); min-height:46px; border-radius:12px; font-size:14px; font-weight:800; letter-spacing:-.015em; padding:0 6px; cursor:pointer; white-space:nowrap; transition:background-color 150ms ease-out, color 150ms ease-out, box-shadow 150ms ease-out; display:flex; align-items:center; justify-content:center; line-height:1.2}
+.fam-tab.on{background:var(--card); color:var(--accent); box-shadow:var(--shadow-sm), 0 0 0 1px var(--accent-line)}
+.fam-tab:active{transform:scale(.98)}
+@media (max-width:359px){ .fam-tab{font-size:13px; padding:0 2px} }
+
+.fam-panel{display:flex; flex-direction:column; gap:10px; min-width:0}
+.fam-lead{margin:0; font-size:13.5px; font-weight:600; line-height:1.55; color:var(--quiet)}
+.fam-honest{display:flex; align-items:flex-start; gap:8px; background:var(--accent-soft); color:var(--ink); border-radius:14px; padding:11px 12px; font-size:13px; font-weight:600; line-height:1.5}
+.fam-honest .ic{width:18px; height:18px; margin-top:1px; color:var(--accent)}
+.fam-honest span{min-width:0; flex:1}
+.fam-honest.hit{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.fam-gate{margin:-2px 0 0; text-align:center; font-size:12.5px; font-weight:700; color:var(--quiet); line-height:1.45}
+.fam-code-field input{letter-spacing:.18em; font-weight:800; text-align:center; font-size:19px}
+.fam-code-field input::placeholder{letter-spacing:0; font-weight:600; font-size:15px; color:var(--quiet)}
+.fam-code-box{background:var(--fill); border-radius:16px; padding:14px 12px; text-align:center}
+.fam-code-digits{display:block; font-size:34px; font-weight:800; letter-spacing:.24em; padding-left:.24em; color:var(--accent); line-height:1.2}
+.fam-code-exp{display:block; margin-top:5px; font-size:12.5px; font-weight:700; color:var(--quiet)}
+.fam-note{background:var(--fill); border-radius:16px; padding:12px 13px}
+.fam-note-title{margin:0 0 4px; display:flex; align-items:center; gap:6px; font-size:13px; font-weight:800; color:var(--ink); line-height:1.4}
+.fam-note-title .ic{width:16px; height:16px; color:var(--quiet)}
+.fam-note p{margin:0; font-size:12.5px; font-weight:600; line-height:1.55; color:var(--quiet)}
 </style>
 <script>
 (function(){
@@ -892,6 +967,7 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
   <div id="childRoot" hidden>
     <div id="demoBarChild"></div>
     <div id="kpiStrip"></div>
+    <div id="secFamily"></div>
     <div class="child-grid">
       <div class="csec" id="secProfile"></div>
       <div class="csec" id="secTheme"></div>
@@ -939,6 +1015,29 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
 
 <div class="modal-backdrop" id="modal" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- v4.3 가족 자동 알림(Firebase 2단계) 설정 — 지금은 자리표시자(REPLACE_ME_*)라서 로컬 전용 모드로만 동작해요.
+     PC에서 Firebase 연결을 마칠 때:
+       1) 아래 6개 값을 Firebase 콘솔 > 프로젝트 설정 > 내 앱 > 웹 앱의 firebaseConfig 값으로 바꿔요.
+       2) www/vendor/firebase/ 에 SDK 파일 4개와 www/firebase-sync.js 를 넣은 뒤, 아래 주석을 풀어요.
+       (자세한 절차: downloads/yak_check_firebase_setup_ko.md 8장 · 값이 REPLACE_ME_ 로 시작하면 외부 요청을 전혀 보내지 않아요)
+
+     <script src="vendor/firebase/firebase-app-compat.js"></script>
+     <script src="vendor/firebase/firebase-auth-compat.js"></script>
+     <script src="vendor/firebase/firebase-firestore-compat.js"></script>
+     <script src="vendor/firebase/firebase-functions-compat.js"></script>
+     <script src="firebase-sync.js"></script>
+-->
+<script>
+window.YAK_FIREBASE_CONFIG = {
+  apiKey: "REPLACE_ME_API_KEY",
+  authDomain: "REPLACE_ME_PROJECT_ID.firebaseapp.com",
+  projectId: "REPLACE_ME_PROJECT_ID",
+  storageBucket: "REPLACE_ME_PROJECT_ID.firebasestorage.app",
+  messagingSenderId: "REPLACE_ME_MESSAGING_SENDER_ID",
+  appId: "REPLACE_ME_APP_ID"
+};
+</script>
 
 <script>
 (function(){
@@ -1501,6 +1600,7 @@ var els = {
   secSettings: document.getElementById('secSettings'),
   demoBarChild: document.getElementById('demoBarChild'),
   kpiStrip: document.getElementById('kpiStrip'),
+  secFamily: document.getElementById('secFamily'),
   vitalsChartBox: document.getElementById('vitalsChartBox'),
   vitalsRecent: document.getElementById('vitalsRecent'),
   vitalForm: document.getElementById('vitalForm'),
@@ -1810,7 +1910,8 @@ function renderSenior(){
   html += hospCardHtml(hosp);
 
   html += '<button type="button" class="share-btn" data-action="share">' + ic('send') + '<span>가족에게 안심 톡 보내기</span></button>' +
-    '<p class="share-hint">오늘 복약 소식을 복사해서 가족 대화방에 붙여넣어 보내요.</p>';
+    '<p class="share-hint">오늘 복약 소식을 복사해서 가족 대화방에 붙여넣어 보내요.</p>' +
+    familySeniorHtml();
 
   els.seniorRoot.innerHTML = html;
 }
@@ -2086,6 +2187,7 @@ function renderKpi(){
 function renderChild(){
   els.demoBarChild.innerHTML = isDemoMode() ? demoBarHtml() : '';
   renderKpi();
+  renderFamily();
   renderProfile(); renderTheme(); renderStock(); renderHospital(); renderMeds(); renderAdherence(); renderVitals(); renderTips(); renderSettings();
 }
 function renderAll(){ renderSenior(); renderChild(); }
@@ -2500,6 +2602,296 @@ function askPrunePhotos(){
   });
 }
 
+/* ---------------- v4.3: 가족 자동 알림 (Firebase 2단계 연결 UI · 초대코드) ----------------
+   - window.YAK_FIREBASE_CONFIG 값이 REPLACE_ME_* 자리표시자인 동안에는 100% 로컬 전용 모드로만 동작하며
+     Firebase(외부)로 어떤 요청도 보내지 않아요.
+   - PC에서 config 값과 firebase-sync.js 를 연결하면(REPLACE_ME_* 교체) 같은 UI에서
+     초대코드 발급·가족 연결이 바로 동작해요. */
+var FB_REQUIRED_KEYS = ['apiKey', 'authDomain', 'projectId', 'appId'];
+var FAM_HINT_SENIOR_LOCAL = 'PC에서 Firebase 연결을 마치면 실제 6자리 코드가 발급돼요. 지금은 이 기기 안에만 기록돼요.';
+var FAM_HINT_CHILD_LOCAL = 'PC에서 Firebase 연결을 마치면 실제 가족 연결이 돼요. 지금은 초대 코드를 서버로 보내지 않아요.';
+var FAM_HINT_CONFIG_ONLY = '설정값은 입력됐지만 동기화 모듈(firebase-sync.js)을 아직 불러오지 못했어요. PC 안내서 8장을 확인해 주세요.';
+function fbConfig(){
+  var cfg = window.YAK_FIREBASE_CONFIG;
+  return (cfg && typeof cfg === 'object') ? cfg : null;
+}
+function fbConfigured(){
+  var cfg = fbConfig();
+  if (!cfg) return false;
+  for (var i = 0; i < FB_REQUIRED_KEYS.length; i++) {
+    var v = cfg[FB_REQUIRED_KEYS[i]];
+    if (typeof v !== 'string' || !v.trim() || v.trim().indexOf('REPLACE_ME') === 0) return false;
+  }
+  return true;
+}
+function fbBridge(){
+  var b = window.YakFirebaseSync;
+  if (b && typeof b.init === 'function' && typeof b.generateInviteCode === 'function' && typeof b.joinFamily === 'function') return b;
+  return null;
+}
+function fbMode(){
+  if (!fbConfigured()) return 'local';        // 로컬 전용 — Firebase 설정 대기 중
+  if (!fbBridge()) return 'config-only';       // 설정값은 있으나 동기화 모듈 미연결
+  return 'ready';                              // 초대코드·가족 연결 동작 가능
+}
+function getFamilyLink(){
+  var v = store.get('yak_family_link');
+  return (v && typeof v === 'object' && v.familyId) ? v : null;
+}
+function familyConnected(){ return fbMode() === 'ready' && !!getFamilyLink(); }
+function famStatus(){
+  var mode = fbMode();
+  if (mode === 'local') return { mode: mode, linked: false, badge: '준비 중 · 로컬 전용', status: '로컬 전용 모드 — Firebase 설정 대기 중' };
+  if (mode === 'config-only') return { mode: mode, linked: false, badge: '준비 중 · 로컬 전용', status: '설정값 입력됨 — firebase-sync.js 모듈 연결 대기 중' };
+  var linked = !!getFamilyLink();
+  return {
+    mode: mode, linked: linked,
+    badge: linked ? '연결됨' : '연결 준비 완료',
+    status: linked ? '연결됨 — 가족과 복약 기록을 함께 보고 있어요' : 'Firebase 연결 준비 완료 — 아직 가족 연결 전이에요'
+  };
+}
+function familyCardHtml(){
+  var st = famStatus();
+  var linked = st.linked;
+  var desc = linked
+    ? '가족과 연결됐어요. 부모님이 약을 드시면 자녀 폰으로 자동 알림이 와요.'
+    : '부모님이 약을 드시면 자녀 폰으로 바로 알려 드려요. 연결 전에는 어르신 화면의 카톡 복사 안심 톡을 써요.';
+  return '<section class="card fam-card" aria-labelledby="famCardTitle">' +
+    '<div class="fam-card-main">' +
+      '<span class="fam-card-ic" aria-hidden="true">' + ic('bell') + '</span>' +
+      '<div class="fam-card-body">' +
+        '<div class="fam-card-top"><h2 id="famCardTitle">가족 자동 알림</h2><span class="fam-badge ' + (linked ? 'on' : 'local') + '">' + esc(st.badge) + '</span></div>' +
+        '<p class="fam-card-desc">' + esc(desc) + '</p>' +
+      '</div>' +
+    '</div>' +
+    '<button type="button" class="btn primary-soft fam-open-btn" data-act="open-family">' + ic('users') + (linked ? '연결 관리' : '초대코드로 연결') + '</button>' +
+  '</section>';
+}
+function renderFamily(){
+  els.secFamily.innerHTML = familyCardHtml();
+}
+function familySeniorHtml(){
+  var linked = familyConnected();
+  return '<section class="fam-entry" aria-label="가족 자동 알림">' +
+    '<p class="fam-entry-line">' + ic('info') + '<span>' + (linked ? '자녀와 연결됐어요. 약을 드시면 자동으로 알려 드려요.' : '자녀 연결 전에는 카톡 복사 안심톡을 써요') + '</span></p>' +
+    '<button type="button" class="btn sm fam-entry-btn" data-action="open-family">' + ic('bell') + (linked ? '가족 자동 알림 관리' : '가족 자동 알림 설정') + '</button>' +
+  '</section>';
+}
+function fbErrMsg(err, fallback){
+  if (err && typeof err.message === 'string' && err.message.trim()) {
+    var m = err.message.trim();
+    if (/[가-힣]/.test(m)) return m;
+  }
+  var code = (err && err.code) ? String(err.code) : '';
+  if (code.indexOf('no-family') >= 0) return '먼저 가족을 만들거나 초대 코드로 참여해 주세요.';
+  if (code.indexOf('already-child') >= 0) return '이 기기는 이미 자녀로 연결돼 있어요. 자녀용 탭에서 연결을 확인해 주세요.';
+  if (code.indexOf('resource-exhausted') >= 0) return '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.';
+  if (code.indexOf('unavailable') >= 0 || code.indexOf('network') >= 0) return '인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+  if (code.indexOf('sdk-missing') >= 0) return 'Firebase 동기화 모듈을 불러오지 못했어요.';
+  return fallback || '요청을 처리하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+}
+function openFamilyModal(initialTab){
+  var st = famStatus();
+  var mode = st.mode;
+  var tab = (initialTab === 'child') ? 'child' : 'senior';
+  var seniorHint = mode === 'local' ? FAM_HINT_SENIOR_LOCAL : FAM_HINT_CONFIG_ONLY;
+  var childHint = mode === 'local' ? FAM_HINT_CHILD_LOCAL : FAM_HINT_CONFIG_ONLY;
+  var showHint = mode !== 'ready';
+  var body = '';
+
+  body += '<div class="fam-status' + (st.linked ? ' on' : '') + '" role="status">' +
+    '<span class="fam-status-dot" aria-hidden="true"></span>' +
+    '<div class="fam-status-body"><span class="fam-status-k">서버 연결 상태</span><span class="fam-status-v" id="famStatusText">' + esc(st.status) + '</span></div>' +
+  '</div>';
+
+  body += '<label class="fam-consent" for="famConsent">' +
+    '<input type="checkbox" id="famConsent" aria-describedby="famConsentDesc">' +
+    '<span class="fam-consent-box" aria-hidden="true">' + ic('check') + '</span>' +
+    '<span class="fam-consent-text"><b>개인정보·건강정보 처리 및 클라우드 저장에 동의해요</b>' +
+    '<small id="famConsentDesc">동의하면 복약 기록·약 이름·혈압·혈당·호칭·알림 기기 정보가 Google Firebase(서울 리전)에 암호화되어 저장되고, 연결된 가족만 볼 수 있어요. 동의하지 않으면 이 기기 안에만 저장돼요.</small></span>' +
+  '</label>';
+
+  body += '<div class="fam-tabs" role="tablist" aria-label="가족 연결 역할 선택">' +
+    '<button type="button" class="fam-tab' + (tab === 'senior' ? ' on' : '') + '" id="famTabSenior" role="tab" aria-selected="' + (tab === 'senior') + '" aria-controls="famPanelSenior" tabindex="' + (tab === 'senior' ? '0' : '-1') + '" data-fam-tab="senior">부모님(어르신)용</button>' +
+    '<button type="button" class="fam-tab' + (tab === 'child' ? ' on' : '') + '" id="famTabChild" role="tab" aria-selected="' + (tab === 'child') + '" aria-controls="famPanelChild" tabindex="' + (tab === 'child' ? '0' : '-1') + '" data-fam-tab="child">자녀용</button>' +
+  '</div>';
+
+  body += '<section class="fam-panel" id="famPanelSenior" role="tabpanel" aria-labelledby="famTabSenior"' + (tab === 'senior' ? '' : ' hidden') + '>' +
+    '<p class="fam-lead">부모님(어르신) 폰에서 6자리 초대코드를 만들어 자녀에게 알려 주면, 자녀가 그 코드를 입력해 가족으로 연결돼요.</p>' +
+    (showHint ? '<div class="fam-honest" id="famSeniorHint">' + ic('info') + '<span id="famSeniorHintText">' + esc(seniorHint) + '</span></div>' : '') +
+    '<div class="fam-code-box" id="famCodeBox" hidden><span class="fam-code-digits" id="famCodeDigits"></span><span class="fam-code-exp">24시간 안에 자녀가 입력해 주세요 · 1회용</span></div>' +
+    '<p class="form-err" id="famSeniorErr" hidden></p>' +
+    '<button type="button" class="btn primary full" id="famMakeCode" data-fam-act="make-code" disabled>6자리 초대코드 만들기</button>' +
+    '<p class="fam-gate" id="famGateSenior">위 동의에 체크하면 버튼이 열려요</p>' +
+  '</section>';
+
+  body += '<section class="fam-panel" id="famPanelChild" role="tabpanel" aria-labelledby="famTabChild"' + (tab === 'child' ? '' : ' hidden') + '>' +
+    '<p class="fam-lead">부모님(어르신) 폰에 뜬 6자리 초대코드를 입력하면 가족으로 연결돼요.</p>' +
+    (showHint ? '<div class="fam-honest" id="famChildHint">' + ic('info') + '<span id="famChildHintText">' + esc(childHint) + '</span></div>' : '') +
+    '<label class="field fam-code-field"><span>6자리 초대코드</span><input type="text" id="famCodeInput" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="숫자 6자리" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="famCodeErr"></label>' +
+    '<p class="form-err" id="famCodeErr" hidden></p>' +
+    '<button type="button" class="btn primary full" id="famJoinBtn" data-fam-act="join" disabled>가족 연결하기</button>' +
+    '<p class="fam-gate" id="famGateChild">위 동의에 체크하면 버튼이 열려요</p>' +
+  '</section>';
+
+  body += '<div class="fam-note">' +
+    '<p class="fam-note-title">' + ic('shield') + '연결 해제 · 서버 데이터 삭제 안내</p>' +
+    '<p>가족 연결을 해제하면 이 기기의 연결만 끊겨요. 서버에 저장된 기록 삭제는 gloculartmedia@naver.com 으로 요청해 주세요. 연결 전에는 서버로 아무것도 보내지 않아요.</p>' +
+  '</div>';
+
+  openModal(
+    sheetHead('가족 자동 알림') +
+    '<div class="sheet-body fam-body">' + body + '</div>'
+  );
+
+  var modalEl = els.modal;
+  var consent = document.getElementById('famConsent');
+  var consentWrap = modalEl.querySelector('.fam-consent');
+  var makeBtn = document.getElementById('famMakeCode');
+  var joinBtn = document.getElementById('famJoinBtn');
+  var codeInput = document.getElementById('famCodeInput');
+  var codeErr = document.getElementById('famCodeErr');
+  var seniorErr = document.getElementById('famSeniorErr');
+  var gateSenior = document.getElementById('famGateSenior');
+  var gateChild = document.getElementById('famGateChild');
+  var seniorHintBox = document.getElementById('famSeniorHint');
+  var seniorHintText = document.getElementById('famSeniorHintText');
+  var childHintBox = document.getElementById('famChildHint');
+  var childHintText = document.getElementById('famChildHintText');
+  var codeBox = document.getElementById('famCodeBox');
+  var codeDigits = document.getElementById('famCodeDigits');
+  var panelSenior = document.getElementById('famPanelSenior');
+  var panelChild = document.getElementById('famPanelChild');
+  var tabSenior = document.getElementById('famTabSenior');
+  var tabChild = document.getElementById('famTabChild');
+
+  function syncConsent(){
+    var on = !!(consent && consent.checked);
+    if (consentWrap) consentWrap.classList.toggle('on', on);
+    if (makeBtn) makeBtn.disabled = !on;
+    if (joinBtn) joinBtn.disabled = !on;
+    if (gateSenior) gateSenior.hidden = on;
+    if (gateChild) gateChild.hidden = on;
+  }
+  function setBusy(btn, busy){
+    if (!btn) return;
+    if (busy) { btn.disabled = true; btn.setAttribute('aria-busy', 'true'); }
+    else { btn.removeAttribute('aria-busy'); syncConsent(); }
+  }
+  if (consent) consent.addEventListener('change', syncConsent);
+  syncConsent();
+
+  function setTab(which){
+    var seniorOn = which === 'senior';
+    if (tabSenior) { tabSenior.classList.toggle('on', seniorOn); tabSenior.setAttribute('aria-selected', seniorOn ? 'true' : 'false'); tabSenior.tabIndex = seniorOn ? 0 : -1; }
+    if (tabChild) { tabChild.classList.toggle('on', !seniorOn); tabChild.setAttribute('aria-selected', !seniorOn ? 'true' : 'false'); tabChild.tabIndex = seniorOn ? -1 : 0; }
+    if (panelSenior) panelSenior.hidden = !seniorOn;
+    if (panelChild) panelChild.hidden = seniorOn;
+  }
+  function onTabKey(e){
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    var cur = (tabChild && tabChild.classList.contains('on')) ? 'child' : 'senior';
+    var next = cur === 'senior' ? 'child' : 'senior';
+    setTab(next);
+    var el = next === 'child' ? tabChild : tabSenior;
+    if (el) { try { el.focus(); } catch(err){} }
+  }
+  if (tabSenior) { tabSenior.addEventListener('click', function(){ setTab('senior'); }); tabSenior.addEventListener('keydown', onTabKey); }
+  if (tabChild) { tabChild.addEventListener('click', function(){ setTab('child'); }); tabChild.addEventListener('keydown', onTabKey); }
+
+  function resetChildHint(){
+    if (codeErr) { codeErr.hidden = true; codeErr.textContent = ''; }
+    if (childHintBox) childHintBox.classList.remove('hit');
+    if (childHintText && showHint) childHintText.textContent = childHint;
+  }
+  if (codeInput) {
+    codeInput.addEventListener('input', function(){
+      var digits = codeInput.value.replace(/[^0-9]/g, '').slice(0, 6);
+      if (codeInput.value !== digits) codeInput.value = digits;
+      resetChildHint();
+    });
+    codeInput.addEventListener('keydown', function(e){
+      if (e.key === 'Enter') { e.preventDefault(); if (joinBtn && !joinBtn.disabled) joinBtn.click(); }
+    });
+  }
+
+  if (makeBtn) makeBtn.addEventListener('click', function(){
+    if (!consent || !consent.checked) return;
+    if (seniorErr) { seniorErr.hidden = true; seniorErr.textContent = ''; }
+    if (mode !== 'ready') {
+      if (seniorHintBox) seniorHintBox.classList.add('hit');
+      if (seniorHintText) seniorHintText.textContent = mode === 'local' ? FAM_HINT_SENIOR_LOCAL : FAM_HINT_CONFIG_ONLY;
+      toast(mode === 'local' ? 'PC에서 Firebase 연결을 마치면 실제 6자리 코드가 발급돼요.' : 'firebase-sync.js 모듈 연결 후에 초대 코드가 발급돼요.');
+      return;
+    }
+    var bridge = fbBridge();
+    setBusy(makeBtn, true);
+    bridge.init().then(function(s){
+      if (s && s.familyId && s.role === 'child') {
+        var e1 = new Error('이 기기는 이미 자녀로 연결돼 있어요. 자녀용 탭에서 연결을 확인해 주세요.'); e1.code = 'already-child'; throw e1;
+      }
+      if (s && s.familyId) return null;
+      return bridge.createFamily({ name: '우리 가족', role: 'senior', displayName: getNickname() });
+    }).then(function(){
+      return bridge.generateInviteCode({ role: 'child' });
+    }).then(function(r){
+      var code = (r && r.code) ? String(r.code) : '';
+      if (!/^[0-9]{6}$/.test(code)) { var e2 = new Error('초대 코드를 받지 못했어요. 다시 시도해 주세요.'); e2.code = 'bad-code'; throw e2; }
+      var snap = bridge.getStatus ? bridge.getStatus() : {};
+      store.set('yak_family_link', { familyId: (r && r.familyId) || (snap && snap.familyId) || '', role: 'senior', connectedAt: Date.now() });
+      if (codeBox) codeBox.hidden = false;
+      if (codeDigits) codeDigits.textContent = code;
+      var statusTextEl = document.getElementById('famStatusText');
+      var statusBox = modalEl.querySelector('.fam-status');
+      if (statusBox) statusBox.classList.add('on');
+      if (statusTextEl) statusTextEl.textContent = '연결됨 — 가족과 복약 기록을 함께 보고 있어요';
+      renderAll();
+      toast('6자리 초대 코드를 만들었어요. 자녀에게 알려 주세요.');
+    }).then(function(){ setBusy(makeBtn, false); }, function(err){
+      var msg = fbErrMsg(err, '초대 코드를 만들지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      if (seniorErr) showErr(seniorErr, msg);
+      toast(msg, 'error');
+      setBusy(makeBtn, false);
+    });
+  });
+
+  if (joinBtn) joinBtn.addEventListener('click', function(){
+    if (!consent || !consent.checked) return;
+    var digits = codeInput ? codeInput.value.replace(/[^0-9]/g, '') : '';
+    if (codeInput && codeInput.value !== digits) codeInput.value = digits;
+    if (codeErr) { codeErr.hidden = true; codeErr.textContent = ''; }
+    if (!/^[0-9]{6}$/.test(digits)) {
+      showErr(codeErr, '초대 코드 6자리 숫자를 모두 입력해 주세요.');
+      if (codeInput) { try { codeInput.focus(); } catch(err){} }
+      return;
+    }
+    if (mode !== 'ready') {
+      if (childHintBox) childHintBox.classList.add('hit');
+      if (childHintText) childHintText.textContent = mode === 'local'
+        ? '입력한 코드는 6자리 형식이 맞아요. PC에서 Firebase 연결을 마치면 실제 가족 연결이 돼요.'
+        : '입력한 코드는 6자리 형식이 맞아요. firebase-sync.js 모듈을 연결하면 가족 연결이 돼요.';
+      toast(mode === 'local' ? 'PC에서 Firebase 연결을 마치면 실제 가족 연결이 돼요.' : 'firebase-sync.js 모듈 연결 후에 가족 연결이 돼요.');
+      return;
+    }
+    var bridge2 = fbBridge();
+    setBusy(joinBtn, true);
+    bridge2.init().then(function(){
+      return bridge2.joinFamily(digits, { displayName: '자녀' });
+    }).then(function(res){
+      store.set('yak_family_link', { familyId: (res && res.familyId) || '', role: (res && res.role) || 'child', connectedAt: Date.now() });
+      closeModal();
+      renderAll();
+      toast('가족 연결이 됐어요! 이제 부모님이 약을 드시면 자동으로 알려 드려요.');
+    }).then(function(){ setBusy(joinBtn, false); }, function(err){
+      var msg = fbErrMsg(err, '가족 연결을 하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
+      showErr(codeErr, msg);
+      toast(msg, 'error');
+      setBusy(joinBtn, false);
+    });
+  });
+}
+
 /* ---------------- event wiring ---------------- */
 els.roleSenior.addEventListener('click', function(){ if (currentRole !== 'senior') setRole('senior'); });
 els.roleChild.addEventListener('click', function(){ if (currentRole !== 'child') setRole('child'); });
@@ -2519,6 +2911,7 @@ els.seniorRoot.addEventListener('click', function(e){
   else if (action === 'photo-view' && id) openPhotoModal(id);
   else if (action === 'photo-del' && id) askDeletePhoto(id);
   else if (action === 'share') handleShare();
+  else if (action === 'open-family') openFamilyModal('senior');
   else if (action === 'onboard-add') openMedModal(null);
   else if (action === 'onboard-demo') startDemo();
   else if (action === 'demo-wipe') wipeDemo();
@@ -2557,6 +2950,7 @@ els.childRoot.addEventListener('click', function(e){
   else if (act === 'open-policy') openPolicyModal();
   else if (act === 'reset-all') askResetAll();
   else if (act === 'prune-photos') askPrunePhotos();
+  else if (act === 'open-family') openFamilyModal('child');
   else if (act === 'demo-wipe') wipeDemo();
 });
 els.childRoot.addEventListener('change', function(e){
