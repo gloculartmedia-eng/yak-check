@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>약드셨어요?</title>
+<title>약톡톡</title>
 <style>
 /* ---------- soft pastel themes: sky (default) / peach / lavender / rose ---------- */
 :root, html[data-theme="sky"]{
@@ -721,7 +721,7 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
 .btn:disabled{cursor:not-allowed; transform:none; box-shadow:none; background-color:var(--fill); background-image:none; color:var(--quiet); border-color:transparent}
 .btn:disabled:active{transform:none}
 
-/* 자녀 화면 상단 카드 */
+/* 챙기는 가족 화면 상단 카드 */
 .fam-card{display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:0 0 14px; padding:14px 16px}
 .fam-card-main{display:flex; align-items:center; gap:12px; flex:1 1 200px; min-width:0}
 .fam-card-ic{width:46px; height:46px; border-radius:15px; background:var(--accent-soft); color:var(--accent); display:flex; align-items:center; justify-content:center; flex:none}
@@ -741,7 +741,7 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
   .fam-open-btn{width:auto; padding:0 18px}
 }
 
-/* 어르신 화면 안심 톡 아래 안내 */
+/* 약 먹는 사람 화면 안심 톡 아래 안내 */
 .fam-entry{margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:9px}
 .fam-entry-line{margin:0; display:flex; align-items:flex-start; justify-content:center; gap:6px; font-size:13.5px; font-weight:700; line-height:1.5; color:var(--quiet); text-align:center}
 .fam-entry-line .ic{width:16px; height:16px; margin-top:2px; color:var(--accent)}
@@ -910,7 +910,7 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
 <body class="role-senior">
 
 <!-- v4.2 시작 표지: 3초 뒤 스르륵 자동으로 열리고, 화면을 누르면 바로 열려요 (localStorage 무변경) -->
-<div class="splash" id="splash" role="region" aria-label="약드셨어요? 시작 표지. 화면을 누르면 바로 시작해요.">
+<div class="splash" id="splash" role="region" aria-label="약톡톡 시작 표지. 화면을 누르면 바로 시작해요.">
   <div class="splash-bg" aria-hidden="true">
     <span class="sp-blob sp-b1"></span>
     <span class="sp-blob sp-b2"></span>
@@ -938,8 +938,8 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
         </g>
       </svg>
     </div>
-    <h1 class="splash-title">약드셨어요?</h1>
-    <p class="splash-sub">부모님 복약 기록 · 가족 안심 도우미</p>
+    <h1 class="splash-title">약톡톡</h1>
+    <p class="splash-sub">우리 가족 복약 기록 · 안심 알림</p>
   </div>
   <div class="splash-foot">
     <div class="splash-bar" aria-hidden="true"><span class="splash-bar-fill"></span></div>
@@ -1048,15 +1048,15 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
           </svg>
         </span>
         <span class="brand-text">
-          <span class="brand">약드셨어요?</span>
-          <span class="brand-badge">복약 기록 도우미</span>
+          <span class="brand">약톡톡</span>
+          <span class="brand-badge">온 가족 복약 기록</span>
         </span>
       </div>
     </div>
     <div class="role-switch" role="tablist" aria-label="화면 선택">
       <span class="role-thumb" aria-hidden="true"></span>
-      <button type="button" class="role-btn on" id="roleSenior" role="tab" aria-selected="true" data-role="senior"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg>어르신 화면</button>
-      <button type="button" class="role-btn" id="roleChild" role="tab" aria-selected="false" data-role="child"><svg class="ic" aria-hidden="true"><use href="#i-users"></use></svg>자녀 화면</button>
+      <button type="button" class="role-btn on" id="roleSenior" role="tab" aria-selected="true" data-role="senior"><svg class="ic" aria-hidden="true"><use href="#i-user"></use></svg>약 먹는 사람</button>
+      <button type="button" class="role-btn" id="roleChild" role="tab" aria-selected="false" data-role="child"><svg class="ic" aria-hidden="true"><use href="#i-users"></use></svg>챙기는 가족</button>
     </div>
   </div>
 </header>
@@ -1109,7 +1109,7 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
   </div>
 
   <footer class="disclaimer">
-    <p>이 앱은 의료 진단·처방·예방·치료를 대체하지 않는 복약 기록 도우미입니다. 건강 이상 시 반드시 의료진과 상담하세요.</p>
+    <p>이 앱은 의료 진단·처방·예방·치료를 대체하지 않는 우리 가족 복약 기록 도우미입니다. 건강 이상 시 반드시 의료진과 상담하세요.</p>
   </footer>
 </main>
 
@@ -1370,7 +1370,7 @@ function initData(){
 }
 
 /* ---------------- getters ---------------- */
-function getNickname(){ var v = store.get('yak_nickname'); return (typeof v === 'string' && v.trim()) ? v.trim() : '어머니'; }
+function getNickname(){ var v = store.get('yak_nickname'); return (typeof v === 'string' && v.trim()) ? v.trim() : '우리 가족'; }
 function getHospital(){ var v = store.get('yak_hospital'); return (v && typeof v === 'object') ? v : { date:'', clinic:'', memo:'' }; }
 function getMedOrder(){ var v = store.get('yak_med_order'); return Array.isArray(v) ? v : []; }
 function getMed(id){ var v = store.get('yak_med_' + id); return (v && typeof v === 'object') ? v : null; }
@@ -1451,7 +1451,7 @@ function medCreatedMap(meds){
   return map;
 }
 /* 복약률: 약이 등록된 날(createdAt)부터만 집계. 등록 전 날짜는 '기록 전'으로 분모에서 뺀다.
-   오늘은 아직 드시기 전이면 '오늘 예정'으로 분모에서 빼고, 하나라도 드셨으면 집계에 넣는다. */
+   오늘은 아직 먹기 전이면 '오늘 예정'으로 분모에서 빼고, 하나라도 먹었으면 집계에 넣는다. */
 function adherenceData(meds){
   var end = todayDate();
   var start = addDays(end, -29);
@@ -1602,9 +1602,9 @@ function buildShareText(){
   if (!meds.length) {
     text = '오늘 등록된 약이 없어요.';
   } else if (!taken.length) {
-    text = '오늘 아직 드신 약이 없어요.';
+    text = '오늘 아직 먹은 약이 없어요.';
   } else if (!notYet.length) {
-    text = '오늘 약을 모두 드셨어요! (' + taken.join(', ') + ')';
+    text = '오늘 약을 모두 먹었어요! (' + taken.join(', ') + ')';
   } else {
     text = '오늘 ' + taken.join(', ') + ' 먹었어요! 아직 안 드신 약: ' + notYet.join(', ') + '.';
   }
@@ -1825,7 +1825,7 @@ function onboardingHtml(){
     '<div class="onboard-hero">' +
       onboardArt() +
       '<h2 class="onboard-title">어서 오세요!</h2>' +
-      '<p class="onboard-lead">아직 등록된 약이 없어요.<br>첫 약을 등록하면 오늘 드신 약을 큰 버튼으로 쉽게 기록할 수 있어요.</p>' +
+      '<p class="onboard-lead">아직 등록된 약이 없어요.<br>부모님·아이·부부, 우리 가족 누구나 쓰는 복약 기록이에요. 첫 약을 등록하면 오늘 먹을 약을 큰 버튼으로 쉽게 기록할 수 있어요.</p>' +
     '</div>' +
     '<ul class="feature-grid">' +
       '<li class="feature"><span class="feat-ic feat-1" aria-hidden="true">' + ic('check') + '</span><b>큰 버튼 한 번으로 복용 기록</b></li>' +
@@ -1974,8 +1974,8 @@ function renderSenior(){
     html += '<section class="hero hero-done" aria-live="polite">' +
       progressRingHtml(100, '오늘 복약 ' + total + '개 중 ' + total + '개 모두 완료', true) +
       '<div class="hero-body">' +
-        '<h1 class="hero-greet">오늘 약을 모두 드셨어요!</h1>' +
-        '<p class="hero-msg">' + esc(nickname) + ' 오늘도 잘 챙기셨어요.</p>' +
+        '<h1 class="hero-greet">오늘 약을 모두 먹었어요!</h1>' +
+        '<p class="hero-msg">' + esc(nickname) + ' 오늘도 잘 챙겼어요.</p>' +
         '<div class="hero-pills"><span class="pill pill-done">' + ic('check') + '완료 ' + total + '</span><span class="pill pill-rest">남음 0</span></div>' +
       '</div>' +
     '</section>';
@@ -1984,12 +1984,12 @@ function renderSenior(){
       '<span class="hosp-ic" aria-hidden="true">' + ic('pill') + '</span>' +
       '<div class="hero-body">' +
         '<h1 class="hero-greet">' + esc(greetingText()) + '</h1>' +
-        '<p class="hero-sub">오늘 드실 약이 없어요. 자녀 화면에서 약을 추가해 주세요.</p>' +
+        '<p class="hero-sub">오늘 먹을 약이 없어요. 챙기는 가족 화면에서 약을 추가해 주세요.</p>' +
       '</div>' +
     '</section>';
   } else {
     var pct = Math.round(takenCount / total * 100);
-    var msg = takenCount === 0 ? '첫 약을 챙겨 드세요' : (remaining === 1 ? '한 개만 남았어요' : '남은 약 ' + remaining + '개');
+    var msg = takenCount === 0 ? '첫 약을 챙겨 보세요' : (remaining === 1 ? '한 개만 남았어요' : '남은 약 ' + remaining + '개');
     html += '<section class="hero" aria-live="polite">' +
       progressRingHtml(pct, '오늘 복약 ' + total + '개 중 ' + takenCount + '개 완료 (' + pct + '%)') +
       '<div class="hero-body">' +
@@ -2001,7 +2001,7 @@ function renderSenior(){
   }
 
   if (meds.length) {
-    html += '<section class="dose-list" aria-label="오늘 드실 약 목록">';
+    html += '<section class="dose-list" aria-label="오늘 먹을 약 목록">';
     meds.forEach(function(m){ html += renderDoseCard(m, log); });
     html += '</section>';
   }
@@ -2031,7 +2031,7 @@ function renderProfile(){
       '</div>' +
       '<button type="button" class="btn sm" data-act="edit-nick">' + ic('edit') + '이름 수정</button>' +
     '</div>' +
-    '<p class="mode-note">여기서 바꾼 내용은 어르신 화면에 바로 반영돼요.</p>' +
+    '<p class="mode-note">여기서 바꾼 내용은 약 먹는 사람 화면에 바로 반영돼요.</p>' +
     '<p class="stage1-inline">1단계: 화면 복용 체크 &amp; 기록 (OS 자동 알림은 2단계 업데이트 예정)</p>';
 }
 function renderStock(){
@@ -2049,7 +2049,7 @@ function renderStock(){
         '<div class="stock-head">' + ic('alert') + '<span>약이 얼마 안 남았어요</span></div>' +
         low.map(function(x){
           return '<p class="stock-line"><b>' + esc(shortMedName(x.m.name)) + '</b> ' +
-            (x.days > 0 ? x.days + '일치 남음' : '다 드셨어요') + ' — 병원 예약 챙기세요!</p>';
+            (x.days > 0 ? x.days + '일치 남음' : '다 먹었어요') + ' — 병원 예약 챙기세요!</p>';
         }).join('') +
       '</div>';
   } else {
@@ -2078,7 +2078,7 @@ function renderMeds(){
   var rows = meds.map(function(m){
     var s = stockInfo(m);
     var lowCls = s && s.days <= 7 ? ' warn' : '';
-    var stockTxt = s ? (s.days > 0 ? '남은 약 ' + s.days + '일치' : '남은 약 0일치 · 다 드셨어요') : '';
+    var stockTxt = s ? (s.days > 0 ? '남은 약 ' + s.days + '일치' : '남은 약 0일치 · 다 먹었어요') : '';
     return '<li class="med-row">' +
       '<div class="med-info">' +
         '<div class="med-name">' + esc(m.name) + '</div>' +
@@ -2094,7 +2094,7 @@ function renderMeds(){
   els.secMeds.innerHTML =
     '<section class="card">' +
       '<div class="sec-head"><h2>복용 중인 약</h2><button type="button" class="btn sm primary-soft" data-act="add-med">' + ic('plus') + '약 추가</button></div>' +
-      (meds.length ? '<ul class="med-list">' + rows + '</ul>' : '<p class="empty-note">아직 등록된 약이 없어요. 약 추가로 어르신께 드실 약을 등록해 주세요.</p>') +
+      (meds.length ? '<ul class="med-list">' + rows + '</ul>' : '<p class="empty-note">아직 등록된 약이 없어요. 약 추가로 먹을 약을 등록해 주세요.</p>') +
     '</section>';
 }
 function stateKo(s){
@@ -2169,16 +2169,16 @@ function renderVitals(){
 }
 function renderTips(){
   var items = [
-    { key:'yak_tip_reminder', title:'알림 권한 허용', desc:'2단계 자동 알림이 열리면 설정 > 앱 > 약드셨어요? > 알림 허용으로 바꿔 주세요.', icon:'bell' },
-    { key:'yak_tip_dnd', title:'방해금지 예외', desc:'방해금지 모드에서도 약드셨어요? 알림이 오도록 예외에 넣어 주세요.', icon:'moon' },
-    { key:'yak_tip_battery', title:'배터리 최적화 해제', desc:'배터리 절약 설정에서 약드셨어요?를 최적화 예외로 지정해 주세요.', icon:'battery' }
+    { key:'yak_tip_reminder', title:'알림 권한 허용', desc:'2단계 자동 알림이 열리면 설정 > 앱 > 약톡톡 > 알림 허용으로 바꿔 주세요.', icon:'bell' },
+    { key:'yak_tip_dnd', title:'방해금지 예외', desc:'방해금지 모드에서도 약톡톡 알림이 오도록 예외에 넣어 주세요.', icon:'moon' },
+    { key:'yak_tip_battery', title:'배터리 최적화 해제', desc:'배터리 절약 설정에서 약톡톡을 최적화 예외로 지정해 주세요.', icon:'battery' }
   ];
   var checkedCount = items.filter(function(it){ return store.get(it.key) === true; }).length;
   els.secTips.innerHTML =
     '<section class="card tips-card">' +
       '<div class="sec-head"><h2>2단계 자동 알림 준비 점검</h2><span class="tag">' + checkedCount + '/3 확인</span></div>' +
       '<div class="stage1-banner">' + ic('info') + '<span>1단계: 화면 복용 체크 &amp; 기록 (OS 자동 알림은 2단계 업데이트 예정)</span></div>' +
-      '<p class="tips-lead">지금 1단계에서는 휴대폰 알림이 울리지 않아요. 기기에 설정해 둔 알람 시계를 함께 써 주세요. 아래 3가지는 2단계 업데이트에서 자동 알림이 열렸을 때 ' + esc(getNickname()) + ' 폰에서 확인할 항목이에요.</p>' +
+      '<p class="tips-lead">지금 1단계에서는 휴대폰 알림이 울리지 않아요. 기기에 설정해 둔 알람 시계를 함께 써 주세요. 아래 3가지는 2단계 업데이트에서 자동 알림이 열렸을 때 약 먹는 사람 기기에서 확인할 항목이에요.</p>' +
       '<div class="tip-list">' +
         items.map(function(it){
           var on = store.get(it.key) === true;
@@ -2195,7 +2195,7 @@ function renderTips(){
       '<div class="stage2">' + ic('info') +
         '<div>' +
           '<p class="stage2-title">2단계 업데이트에서 열리는 것</p>' +
-          '<p class="stage2-desc">가족이 보낸 알림이 어르신 폰에 자동으로 울리고, 무음·배터리 절약으로 알림이 꺼진 상태를 감지해 알려 드려요. 1단계는 어르신 화면에서 직접 기록하고 가족에게 안심 톡을 보내는 방식이에요.</p>' +
+          '<p class="stage2-desc">가족이 보낸 알림이 약 먹는 사람 폰에 자동으로 울리고, 무음·배터리 절약으로 알림이 꺼진 상태를 감지해 알려 드려요. 1단계는 약 먹는 사람 화면에서 직접 기록하고 가족에게 안심 톡을 보내는 방식이에요.</p>' +
         '</div>' +
       '</div>' +
     '</section>';
@@ -2213,7 +2213,7 @@ function renderSettings(){
       '</div>' +
       '<div class="set-block">' +
         '<p class="set-title">프리미엄 혜택</p>' +
-        '<p class="set-desc">형제·자매 함께 연결(보호자 최대 5명), 약봉투 사진 인식, 병원 제출용 PDF 리포트, 미복용·재고 알림 혜택을 미리 비교해 보세요.</p>' +
+        '<p class="set-desc">가족 여럿 함께 연결(챙기는 가족 최대 5명), 약봉투 사진 인식, 병원 제출용 PDF 리포트, 미복용·재고 알림 혜택을 미리 비교해 보세요.</p>' +
         '<button type="button" class="btn ghost sm" data-act="open-premium">' + ic('stars') + '프리미엄 혜택 보기</button>' +
       '</div>' +
       '<div class="set-block">' +
@@ -2240,7 +2240,7 @@ function renderTheme(){
   els.secTheme.innerHTML =
     '<section class="card theme-card">' +
       '<div class="sec-head"><h2>화면 테마</h2><span class="tag">' + THEME_NAMES[cur] + '</span></div>' +
-      '<p class="theme-lead">눈이 편한 색으로 골라 주세요. 어르신 화면과 자녀 화면에 바로 바뀌어요.</p>' +
+      '<p class="theme-lead">눈이 편한 색으로 골라 주세요. 약 먹는 사람 화면과 챙기는 가족 화면에 바로 바뀌어요.</p>' +
       '<div class="theme-grid" role="radiogroup" aria-label="화면 테마 선택">' + opts + '</div>' +
     '</section>';
 }
@@ -2328,7 +2328,7 @@ function takeDose(id){
   renderSenior();
   var meds = getMeds();
   var taken = meds.filter(function(m){ return !!log[m.id]; }).length;
-  if (meds.length && taken === meds.length) toast('오늘 약을 모두 드셨어요! 정말 잘하셨어요.');
+  if (meds.length && taken === meds.length) toast('오늘 약을 모두 먹었어요! 정말 잘했어요.');
   else toast('오늘 ' + (med.slot || '') + ' 약을 기록했어요.');
 }
 function askUndo(id){
@@ -2348,7 +2348,7 @@ function askUndo(id){
       store.remove(photoKey(dk, id));
       if (typeof YakSync !== 'undefined') YakSync.pushDose(med, 'pending');
       renderSenior();
-      toast('되돌렸어요. 드셨으면 다시 눌러 주세요.');
+      toast('되돌렸어요. 먹었으면 다시 눌러 주세요.');
     }
   });
 }
@@ -2501,7 +2501,7 @@ function openNickModal(){
   openModal(
     sheetHead('이름 수정') +
     '<div class="sheet-body">' +
-      '<label class="field"><span>어르신을 부르는 이름</span><input type="text" id="fNick" maxlength="12" placeholder="예: 어머니" value="' + esc(getNickname()) + '" autocomplete="off"><small class="field-hint">어르신 화면 인사말과 병원 요약지에 쓰여요.</small></label>' +
+      '<label class="field"><span>약 먹는 사람을 부르는 이름</span><input type="text" id="fNick" maxlength="12" placeholder="예: 어머니, 우리 딸" value="' + esc(getNickname()) + '" autocomplete="off"><small class="field-hint">약 먹는 사람 화면 인사말과 병원 요약지에 쓰여요.</small></label>' +
       '<p class="form-err" id="mErr" hidden></p>' +
     '</div>' +
     '<div class="sheet-foot"><button type="button" class="btn ghost" data-close>취소</button><button type="button" class="btn primary" id="mSave">저장</button></div>'
@@ -2605,7 +2605,7 @@ function openMedModal(id){
       if (typeof YakSync !== 'undefined') YakSync.saveMed(created, order.length - 1);
     }
     closeModal(); renderAll();
-    toast(editing ? '약 정보를 저장했어요.' : '약을 추가했어요. 어르신 화면에 바로 보여요.');
+    toast(editing ? '약 정보를 저장했어요.' : '약을 추가했어요. 약 먹는 사람 화면에 바로 보여요.');
   }
   document.getElementById('mSave').addEventListener('click', save);
   document.getElementById('fName').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); save(); } });
@@ -2830,7 +2830,7 @@ function openSummaryModal(){
    - 외부 CDN·서버 호출 없음. 브라우저 기본 인쇄(-> PDF 저장)가 주 경로.
    - html2canvas + jsPDF 가 이미 페이지에 있으면 파일을 바로 내려받는다(선택 사항, 없어도 실패하지 않음).
    - 인쇄 창을 열 수 없는 기기(일부 안드로이드 웹뷰)에서는 정직하게 안내하고 '요약 복사하기' 폴백. */
-function summaryPdfFilename(){ return 'yak-check_report_' + todayKey().replace(/-/g, '') + '_30d.pdf'; }
+function summaryPdfFilename(){ return 'yaktoktok_report_' + todayKey().replace(/-/g, '') + '_30d.pdf'; }
 function buildPrintReportHtml(d){
   var st = d.st, ad = d.ad;
   var fromKey = dateKey(addDays(todayDate(), -29));
@@ -2873,7 +2873,7 @@ function buildPrintReportHtml(d){
       '<h1 class="pr-title">병원 진료용 복약·건강 기록 요약 <span style="font-size:10pt;font-weight:700">(참고용)</span></h1>' +
       '<p class="pr-meta">기준일 ' + esc(fmtKoDateFull(d.dk)) + '<br>기간 최근 30일 (' + esc(fromKey) + ' ~ ' + esc(d.dk) + ')<br>생성 ' + esc(todayKey()) + ' · 환자 실명·생년월일 미포함</p>' +
     '</div>' +
-    '<p class="pr-sub"><span>대상 호칭: <b>' + esc(d.nick) + '</b></span><span>기록 기기: 약드셨어요? 앱</span></p>' +
+    '<p class="pr-sub"><span>대상 호칭: <b>' + esc(d.nick) + '</b></span><span>기록 기기: 약톡톡 앱</span></p>' +
     '<div class="pr-sec"><p class="pr-h">1. 복약 현황 (최근 30일)</p>' +
       '<div class="pr-stats">' +
         '<div class="pr-stat"><span>복약률</span><b>' + esc(pctTxt) + '</b></div>' +
@@ -2892,7 +2892,7 @@ function buildPrintReportHtml(d){
     '<div class="pr-sec"><p class="pr-h">4. 병원 일정</p><p style="margin:0">' + hospHtml + '</p></div>' +
     '<div class="pr-sec"><p class="pr-h">5. 병원에 여쭐 메모</p><p class="pr-note">' + (d.note ? esc(d.note) : '—') + '</p></div>' +
     '<p class="pr-disc">※ 이 요약지는 이용자가 입력한 기록을 정리한 참고 자료이며 의료 진단·처방·예방·치료를 대체하지 않습니다. 이 앱은 의료기기가 아닙니다. 건강 이상 시 의료진과 상담하세요. 기록은 앱이 임의로 수치를 바꾸지 않으며 이용자가 입력한 값 그대로입니다.</p>' +
-    '<div class="pr-sign"><span>약드셨어요? · 1페이지 요약지</span><span>' + esc(summaryPdfFilename()) + '</span></div>';
+    '<div class="pr-sign"><span>약톡톡 · 1페이지 요약지</span><span>' + esc(summaryPdfFilename()) + '</span></div>';
 }
 function printSummaryFallback(){
   try {
@@ -2945,12 +2945,12 @@ function openPolicyModal(){
     sheetHead('개인정보처리방침 안내') +
     '<div class="sheet-body">' +
       '<div class="policy-box">' +
-        '<p class="policy-lead">약드셨어요?는 회원가입도, 서버도, 광고도 없어요. 입력한 기록은 <b>이 기기 안에만</b> 저장되고 외부로 전송되지 않아요.</p>' +
+        '<p class="policy-lead">약톡톡은 회원가입도, 서버도, 광고도 없어요. 입력한 기록은 <b>이 기기 안에만</b> 저장되고 외부로 전송되지 않아요.</p>' +
         '<ul class="policy-list">' +
-          '<li><b>기기에 저장하는 것:</b> 어르신 호칭, 약 정보(이름·복용 때·시간·식사 관계·남은 일수), 복약 기록, 혈압·혈당 수치, 병원 일정·메모, 화면 테마, 선택한 빈 약통 사진</li>' +
+          '<li><b>기기에 저장하는 것:</b> 약 먹는 사람 호칭, 약 정보(이름·복용 때·시간·식사 관계·남은 일수), 복약 기록, 혈압·혈당 수치, 병원 일정·메모, 화면 테마, 선택한 빈 약통 사진</li>' +
           '<li><b>빈 약통 사진(선택):</b> 이용자가 누를 때만 촬영·선택하고 최대 320px로 줄여 기기에만 저장해요. 찍은 날부터 14일이 지나면 자동으로 지워지며, 설정의 “오래된 사진 정리”로 바로 정리할 수도 있어요.</li>' +
           '<li><b>수집·공유·국외 이전:</b> 없음 — 개인정보를 수집하지 않고 제3자에게 제공하거나 외부로 보내지 않아요. 광고·분석 도구도 사용하지 않아요.</li>' +
-          '<li><b>지우는 방법:</b> 자녀 화면 &gt; 설정 · 안내 &gt; 기록 전체 초기화(두 번 확인), 개별 기록 삭제, 또는 기기 설정 &gt; 애플리케이션 &gt; 약드셨어요? &gt; 저장공간 &gt; 데이터 삭제</li>' +
+          '<li><b>지우는 방법:</b> 챙기는 가족 화면 &gt; 설정 · 안내 &gt; 기록 전체 초기화(두 번 확인), 개별 기록 삭제, 또는 기기 설정 &gt; 애플리케이션 &gt; 약톡톡 &gt; 저장공간 &gt; 데이터 삭제</li>' +
           '<li><b>문의:</b> gloculartmedia@naver.com (운영자 최종진)</li>' +
         '</ul>' +
       '</div>' +
@@ -2965,33 +2965,33 @@ function openPremiumModal(){
   var freeCard = '<section class="pw-plan">' +
     '<div class="pw-plan-head"><span class="pw-plan-name">무료</span><span class="pw-plan-tag">지금 쓰는 기능</span></div>' +
     '<p class="pw-price"><b>0원</b><small>계속 무료</small></p>' +
-    '<p class="pw-price-sub">어르신 1명 + 보호자 1명 1:1 케어</p>' +
+    '<p class="pw-price-sub">약 먹는 사람 1명 + 챙기는 가족 1명 1:1 케어</p>' +
     '<ul class="pw-list">' +
-      '<li>어르신 1명 + 보호자(자녀) 1명 자동 알림</li>' +
+      '<li>약 먹는 사람 1명 + 챙기는 가족 1명 자동 알림</li>' +
       '<li>복용 체크·중복 복용 잠금·되돌리기</li>' +
       '<li>최근 30일 복약률·혈압·혈당 그래프</li>' +
       '<li>병원 1페이지 요약지 보기·텍스트 복사</li>' +
       '<li>약봉투 사진 인식 월 2회</li>' +
-      '<li class="no">보호자 추가(형제·자매 함께 보기)</li>' +
+      '<li class="no">챙기는 가족 추가(여럿이 함께 보기)</li>' +
       '<li class="no">병원 제출용 PDF 저장</li>' +
       '<li class="no">미복용 2차·재고 부족 알림</li>' +
     '</ul></section>';
   var premCard = '<section class="pw-plan premium">' +
     '<div class="pw-plan-head"><span class="pw-plan-name">프리미엄</span><span class="pw-plan-tag">가족 함께</span></div>' +
     '<p class="pw-price"><b>월 2,900원</b><small>또는 연 29,000원</small></p>' +
-    '<p class="pw-price-sub">연 29,000원은 12개월 34,800원 대비 5,800원 할인(2개월 무료) · 보호자 최대 5명</p>' +
+    '<p class="pw-price-sub">연 29,000원은 12개월 34,800원 대비 5,800원 할인(2개월 무료) · 챙기는 가족 최대 5명</p>' +
     '<ul class="pw-list">' +
       '<li>무료 기능 전부 포함</li>' +
-      '<li>보호자 최대 5명 — 형제·자매가 같은 알림 수신</li>' +
+      '<li>챙기는 가족 최대 5명 — 온 가족이 같은 알림을 받아요</li>' +
       '<li>약봉투·처방전 사진 OCR 자동 등록 (하루 20회)</li>' +
       '<li>병원 제출용 PDF 리포트 저장·공유</li>' +
       '<li>미복용·재고 에스컬레이션 알림<span class="pw-soon">출시 후</span></li>' +
       '<li>90일·1년 복약 추이<span class="pw-soon">출시 후</span></li>' +
     '</ul></section>';
   openModal(
-    sheetHead('약드셨어요? 프리미엄 혜택') +
+    sheetHead('약톡톡 프리미엄 혜택') +
     '<div class="sheet-body">' +
-      '<p class="pw-lead">약드셨어요? 프리미엄은 <b>자녀(보호자)</b>가 결제하며, 연결된 가족 모두가 함께 사용해요.</p>' +
+      '<p class="pw-lead">약톡톡 프리미엄은 <b>챙기는 가족</b>이 결제하며, 연결된 가족 모두가 함께 사용해요.</p>' +
       '<div class="pw-plans">' + freeCard + premCard + '</div>' +
       '<p class="pw-terms"><b>구독 조건(출시 후 적용):</b> 월 2,900원 · 매월 자동 갱신 / 연 29,000원 · 매년 자동 갱신. 결제는 Google Play 계정으로 청구돼요. 다음 갱신일 24시간 전까지 해지하지 않으면 자동 갱신되며, 해지는 Google Play &gt; 구독에서 할 수 있어요. 해지해도 현재 결제 기간이 끝날 때까지 프리미엄이 유지돼요. 환불은 Google Play 환불 정책에 따라 처리돼요.</p>' +
       '<p class="pw-terms">표시된 가격은 부가세 포함가예요. 일부 알림 혜택(미복용 2차·재고 부족·90일/1년 추이)은 출시와 함께 순차적으로 열려요.</p>' +
@@ -3084,8 +3084,8 @@ function familyCardHtml(){
   var st = famStatus();
   var linked = st.linked;
   var desc = linked
-    ? '가족과 연결됐어요. 부모님이 약을 드시면 자녀 폰으로 자동 알림이 와요.'
-    : '부모님이 약을 드시면 자녀 폰으로 바로 알려 드려요. 연결 전에는 어르신 화면의 카톡 복사 안심 톡을 써요.';
+    ? '가족과 연결됐어요. 약 먹는 사람이 약을 먹으면 챙기는 가족 폰으로 자동 알림이 와요.'
+    : '약 먹는 사람이 약을 먹으면 챙기는 가족 폰으로 바로 알려 드려요. 연결 전에는 약 먹는 사람 화면의 카톡 복사 안심 톡을 써요.';
   var share = '';
   if (linked && typeof YakSync !== 'undefined') {
     var ys = YakSync.status();
@@ -3111,7 +3111,7 @@ function renderFamily(){
 function familySeniorHtml(){
   var linked = familyConnected();
   return '<section class="fam-entry" aria-label="가족 자동 알림">' +
-    '<p class="fam-entry-line">' + ic('info') + '<span>' + (linked ? '자녀와 연결됐어요. 약을 드시면 자동으로 알려 드려요.' : '자녀 연결 전에는 카톡 복사 안심톡을 써요') + '</span></p>' +
+    '<p class="fam-entry-line">' + ic('info') + '<span>' + (linked ? '챙기는 가족과 연결됐어요. 약을 먹으면 자동으로 알려 드려요.' : '챙기는 가족 연결 전에는 카톡 복사 안심톡을 써요') + '</span></p>' +
     '<button type="button" class="btn sm fam-entry-btn" data-action="open-family">' + ic('bell') + (linked ? '가족 자동 알림 관리' : '가족 자동 알림 설정') + '</button>' +
   '</section>';
 }
@@ -3122,7 +3122,7 @@ function fbErrMsg(err, fallback){
   }
   var code = (err && err.code) ? String(err.code) : '';
   if (code.indexOf('no-family') >= 0) return '먼저 가족을 만들거나 초대 코드로 참여해 주세요.';
-  if (code.indexOf('already-child') >= 0) return '이 기기는 이미 자녀로 연결돼 있어요. 자녀용 탭에서 연결을 확인해 주세요.';
+  if (code.indexOf('already-child') >= 0) return '이 기기는 이미 챙기는 가족으로 연결돼 있어요. 챙기는 가족용 탭에서 연결을 확인해 주세요.';
   if (code.indexOf('resource-exhausted') >= 0) return '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.';
   if (code.indexOf('unavailable') >= 0 || code.indexOf('network') >= 0) return '인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
   if (code.indexOf('sdk-missing') >= 0) return 'Firebase 동기화 모듈을 불러오지 못했어요.';
@@ -3144,11 +3144,11 @@ function openFamilyModal(initialTab){
 
   /* v6.0 A: 쉬운 3단계 가족 연결 안내 */
   body += '<div class="fam-steps" aria-label="가족 연결 3단계 안내">' +
-    '<div class="fam-step"><span class="fam-step-n">1</span><span class="fam-step-t">부모님 폰에서<br>6자리 코드 만들기</span></div>' +
+    '<div class="fam-step"><span class="fam-step-n">1</span><span class="fam-step-t">약 먹는 사람 폰에서<br>6자리 코드 만들기</span></div>' +
     '<span class="fam-step-arrow" aria-hidden="true">→</span>' +
     '<div class="fam-step"><span class="fam-step-n">2</span><span class="fam-step-t">카톡·문자로<br>코드 전달</span></div>' +
     '<span class="fam-step-arrow" aria-hidden="true">→</span>' +
-    '<div class="fam-step"><span class="fam-step-n">3</span><span class="fam-step-t">자녀 폰에<br>6자리 입력</span></div>' +
+    '<div class="fam-step"><span class="fam-step-n">3</span><span class="fam-step-t">챙기는 가족 폰에<br>6자리 입력</span></div>' +
   '</div>';
 
   /* v6.0 E: 연결된 상태 — 이 기기 연결 해제 */
@@ -3168,14 +3168,14 @@ function openFamilyModal(initialTab){
   '</label>';
 
   body += '<div class="fam-tabs" role="tablist" aria-label="가족 연결 역할 선택">' +
-    '<button type="button" class="fam-tab' + (tab === 'senior' ? ' on' : '') + '" id="famTabSenior" role="tab" aria-selected="' + (tab === 'senior') + '" aria-controls="famPanelSenior" tabindex="' + (tab === 'senior' ? '0' : '-1') + '" data-fam-tab="senior">부모님(어르신)용</button>' +
-    '<button type="button" class="fam-tab' + (tab === 'child' ? ' on' : '') + '" id="famTabChild" role="tab" aria-selected="' + (tab === 'child') + '" aria-controls="famPanelChild" tabindex="' + (tab === 'child' ? '0' : '-1') + '" data-fam-tab="child">자녀용</button>' +
+    '<button type="button" class="fam-tab' + (tab === 'senior' ? ' on' : '') + '" id="famTabSenior" role="tab" aria-selected="' + (tab === 'senior') + '" aria-controls="famPanelSenior" tabindex="' + (tab === 'senior' ? '0' : '-1') + '" data-fam-tab="senior">약 먹는 사람용</button>' +
+    '<button type="button" class="fam-tab' + (tab === 'child' ? ' on' : '') + '" id="famTabChild" role="tab" aria-selected="' + (tab === 'child') + '" aria-controls="famPanelChild" tabindex="' + (tab === 'child' ? '0' : '-1') + '" data-fam-tab="child">챙기는 가족용</button>' +
   '</div>';
 
   body += '<section class="fam-panel" id="famPanelSenior" role="tabpanel" aria-labelledby="famTabSenior"' + (tab === 'senior' ? '' : ' hidden') + '>' +
-    '<p class="fam-lead">부모님(어르신) 폰에서 6자리 초대코드를 만들어 자녀에게 알려 주면, 자녀가 그 코드를 입력해 가족으로 연결돼요.</p>' +
+    '<p class="fam-lead">약 먹는 사람 폰에서 6자리 초대코드를 만들어 챙기는 가족에게 알려 주면, 챙기는 가족이 그 코드를 입력해 가족으로 연결돼요.</p>' +
     (showHint ? '<div class="fam-honest" id="famSeniorHint">' + ic('info') + '<span id="famSeniorHintText">' + esc(seniorHint) + '</span></div>' : '') +
-    '<div class="fam-code-box" id="famCodeBox" hidden><span class="fam-code-digits" id="famCodeDigits"></span><span class="fam-code-exp">24시간 안에 자녀가 입력해 주세요 · 1회용</span>' +
+    '<div class="fam-code-box" id="famCodeBox" hidden><span class="fam-code-digits" id="famCodeDigits"></span><span class="fam-code-exp">24시간 안에 챙기는 가족이 입력해 주세요 · 1회용</span>' +
       '<div class="fam-code-actions">' +
         '<button type="button" class="btn sm primary-soft" id="famCopyCode">' + ic('copy') + '복사</button>' +
         '<button type="button" class="btn sm ghost" id="famShareCode">' + ic('send') + '공유</button>' +
@@ -3187,7 +3187,7 @@ function openFamilyModal(initialTab){
   '</section>';
 
   body += '<section class="fam-panel" id="famPanelChild" role="tabpanel" aria-labelledby="famTabChild"' + (tab === 'child' ? '' : ' hidden') + '>' +
-    '<p class="fam-lead">부모님(어르신) 폰에 뜬 6자리 초대코드를 입력하면 가족으로 연결돼요.</p>' +
+    '<p class="fam-lead">약 먹는 사람 폰에 뜬 6자리 초대코드를 입력하면 가족으로 연결돼요.</p>' +
     (showHint ? '<div class="fam-honest" id="famChildHint">' + ic('info') + '<span id="famChildHintText">' + esc(childHint) + '</span></div>' : '') +
     '<label class="field fam-code-field"><span>6자리 초대코드</span><input type="text" id="famCodeInput" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="숫자 6자리" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="famCodeErr"></label>' +
     '<p class="form-err" id="famCodeErr" hidden></p>' +
@@ -3231,12 +3231,12 @@ function openFamilyModal(initialTab){
   var inviteCode = '';
 
   function inviteText(code){
-    return '약드셨어요? 가족 초대코드: ' + code + '\n자녀 폰에서 [약드셨어요? → 자녀 화면 → 초대코드로 연결]에 6자리를 입력하면 가족으로 연결돼요. (24시간 유효) · 자동으로 설치된 앱이 아니면 약드셨어요? 앱을 먼저 열어 주세요.';
+    return '약톡톡 가족 초대코드: ' + code + '\n챙기는 가족 폰에서 [약톡톡 → 챙기는 가족 화면 → 초대코드로 연결]에 6자리를 입력하면 가족으로 연결돼요. (24시간 유효) · 자동으로 설치된 앱이 아니면 약톡톡 앱을 먼저 열어 주세요.';
   }
   function copyInvite(){
     if (!inviteCode) return;
     copyText(inviteText(inviteCode)).then(function(ok){
-      if (ok) toast('초대코드를 복사했어요. 카톡·문자로 자녀에게 보내 주세요.');
+      if (ok) toast('초대코드를 복사했어요. 카톡·문자로 챙기는 가족에게 보내 주세요.');
       else openCopyModal('가족 초대코드', inviteText(inviteCode), '자동 복사가 되지 않았어요. 아래 글을 길게 눌러 복사해 주세요.');
     });
   }
@@ -3245,7 +3245,7 @@ function openFamilyModal(initialTab){
     var text = inviteText(inviteCode);
     if (navigator.share) {
       try {
-        navigator.share({ title: '약드셨어요? 가족 초대코드', text: text }).then(function(){}, function(){ /* 취소·실패 시 조용히 무시 */ });
+        navigator.share({ title: '약톡톡 가족 초대코드', text: text }).then(function(){}, function(){ /* 취소·실패 시 조용히 무시 */ });
         return;
       } catch(e){}
     }
@@ -3329,7 +3329,7 @@ function openFamilyModal(initialTab){
     setBusy(makeBtn, true);
     bridge.init().then(function(s){
       if (s && s.familyId && s.role === 'child') {
-        var e1 = new Error('이 기기는 이미 자녀로 연결돼 있어요. 자녀용 탭에서 연결을 확인해 주세요.'); e1.code = 'already-child'; throw e1;
+        var e1 = new Error('이 기기는 이미 챙기는 가족으로 연결돼 있어요. 챙기는 가족용 탭에서 연결을 확인해 주세요.'); e1.code = 'already-child'; throw e1;
       }
       if (s && s.familyId) return null;
       return bridge.createFamily({ name: '우리 가족', role: 'senior', displayName: getNickname() });
@@ -3350,7 +3350,7 @@ function openFamilyModal(initialTab){
       if (statusBox) statusBox.classList.add('on');
       if (statusTextEl) statusTextEl.textContent = '연결됨 — 가족과 복약 기록을 함께 보고 있어요';
       renderAll();
-      toast('6자리 초대 코드를 만들었어요. 자녀에게 알려 주세요.');
+      toast('6자리 초대 코드를 만들었어요. 챙기는 가족에게 알려 주세요.');
     }).then(function(){ setBusy(makeBtn, false); }, function(err){
       var msg = fbErrMsg(err, '초대 코드를 만들지 못했어요. 잠시 뒤 다시 시도해 주세요.');
       if (seniorErr) showErr(seniorErr, msg);
@@ -3380,13 +3380,13 @@ function openFamilyModal(initialTab){
     var bridge2 = fbBridge();
     setBusy(joinBtn, true);
     bridge2.init().then(function(){
-      return bridge2.joinFamily(digits, { displayName: '자녀' });
+      return bridge2.joinFamily(digits, { displayName: '챙기는 가족' });
     }).then(function(res){
       store.set('yak_family_link', { familyId: (res && res.familyId) || '', role: (res && res.role) || 'child', connectedAt: Date.now() });
       if (typeof YakSync !== 'undefined') YakSync.refresh();
       closeModal();
       renderAll();
-      toast('가족 연결이 됐어요! 이제 부모님이 약을 드시면 자동으로 알려 드려요.');
+      toast('가족 연결이 됐어요! 이제 약 먹는 사람이 약을 먹으면 자동으로 알려 드려요.');
     }).then(function(){ setBusy(joinBtn, false); }, function(err){
       var msg = fbErrMsg(err, '가족 연결을 하지 못했어요. 잠시 뒤 다시 시도해 주세요.');
       showErr(codeErr, msg);
@@ -3432,8 +3432,8 @@ function performFamilyLeave(){
 /* ---------------- v5.0 초안: Firebase 2단계 실연결 (동기화 어댑터 호출부) ----------------
    - firebase-sync.js + vendor/firebase/* 가 로드되고 설정값이 채워진 경우(fbMode()==='ready')에만 동작해요.
    - 인터넷이 없거나 서버 호출이 실패해도 1단계(기기 안 저장)는 그대로 동작해요(오프라인 우선).
-   - 어르신(role senior): 앱 시작 시 오늘 일정 올리기 + 복용/되돌리기 즉시 올리기 + 기기 상태 보고.
-   - 자녀(role child): 약 추가·수정·삭제를 서버에 반영, 오늘 복용 현황을 실시간 구독.
+   - 약 먹는 사람(role senior): 앱 시작 시 오늘 일정 올리기 + 복용/되돌리기 즉시 올리기 + 기기 상태 보고.
+   - 챙기는 가족(role child): 약 추가·수정·삭제를 서버에 반영, 오늘 복용 현황을 실시간 구독.
    - 아직 안 한 것(v5.0 남은 범위): 네이티브 FCM 토큰 등록(@capacitor/push-notifications + google-services.json).
      → 준비되면 window.YAK_NATIVE_FCM_TOKEN 에 토큰을 넣으면 boot() 가 registerFcmToken 을 불러요. */
 var YakSync = (function(){
@@ -3481,7 +3481,7 @@ var YakSync = (function(){
   function healthPayload(){
     var perm = 'unknown';
     try { if (typeof Notification !== 'undefined' && Notification.permission) perm = Notification.permission; } catch(e){}
-    return { batteryOptimizationIgnored: null, notificationPermission: perm, ringerMode: 'unknown', batteryLevel: null, appVersion: '6.0', platform: 'web' };
+    return { batteryOptimizationIgnored: null, notificationPermission: perm, ringerMode: 'unknown', batteryLevel: null, appVersion: '6.1', platform: 'web' };
   }
   function reportHealth(){
     var b = bridge(); if (!b || !linked() || st.role !== 'senior' || typeof b.reportDeviceHealth !== 'function') return;
