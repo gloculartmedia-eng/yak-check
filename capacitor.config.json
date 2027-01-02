@@ -1,6 +1,6 @@
 {
   "appId": "com.yakcheck.app",
-  "appName": "약드셨어요?",
+  "appName": "약톡톡",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
