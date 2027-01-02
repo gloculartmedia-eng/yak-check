@@ -51,3 +51,10 @@ yak-check-android-capacitor/
 - 앱 소스(화면·기록 로직)를 고칠 때는 `www/index.html`만 수정해 Commit하면 됩니다.
 - 이 앱은 **의료 진단·처방·예방·치료를 대체하지 않는 복약 기록 도우미**입니다. 건강 이상 시 반드시 의료진과 상담하세요.
 - 1단계는 **화면 복용 체크 & 기록** 앱이며, **OS 자동 알림(푸시)은 2단계 업데이트 예정**입니다.
+
+## v6.0 (2027-01-02) — 푸시(FCM) 준비
+
+- `package.json` 에 **`@capacitor/push-notifications`: `^8.1.4`** 를 추가했습니다. (npm registry `latest-8` = 8.1.4, `peerDependencies: @capacitor/core >= 8.0.0` — Capacitor 8.7.2 와 같은 8 계열)
+- **`docs/FCM_ANDROID_SETUP_KO.md`**: Firebase 콘솔 Android 앱(`com.yakcheck.app`) 등록 → `google-services.json` → GitHub Secret `GOOGLE_SERVICES_JSON_BASE64` → 워크플로에서 그 Secret 을 읽는 스텝 → 토큰을 `window.YAK_NATIVE_FCM_TOKEN` 에 넣는 코드(채널 `yak_alerts`, `POST_NOTIFICATIONS`)를 순서대로 정리했습니다.
+- ⚠️ `.github/workflows/build-android.yml` 은 아직 `GOOGLE_SERVICES_JSON_BASE64` 를 읽지 않습니다(권한 보호 파일이라 이번에 수정하지 않음). `google-services.json` 이 없어도 빌드는 지금처럼 성공하며, 푸시만 꺼진 상태입니다.
+- `www/index.html`·`www/firebase-sync.js` 는 v6.0(약봉투 사진 OCR 입력 · 병원 PDF 저장 · 프리미엄 혜택 비교 · 3단계 연결 안내 · 연결 해제 · 서버 v2 함수)으로 갱신했습니다.

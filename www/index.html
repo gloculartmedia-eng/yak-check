@@ -791,6 +791,106 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
 .fam-note-title{margin:0 0 4px; display:flex; align-items:center; gap:6px; font-size:13px; font-weight:800; color:var(--ink); line-height:1.4}
 .fam-note-title .ic{width:16px; height:16px; color:var(--quiet)}
 .fam-note p{margin:0; font-size:12.5px; font-weight:600; line-height:1.55; color:var(--quiet)}
+
+/* ---------- v6.0: 가족 연결 3단계 안내 · 코드 복사/공유 · 연결 해제 ---------- */
+.fam-steps{display:flex; align-items:stretch; gap:4px; margin:0}
+.fam-step{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:4px; background:var(--fill); border-radius:14px; padding:9px 4px 8px; text-align:center}
+.fam-step-n{width:22px; height:22px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; flex:none}
+.fam-step-t{font-size:11.5px; font-weight:700; line-height:1.35; color:var(--ink); letter-spacing:-.02em; word-break:keep-all}
+.fam-step-arrow{align-self:center; flex:none; color:var(--faint); font-size:14px; font-weight:800; line-height:1; padding:0 1px}
+@media (max-width:359px){ .fam-step{padding:8px 2px 7px} .fam-step-t{font-size:10.5px} .fam-step-arrow{font-size:12px} }
+.fam-code-actions{display:flex; justify-content:center; gap:8px; margin-top:10px}
+.fam-code-actions .btn{min-height:44px; padding:0 16px}
+.fam-linked{display:flex; flex-direction:column; gap:6px; background:var(--green-soft); border-radius:16px; padding:12px 13px}
+.fam-linked-title{margin:0; display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:800; color:var(--accent); line-height:1.4}
+.fam-linked-title .ic{width:16px; height:16px}
+.fam-linked-desc{margin:0; font-size:12.5px; font-weight:600; line-height:1.5; color:var(--quiet)}
+.fam-linked .btn{align-self:flex-start; min-height:44px}
+
+/* ---------- v6.0: 약봉투 사진 OCR 입력 ---------- */
+.ocr-box{display:flex; flex-direction:column; gap:8px; background:var(--accent-soft); border-radius:16px; padding:12px; margin-bottom:2px}
+.ocr-btn{width:100%; min-height:52px; font-size:15.5px; font-weight:800; gap:7px}
+.ocr-btn .ic{width:20px; height:20px}
+.ocr-btn:disabled{opacity:.7}
+.ocr-note{margin:0; font-size:12px; font-weight:600; line-height:1.5; color:var(--quiet)}
+.ocr-status{margin:0; font-size:13px; font-weight:800; line-height:1.45; color:var(--accent); display:flex; align-items:center; gap:7px}
+.ocr-status[hidden]{display:none}
+.ocr-status.err{color:var(--red)}
+.ocr-spin{width:15px; height:15px; border-radius:50%; border:2px solid var(--accent-line); border-top-color:var(--accent); animation:ocrSpin .8s linear infinite; flex:none}
+@keyframes ocrSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .ocr-spin{animation:none} }
+.ocr-banner{background:var(--amber-soft); color:var(--amber); border-radius:12px; padding:10px 11px; font-size:12.5px; font-weight:800; line-height:1.5}
+.ocr-banner[hidden]{display:none}
+.ocr-banner.ok{background:var(--card); color:var(--ink); box-shadow:inset 0 0 0 1.5px var(--accent-line)}
+.ocr-banner .ocr-warn{display:block; margin-top:3px; font-weight:600; color:var(--quiet)}
+.ocr-cands{display:flex; flex-wrap:wrap; gap:6px}
+.ocr-cand{appearance:none; -webkit-appearance:none; border:0; background:var(--card); color:var(--ink); border-radius:999px; min-height:40px; padding:0 12px; font:inherit; font-size:12.5px; font-weight:800; cursor:pointer; box-shadow:inset 0 0 0 1.5px var(--accent-line)}
+.ocr-cand.on{background:var(--accent); color:var(--on-accent); box-shadow:none}
+.ocr-cand .low{color:var(--red); font-weight:800; margin-left:4px}
+.ocr-cand.on .low{color:#fff}
+
+/* ---------- v6.0: 프리미엄(유료) 혜택 비교 프리뷰 ---------- */
+.fam-prem-btn{width:100%; min-height:44px; font-size:13.5px; font-weight:800; color:var(--accent); background:var(--accent-soft); border-radius:14px}
+.fam-card-actions{display:flex; flex-direction:column; gap:6px; width:100%}
+@media (min-width:600px){ .fam-card-actions{width:auto; min-width:150px} }
+.pw-lead{margin:0; font-size:13.5px; font-weight:600; line-height:1.55; color:var(--quiet)}
+.pw-plans{display:grid; grid-template-columns:1fr; gap:10px}
+@media (min-width:460px){ .pw-plans{grid-template-columns:1fr 1fr} }
+.pw-plan{border-radius:18px; padding:14px 13px; background:var(--fill); display:flex; flex-direction:column; gap:6px; min-width:0}
+.pw-plan.premium{background:var(--accent-soft); box-shadow:inset 0 0 0 1.5px var(--accent-line)}
+.pw-plan-head{display:flex; align-items:center; justify-content:space-between; gap:6px}
+.pw-plan-name{font-size:15.5px; font-weight:800; letter-spacing:-.02em; color:var(--ink)}
+.pw-plan-tag{font-size:11px; font-weight:800; border-radius:999px; padding:3px 8px; background:var(--card); color:var(--quiet); white-space:nowrap}
+.pw-plan.premium .pw-plan-tag{background:var(--accent); color:var(--on-accent)}
+.pw-price{display:flex; align-items:baseline; gap:5px; flex-wrap:wrap; margin:0}
+.pw-price b{font-size:24px; font-weight:800; letter-spacing:-.03em; color:var(--ink); line-height:1.15}
+.pw-price small{font-size:12px; font-weight:700; color:var(--quiet)}
+.pw-price-sub{margin:0; font-size:12px; font-weight:700; color:var(--quiet); line-height:1.45}
+.pw-list{list-style:none; margin:4px 0 0; padding:0; display:flex; flex-direction:column; gap:5px}
+.pw-list li{position:relative; padding-left:20px; font-size:12.5px; font-weight:600; line-height:1.45; color:var(--ink); overflow-wrap:anywhere}
+.pw-list li::before{content:""; position:absolute; left:4px; top:6px; width:8px; height:8px; border-radius:50%; background:var(--accent); opacity:.75}
+.pw-list li.no{color:var(--quiet)}
+.pw-list li.no::before{background:transparent; box-shadow:inset 0 0 0 1.5px var(--faint)}
+.pw-soon{display:inline-block; font-size:10.5px; font-weight:800; color:var(--amber); background:var(--amber-soft); border-radius:999px; padding:1px 6px; margin-left:6px; white-space:nowrap; line-height:1.4}
+.pw-cta{width:100%; min-height:54px; font-size:16px; font-weight:800}
+.pw-foot{flex-direction:column; align-items:stretch; gap:7px; padding-top:12px; border-top:1px solid var(--line)}
+.pw-foot .btn{flex:none; width:100%}
+.pw-cta-note{margin:0; text-align:center; font-size:12px; font-weight:700; color:var(--quiet); line-height:1.45}
+.pw-terms{background:var(--fill); border-radius:14px; padding:11px 12px; margin:0; font-size:11.5px; font-weight:600; line-height:1.55; color:var(--quiet)}
+.pw-terms b{font-weight:800; color:var(--ink)}
+
+/* ---------- v6.0: 병원 1페이지 요약지 PDF 저장(인쇄) ---------- */
+.pdf-btn{width:100%; min-height:50px; font-size:15px; font-weight:800; gap:7px}
+.pdf-hint{margin:0; font-size:12px; font-weight:600; line-height:1.5; color:var(--quiet)}
+#printReport{display:none}
+@media print{
+  @page{size:A4; margin:13mm 14mm}
+  html, body{background:#fff !important; color:#111 !important}
+  body > *:not(#printReport){display:none !important}
+  #printReport{display:block !important; color:#111; font-family:var(--font); font-size:10.8pt; line-height:1.45}
+  #printReport .pr-head{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; border-bottom:2px solid #1b2c42; padding-bottom:7px; margin-bottom:10px}
+  #printReport .pr-title{margin:0; font-size:16pt; font-weight:800; letter-spacing:-.02em}
+  #printReport .pr-meta{margin:0; text-align:right; font-size:8.6pt; color:#444; line-height:1.5}
+  #printReport .pr-sub{display:flex; gap:14px; flex-wrap:wrap; margin:0 0 8px; font-size:10pt}
+  #printReport .pr-sub b{font-weight:800}
+  #printReport .pr-sec{margin-top:9px; page-break-inside:avoid}
+  #printReport .pr-h{margin:0 0 3px; font-size:10.5pt; font-weight:800; border-left:4px solid #2b5d9a; padding-left:6px}
+  #printReport .pr-stats{display:flex; gap:8px; flex-wrap:wrap}
+  #printReport .pr-stat{border:1px solid #c8d4e2; border-radius:6px; padding:6px 9px; min-width:92px; flex:1 1 92px}
+  #printReport .pr-stat span{display:block; font-size:8.2pt; color:#555}
+  #printReport .pr-stat b{display:block; font-size:13pt; font-weight:800; margin-top:1px}
+  #printReport .pr-cal{display:grid; grid-template-columns:repeat(15, 1fr); gap:3px; margin-top:5px}
+  #printReport .pr-cell{height:13px; border-radius:2px; border:1px solid #d5deea; display:flex; align-items:center; justify-content:center; font-size:6.4pt; color:#556}
+  #printReport .pr-cell.done{background:#2b5d9a; border-color:#2b5d9a; color:#fff}
+  #printReport .pr-cell.partial{background:#c98a1e; border-color:#c98a1e; color:#fff}
+  #printReport .pr-cell.missed{background:#b91c1c; border-color:#b91c1c; color:#fff}
+  #printReport .pr-cell.pending{border-style:dashed; border-color:#2b5d9a}
+  #printReport .pr-list{margin:0; padding-left:15px}
+  #printReport .pr-list li{margin:2px 0}
+  #printReport .pr-note{border:1px solid #c8d4e2; border-radius:6px; padding:7px 9px; min-height:30px; white-space:pre-wrap; margin:0}
+  #printReport .pr-disc{margin-top:11px; border-top:1px solid #c8d4e2; padding-top:7px; font-size:8.3pt; color:#333; line-height:1.5}
+  #printReport .pr-sign{margin-top:8px; display:flex; justify-content:space-between; font-size:8pt; color:#555}
+}
 </style>
 <script>
 (function(){
@@ -1015,6 +1115,8 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
 
 <div class="modal-backdrop" id="modal" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- v6.0: 병원 제출용 A4 인쇄/PDF 전용 리포트 (화면에서는 숨김, @media print 에서만 보임) -->
+<div id="printReport" aria-hidden="true"></div>
 
 <!-- v5.0 초안: Firebase 2단계 실연결 — yak-check 프로젝트 설정값과 동기화 모듈(firebase-sync.js)을 연결했어요.
      - 값이 REPLACE_ME_* 또는 빈 값이면 외부 요청 없이 1단계(기기 안 저장)로만 동작해요.
@@ -2110,6 +2212,11 @@ function renderSettings(){
         (photos.length ? '<button type="button" class="btn ghost sm" data-act="prune-photos">' + ic('trash') + '오래된 사진 정리</button>' : '') +
       '</div>' +
       '<div class="set-block">' +
+        '<p class="set-title">프리미엄 혜택</p>' +
+        '<p class="set-desc">형제·자매 함께 연결(보호자 최대 5명), 약봉투 사진 인식, 병원 제출용 PDF 리포트, 미복용·재고 알림 혜택을 미리 비교해 보세요.</p>' +
+        '<button type="button" class="btn ghost sm" data-act="open-premium">' + ic('stars') + '프리미엄 혜택 보기</button>' +
+      '</div>' +
+      '<div class="set-block">' +
         '<p class="set-title">개인정보처리방침</p>' +
         '<p class="set-desc">이 앱은 기록을 기기 안에만 저장하며 서버로 보내지 않아요.</p>' +
         '<button type="button" class="btn ghost sm" data-act="open-policy">' + ic('info') + '개인정보처리방침 보기</button>' +
@@ -2284,6 +2391,43 @@ function compressPhoto(file){
     img.src = url;
   });
 }
+/* v6.0 C: 약봉투 사진용 압축 — 최대 1280px · JPEG 0.75 · 1.5MB 이하 (base64) */
+function compressOcrPhoto(file){
+  return new Promise(function(resolve, reject){
+    if (!file || !/^image\//.test(file.type || '')) { reject(new Error('type')); return; }
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try { URL.revokeObjectURL(url); } catch(e){}
+      try {
+        var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+        if (!iw || !ih) { reject(new Error('decode')); return; }
+        var maxDim = 1280;
+        var MAXLEN = 1950000;   // base64 1.95M자 ≈ JPEG 1.46MB (서버 한도 1.5MB)
+        var dataUrl = '';
+        for (var attempt = 0; attempt < 6; attempt++) {
+          var scale = Math.min(1, maxDim / Math.max(iw, ih));
+          var w = Math.max(1, Math.round(iw * scale));
+          var h = Math.max(1, Math.round(ih * scale));
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var q = 0.75;
+          dataUrl = c.toDataURL('image/jpeg', q);
+          while (dataUrl.length > MAXLEN && q > 0.4) { q -= 0.1; dataUrl = c.toDataURL('image/jpeg', q); }
+          if (dataUrl.length <= MAXLEN) break;
+          maxDim = Math.round(maxDim * 0.78);
+        }
+        if (!dataUrl || dataUrl.length > MAXLEN) { reject(new Error('size')); return; }
+        resolve({ dataUrl: dataUrl, mimeType: 'image/jpeg' });
+      } catch(e){ reject(e); }
+    };
+    img.onerror = function(){ try { URL.revokeObjectURL(url); } catch(e){} reject(new Error('decode')); };
+    img.src = url;
+  });
+}
 function handlePhotoFile(id, file){
   compressPhoto(file).then(function(dataUrl){
     var key = photoKey(todayKey(), id);
@@ -2401,9 +2545,21 @@ function openMedModal(id){
   var m = editing || { name:'', slot:'아침', time:'08:00', timing:'식후 30분', stockDays:'' };
   var slots = ['아침','점심','저녁','자기 전'];
   var timings = ['식후 30분','식사 직후','식사와 함께','식전 30분','상관없음'];
+  /* v6.0 C: 새 약 추가 맨 위 — 약봉투·처방전 사진 OCR 자동 입력 (자동 저장 금지) */
+  var ocrHtml = editing ? '' : (
+    '<div class="ocr-box" id="ocrBox">' +
+      '<input type="file" id="fOcrFile" class="file-in" accept="image/*" capture="environment" aria-label="약봉투 사진 선택">' +
+      '<button type="button" class="btn primary-soft ocr-btn" id="mOcrBtn"><span aria-hidden="true">📸</span> 약봉투 사진으로 자동 입력</button>' +
+      '<p class="ocr-note">사진은 약 이름을 읽어 초안을 만드는 데만 쓰이며 서버에 저장되지 않아요. AI 인식 결과는 참고용입니다. 반드시 실제 약봉투와 비교·확인 후 저장해 주세요.</p>' +
+      '<p class="ocr-status" id="ocrStatus" hidden></p>' +
+      '<div class="ocr-banner" id="ocrBanner" hidden></div>' +
+      '<div class="ocr-cands" id="ocrCands" hidden></div>' +
+    '</div>'
+  );
   openModal(
     sheetHead(editing ? '약 수정' : '약 추가') +
     '<div class="sheet-body">' +
+      ocrHtml +
       '<label class="field"><span>약 이름</span><input type="text" id="fName" maxlength="24" placeholder="예: 아침 혈압약" value="' + esc(m.name || '') + '" autocomplete="off"></label>' +
       '<div class="field-row">' +
         '<label class="field"><span>복용 때</span><select id="fSlot">' + slots.map(function(s){ return '<option value="' + s + '"' + (m.slot === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></label>' +
@@ -2453,6 +2609,125 @@ function openMedModal(id){
   }
   document.getElementById('mSave').addEventListener('click', save);
   document.getElementById('fName').addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); save(); } });
+
+  /* ---- v6.0 C: 약봉투 사진 → 서버 ocrMedication → 입력 칸에만 초안 채움 ---- */
+  if (!editing) {
+    var ocrBtn = document.getElementById('mOcrBtn');
+    var ocrFile = document.getElementById('fOcrFile');
+    var ocrStatus = document.getElementById('ocrStatus');
+    var ocrBanner = document.getElementById('ocrBanner');
+    var ocrCands = document.getElementById('ocrCands');
+    var ocrResults = [];
+    var ocrBusy = false;
+
+    function setOcrStatus(html, isErr){
+      if (!ocrStatus) return;
+      if (!html) { ocrStatus.hidden = true; ocrStatus.innerHTML = ''; return; }
+      ocrStatus.hidden = false;
+      ocrStatus.className = 'ocr-status' + (isErr ? ' err' : '');
+      ocrStatus.innerHTML = html;
+    }
+    function setOcrBanner(html, ok){
+      if (!ocrBanner) return;
+      if (!html) { ocrBanner.hidden = true; ocrBanner.innerHTML = ''; return; }
+      ocrBanner.hidden = false;
+      ocrBanner.className = 'ocr-banner' + (ok ? ' ok' : '');
+      ocrBanner.innerHTML = html;
+    }
+    function fillFromOcr(r, idx){
+      if (!r) return;
+      var fName = document.getElementById('fName');
+      var fSlot = document.getElementById('fSlot');
+      var fTime = document.getElementById('fTime');
+      var fTiming = document.getElementById('fTiming');
+      var fStock = document.getElementById('fStock');
+      if (fName) fName.value = r.name || '';
+      if (fSlot && r.slotGuess && slots.indexOf(r.slotGuess) >= 0) fSlot.value = r.slotGuess;
+      if (fTime && /^([01][0-9]|2[0-3]):[0-5][0-9]$/.test(r.timeGuess || '')) fTime.value = r.timeGuess;
+      if (fTiming && r.timingGuess && timings.indexOf(r.timingGuess) >= 0) fTiming.value = r.timingGuess;
+      if (fStock) fStock.value = (r.stockDays && r.stockDays > 0) ? String(r.stockDays) : '';
+      if (ocrCands) {
+        var chips = ocrCands.querySelectorAll('.ocr-cand');
+        for (var i = 0; i < chips.length; i++) chips[i].classList.toggle('on', chips[i].getAttribute('data-idx') === String(idx));
+      }
+      var low = r.confidence && r.confidence !== 'high';
+      var extra = '<span class="ocr-warn">' + (low ? '인식 확신이 낮아요(확인 필요). ' : '') + (r.note ? '근거: ' + esc(r.note) : '') + '</span>';
+      setOcrBanner('<b>입력 칸에 초안을 채웠어요.</b> 실제 약봉투와 비교하고 고친 뒤 저장을 눌러 주세요.' + extra, true);
+    }
+    function ocrErrMsg(err){
+      if (err && typeof err.message === 'string' && /[가-힣]/.test(err.message)) {
+        var m = err.message.trim();
+        if (m === 'size') return '사진을 줄이지 못했어요. 조금 더 작은 사진으로 다시 시도해 주세요.';
+        if (m !== 'type' && m !== 'decode') return m;
+      }
+      var msg = (err && err.message) ? String(err.message) : '';
+      if (msg === 'size') return '사진을 줄이지 못했어요. 조금 더 작은 사진으로 다시 시도해 주세요.';
+      if (msg === 'type') return '사진 파일(JPG·PNG·WEBP)을 골라 주세요.';
+      if (msg === 'decode') return '사진을 불러오지 못했어요. 다른 사진으로 다시 시도해 주세요.';
+      var code = err && err.code ? String(err.code) : '';
+      if (code.indexOf('unavailable') >= 0 || code.indexOf('network') >= 0 || code.indexOf('internal') >= 0) return '지금은 사진 인식 서버에 연결할 수 없어요. 인터넷 연결을 확인한 뒤 다시 시도해 주세요.';
+      if (code.indexOf('resource-exhausted') >= 0) return '사진 인식 요청이 많거나 오늘 한도를 다 썼어요. 잠시 뒤 다시 시도해 주세요.';
+      if (code.indexOf('unauthenticated') >= 0) return '로그인이 필요해요. 앱을 다시 열어 주세요.';
+      if (code.indexOf('permission-denied') >= 0) return '이 가족의 구성원만 사진 인식을 사용할 수 있어요.';
+      return '사진을 인식하지 못했어요. 잠시 뒤 다시 시도하거나 약 이름을 직접 입력해 주세요.';
+    }
+    function onOcrResult(res){
+      ocrResults = (res && res.meds) ? res.meds.slice() : [];
+      if (!ocrResults.length) {
+        var w0 = (res && res.warnings && res.warnings.length) ? ' (' + res.warnings.join(' ') + ')' : '';
+        setOcrBanner('사진에서 약 이름을 찾지 못했어요. 약봉투를 밝은 곳에서 다시 찍거나 약 이름을 직접 입력해 주세요.' + esc(w0));
+        if (ocrCands) { ocrCands.hidden = true; ocrCands.innerHTML = ''; }
+        return;
+      }
+      if (ocrCands) {
+        if (ocrResults.length > 1) {
+          ocrCands.hidden = false;
+          ocrCands.innerHTML = ocrResults.map(function(r, i){
+            return '<button type="button" class="ocr-cand" data-idx="' + i + '">' + esc(r.name) + (r.confidence && r.confidence !== 'high' ? '<span class="low">확인 필요</span>' : '') + '</button>';
+          }).join('');
+          var chips = ocrCands.querySelectorAll('.ocr-cand');
+          for (var i = 0; i < chips.length; i++) chips[i].addEventListener('click', function(){ fillFromOcr(ocrResults[Number(this.getAttribute('data-idx'))], Number(this.getAttribute('data-idx'))); });
+        } else {
+          ocrCands.hidden = true; ocrCands.innerHTML = '';
+        }
+      }
+      fillFromOcr(ocrResults[0], 0);
+      var warn = (res && res.warnings && res.warnings.length) ? res.warnings.join(' ') : '';
+      if (warn) setOcrBanner(ocrBanner.innerHTML + '<span class="ocr-warn">사진 확인: ' + esc(warn) + '</span>', true);
+      if (res && res.plan === 'free' && typeof res.remainingFree === 'number') toast('사진에서 약 초안을 만들었어요. 무료 체험 남은 횟수 ' + res.remainingFree + '회');
+      else toast('사진에서 약 초안을 만들었어요. 내용을 확인한 뒤 저장해 주세요.');
+    }
+    function handleOcrFile(file){
+      if (!file || ocrBusy) return;
+      if (!/^image\//.test(file.type || '')) { setOcrStatus('사진 파일(JPG·PNG·WEBP)을 골라 주세요.', true); return; }
+      if (typeof YakSync === 'undefined' || !YakSync.ocrReady || !YakSync.ocrReady()) {
+        setOcrStatus('지금은 사진 인식 서버에 연결할 수 없어요. 인터넷 연결을 확인하거나 약 이름을 직접 입력해 주세요.', true);
+        return;
+      }
+      ocrBusy = true;
+      if (ocrBtn) ocrBtn.disabled = true;
+      setOcrBanner('', false);
+      if (ocrCands) { ocrCands.hidden = true; ocrCands.innerHTML = ''; }
+      setOcrStatus('<span class="ocr-spin" aria-hidden="true"></span>사진을 준비하는 중…', false);
+      compressOcrPhoto(file).then(function(photo){
+        setOcrStatus('<span class="ocr-spin" aria-hidden="true"></span>사진을 읽고 있어요… (10~20초 걸릴 수 있어요)', false);
+        return YakSync.ocrMedication(photo.dataUrl, 'image/jpeg');
+      }).then(function(res){
+        setOcrStatus('', false);
+        onOcrResult(res);
+      }, function(err){
+        setOcrStatus(esc(ocrErrMsg(err)), true);
+      }).then(function(){
+        ocrBusy = false;
+        if (ocrBtn) ocrBtn.disabled = false;
+        if (ocrFile) { try { ocrFile.value = ''; } catch(e){} }
+      });
+    }
+    if (ocrBtn && ocrFile) {
+      ocrBtn.addEventListener('click', function(){ ocrFile.click(); });
+      ocrFile.addEventListener('change', function(){ handleOcrFile(ocrFile.files && ocrFile.files[0]); });
+    }
+  }
 }
 function askDeleteMed(id){
   var med = getMed(id);
@@ -2524,6 +2799,8 @@ function openSummaryModal(){
         '<div class="sum-sec"><div class="sum-h">병원에 여쭐 메모</div><textarea class="sum-note" id="sumNote" maxlength="300">' + esc(d.note) + '</textarea></div>' +
         '<p class="sum-disc">※ 이 요약지는 복약 기록을 정리한 참고 자료이며 의료 진단·처방·예방·치료를 대체하지 않습니다. 건강 이상 시 반드시 의료진과 상담하세요.</p>' +
       '</div>' +
+      '<button type="button" class="btn primary-soft pdf-btn" id="mPdfSummary">' + ic('copy') + 'PDF로 저장</button>' +
+      '<p class="pdf-hint">A4 1장 요약지를 인쇄 창으로 열어요. 인쇄 창에서 대상을 <b>“PDF로 저장”</b>으로 고르면 파일이 돼요. 기기에 따라 인쇄가 안 되면 <b>요약 복사하기</b>를 써 주세요.</p>' +
     '</div>' +
     '<div class="sheet-foot"><button type="button" class="btn ghost" data-close>닫기</button>' +
     '<button type="button" class="btn primary" id="mCopySummary">' + ic('copy') + '요약 복사하기</button></div>'
@@ -2541,6 +2818,113 @@ function openSummaryModal(){
       else openCopyModal('복사용 병원 요약지', text, '자동 복사가 되지 않았어요. 아래 글을 길게 눌러 복사해 주세요.');
     });
   });
+  document.getElementById('mPdfSummary').addEventListener('click', function(){
+    var noteOk = persistNote();
+    if (!noteOk) { toastSaveFail(); return; }
+    d.note = noteEl.value.slice(0, 300);
+    saveSummaryPdf(d);
+  });
+}
+
+/* ---------------- v6.0 B: 병원 제출용 PDF 리포트 (비용 0원 · 인쇄 친화 A4 · 안전한 폴백) ----------------
+   - 외부 CDN·서버 호출 없음. 브라우저 기본 인쇄(-> PDF 저장)가 주 경로.
+   - html2canvas + jsPDF 가 이미 페이지에 있으면 파일을 바로 내려받는다(선택 사항, 없어도 실패하지 않음).
+   - 인쇄 창을 열 수 없는 기기(일부 안드로이드 웹뷰)에서는 정직하게 안내하고 '요약 복사하기' 폴백. */
+function summaryPdfFilename(){ return 'yak-check_report_' + todayKey().replace(/-/g, '') + '_30d.pdf'; }
+function buildPrintReportHtml(d){
+  var st = d.st, ad = d.ad;
+  var fromKey = dateKey(addDays(todayDate(), -29));
+  var recent = (st.all || []).filter(function(v){ return v.date >= fromKey && v.date <= d.dk; });
+  var bps = recent.filter(function(v){ return typeof v.sys === 'number' && typeof v.dia === 'number'; });
+  var sugars = recent.filter(function(v){ return typeof v.sugar === 'number'; });
+  var maxSys = null, minSys = null, maxDia = null, minDia = null, maxSugar = null, minSugar = null;
+  bps.forEach(function(v){
+    maxSys = maxSys == null ? v.sys : Math.max(maxSys, v.sys); minSys = minSys == null ? v.sys : Math.min(minSys, v.sys);
+    maxDia = maxDia == null ? v.dia : Math.max(maxDia, v.dia); minDia = minDia == null ? v.dia : Math.min(minDia, v.dia);
+  });
+  sugars.forEach(function(v){ maxSugar = maxSugar == null ? v.sugar : Math.max(maxSugar, v.sugar); minSugar = minSugar == null ? v.sugar : Math.min(minSugar, v.sugar); });
+  var pctTxt = ad.pct == null ? '기록 없음' : (ad.pct + '%');
+  var adDetail = ad.pct == null
+    ? adherenceSummaryText(ad)
+    : (ad.denom + '일 집계 · 모두 복용 ' + ad.fullDays + '일' + (ad.partialDays ? ' · 일부 복용 ' + ad.partialDays + '일' : '') + (ad.missedDays ? ' · 미복용 ' + ad.missedDays + '일' : '') + (ad.pendingDays ? ' · 오늘은 진행 중' : ''));
+  var bpTxt = st.avgSys != null ? (st.avgSys + '/' + st.avgDia + ' mmHg') : '기록 없음';
+  var bpSub = st.bpCount ? (st.bpCount + '회 측정' + (maxSys != null ? ' · 최고 ' + maxSys + '/' + maxDia + ' · 최저 ' + minSys + '/' + minDia : '')) : '최근 30일 측정 없음';
+  var sugarTxt = st.avgSugar != null ? (st.avgSugar + ' mg/dL') : '기록 없음';
+  var sugarSub = st.sugarCount ? (st.sugarCount + '회 측정' + (maxSugar != null ? ' · 최고 ' + maxSugar + ' · 최저 ' + minSugar : '')) : '최근 30일 측정 없음';
+  var cells = '';
+  if (ad && ad.cells) {
+    ad.cells.forEach(function(c){
+      var cls = c.state === 'done' ? 'done' : (c.state === 'partial' ? 'partial' : (c.state === 'missed' ? 'missed' : (c.state === 'pending' ? 'pending' : 'before')));
+      cells += '<span class="pr-cell ' + cls + '">' + esc(String(c.day || '')) + '</span>';
+    });
+  }
+  var medsHtml = d.meds.length
+    ? '<ul class="pr-list">' + d.meds.map(function(m){
+        var s = stockInfo(m);
+        return '<li><b>' + esc(m.name) + '</b> · ' + esc(m.slot || '') + ' ' + esc(m.time || '') + (m.timing ? ' · ' + esc(m.timing) : '') + (s ? ' · 남은 약 ' + s.days + '일치' : '') + '</li>';
+      }).join('') + '</ul>'
+    : '<p class="pr-empty">등록된 약 없음</p>';
+  var hPast = hospPast(d.hosp);
+  var hospHtml = d.hosp.date
+    ? ((hPast ? '지난 진료 · ' : '다음 병원 · ') + esc(fmtKoDateFull(d.hosp.date)) + ' ' + esc(d.hosp.clinic || '') + (d.hosp.memo ? ' — ' + esc(d.hosp.memo) : ''))
+    : '예정 없음';
+  return '' +
+    '<div class="pr-head">' +
+      '<h1 class="pr-title">병원 진료용 복약·건강 기록 요약 <span style="font-size:10pt;font-weight:700">(참고용)</span></h1>' +
+      '<p class="pr-meta">기준일 ' + esc(fmtKoDateFull(d.dk)) + '<br>기간 최근 30일 (' + esc(fromKey) + ' ~ ' + esc(d.dk) + ')<br>생성 ' + esc(todayKey()) + ' · 환자 실명·생년월일 미포함</p>' +
+    '</div>' +
+    '<p class="pr-sub"><span>대상 호칭: <b>' + esc(d.nick) + '</b></span><span>기록 기기: 약드셨어요? 앱</span></p>' +
+    '<div class="pr-sec"><p class="pr-h">1. 복약 현황 (최근 30일)</p>' +
+      '<div class="pr-stats">' +
+        '<div class="pr-stat"><span>복약률</span><b>' + esc(pctTxt) + '</b></div>' +
+        '<div class="pr-stat"><span>평균 혈압</span><b>' + esc(bpTxt) + '</b></div>' +
+        '<div class="pr-stat"><span>평균 공복 혈당</span><b>' + esc(sugarTxt) + '</b></div>' +
+      '</div>' +
+      '<p style="margin:5px 0 0;font-size:9pt;color:#333">' + esc(adDetail) + '</p>' +
+      '<div class="pr-cal" aria-label="최근 30일 복약 달력">' + cells + '</div>' +
+      '<p style="margin:3px 0 0;font-size:7.8pt;color:#555">색: 진한 남색=모두 복용 · 주황=일부 복용 · 빨강=미복용 · 점선=오늘 예정 · 회색=기록 전</p>' +
+    '</div>' +
+    '<div class="pr-sec"><p class="pr-h">2. 건강 수치 (최근 30일)</p>' +
+      '<ul class="pr-list"><li><b>혈압</b> ' + esc(bpTxt) + ' (' + esc(bpSub) + ')</li>' +
+      '<li><b>공복 혈당</b> ' + esc(sugarTxt) + ' (' + esc(sugarSub) + ')</li></ul>' +
+    '</div>' +
+    '<div class="pr-sec"><p class="pr-h">3. 복용 중인 약</p>' + medsHtml + '</div>' +
+    '<div class="pr-sec"><p class="pr-h">4. 병원 일정</p><p style="margin:0">' + hospHtml + '</p></div>' +
+    '<div class="pr-sec"><p class="pr-h">5. 병원에 여쭐 메모</p><p class="pr-note">' + (d.note ? esc(d.note) : '—') + '</p></div>' +
+    '<p class="pr-disc">※ 이 요약지는 이용자가 입력한 기록을 정리한 참고 자료이며 의료 진단·처방·예방·치료를 대체하지 않습니다. 이 앱은 의료기기가 아닙니다. 건강 이상 시 의료진과 상담하세요. 기록은 앱이 임의로 수치를 바꾸지 않으며 이용자가 입력한 값 그대로입니다.</p>' +
+    '<div class="pr-sign"><span>약드셨어요? · 1페이지 요약지</span><span>' + esc(summaryPdfFilename()) + '</span></div>';
+}
+function printSummaryFallback(){
+  try {
+    if (typeof window.print !== 'function') throw new Error('no-print');
+    toast('인쇄 창이 열리면 대상에서 “PDF로 저장”을 골라 주세요.');
+    window.print();
+  } catch(e){
+    toast('이 기기에서는 PDF 인쇄 창을 열 수 없어요. “요약 복사하기”로 내용을 복사해 붙여넣어 주세요.', 'error');
+  }
+}
+function saveSummaryPdf(d){
+  var el = document.getElementById('printReport');
+  if (!el) return;
+  el.innerHTML = buildPrintReportHtml(d);
+  var h2c = window.html2canvas;
+  var jspdf = window.jspdf;
+  if (typeof h2c === 'function' && jspdf && typeof jspdf.jsPDF === 'function') {
+    try {
+      h2c(el, { scale: 2, backgroundColor: '#ffffff' }).then(function(canvas){
+        try {
+          var pdf = new jspdf.jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+          var pw = 210, ph = 297, margin = 10, iw = pw - margin * 2;
+          var ih = Math.min((canvas.height * iw) / canvas.width, ph - margin * 2);
+          pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', margin, margin, iw, ih);
+          pdf.save(summaryPdfFilename());
+          toast('PDF 파일로 저장했어요.');
+        } catch(e){ printSummaryFallback(); }
+      }, function(){ printSummaryFallback(); });
+      return;
+    } catch(e){ /* 인쇄 폴백으로 */ }
+  }
+  printSummaryFallback();
 }
 function askDeleteHosp(){
   var h = getHospital();
@@ -2574,6 +2958,48 @@ function openPolicyModal(){
       '<a class="policy-link" href="https://gloculartmedia-eng.github.io/yak-check/privacy-policy.html" target="_blank" rel="noopener">전체 개인정보처리방침 보기</a>' +
     '</div>' +
     '<div class="sheet-foot"><button type="button" class="btn primary" data-close>확인</button></div>'
+  );
+}
+/* v6.0 D: 프리미엄(유료) 혜택 비교 프리뷰 — 가진 결제 없음, 버튼은 '스토어 출시 후 오픈 예정' 고정 */
+function openPremiumModal(){
+  var freeCard = '<section class="pw-plan">' +
+    '<div class="pw-plan-head"><span class="pw-plan-name">무료</span><span class="pw-plan-tag">지금 쓰는 기능</span></div>' +
+    '<p class="pw-price"><b>0원</b><small>계속 무료</small></p>' +
+    '<p class="pw-price-sub">어르신 1명 + 보호자 1명 1:1 케어</p>' +
+    '<ul class="pw-list">' +
+      '<li>어르신 1명 + 보호자(자녀) 1명 자동 알림</li>' +
+      '<li>복용 체크·중복 복용 잠금·되돌리기</li>' +
+      '<li>최근 30일 복약률·혈압·혈당 그래프</li>' +
+      '<li>병원 1페이지 요약지 보기·텍스트 복사</li>' +
+      '<li>약봉투 사진 인식 월 2회</li>' +
+      '<li class="no">보호자 추가(형제·자매 함께 보기)</li>' +
+      '<li class="no">병원 제출용 PDF 저장</li>' +
+      '<li class="no">미복용 2차·재고 부족 알림</li>' +
+    '</ul></section>';
+  var premCard = '<section class="pw-plan premium">' +
+    '<div class="pw-plan-head"><span class="pw-plan-name">프리미엄</span><span class="pw-plan-tag">가족 함께</span></div>' +
+    '<p class="pw-price"><b>월 2,900원</b><small>또는 연 29,000원</small></p>' +
+    '<p class="pw-price-sub">연 29,000원은 12개월 34,800원 대비 5,800원 할인(2개월 무료) · 보호자 최대 5명</p>' +
+    '<ul class="pw-list">' +
+      '<li>무료 기능 전부 포함</li>' +
+      '<li>보호자 최대 5명 — 형제·자매가 같은 알림 수신</li>' +
+      '<li>약봉투·처방전 사진 OCR 자동 등록 (하루 20회)</li>' +
+      '<li>병원 제출용 PDF 리포트 저장·공유</li>' +
+      '<li>미복용·재고 에스컬레이션 알림<span class="pw-soon">출시 후</span></li>' +
+      '<li>90일·1년 복약 추이<span class="pw-soon">출시 후</span></li>' +
+    '</ul></section>';
+  openModal(
+    sheetHead('약드셨어요? 프리미엄 혜택') +
+    '<div class="sheet-body">' +
+      '<p class="pw-lead">약드셨어요? 프리미엄은 <b>자녀(보호자)</b>가 결제하며, 연결된 가족 모두가 함께 사용해요.</p>' +
+      '<div class="pw-plans">' + freeCard + premCard + '</div>' +
+      '<p class="pw-terms"><b>구독 조건(출시 후 적용):</b> 월 2,900원 · 매월 자동 갱신 / 연 29,000원 · 매년 자동 갱신. 결제는 Google Play 계정으로 청구돼요. 다음 갱신일 24시간 전까지 해지하지 않으면 자동 갱신되며, 해지는 Google Play &gt; 구독에서 할 수 있어요. 해지해도 현재 결제 기간이 끝날 때까지 프리미엄이 유지돼요. 환불은 Google Play 환불 정책에 따라 처리돼요.</p>' +
+      '<p class="pw-terms">표시된 가격은 부가세 포함가예요. 일부 알림 혜택(미복용 2차·재고 부족·90일/1년 추이)은 출시와 함께 순차적으로 열려요.</p>' +
+    '</div>' +
+    '<div class="sheet-foot pw-foot">' +
+      '<p class="pw-cta-note">지금은 미리보기만 볼 수 있어요. 실제 결제는 Google Play 스토어 출시 후 열려요.</p>' +
+      '<button type="button" class="btn primary pw-cta" id="pwCta" disabled>스토어 출시 후 오픈 예정</button>' +
+    '</div>'
   );
 }
 function askResetAll(){
@@ -2673,7 +3099,10 @@ function familyCardHtml(){
         '<p class="fam-card-desc">' + esc(desc) + '</p>' + share +
       '</div>' +
     '</div>' +
-    '<button type="button" class="btn primary-soft fam-open-btn" data-act="open-family">' + ic('users') + (linked ? '연결 관리' : '초대코드로 연결') + '</button>' +
+    '<div class="fam-card-actions">' +
+      '<button type="button" class="btn primary-soft fam-open-btn" data-act="open-family">' + ic('users') + (linked ? '연결 관리' : '초대코드로 연결') + '</button>' +
+      '<button type="button" class="btn fam-prem-btn" data-act="open-premium">' + ic('stars') + '프리미엄 혜택 보기</button>' +
+    '</div>' +
   '</section>';
 }
 function renderFamily(){
@@ -2713,6 +3142,24 @@ function openFamilyModal(initialTab){
     '<div class="fam-status-body"><span class="fam-status-k">서버 연결 상태</span><span class="fam-status-v" id="famStatusText">' + esc(st.status) + '</span></div>' +
   '</div>';
 
+  /* v6.0 A: 쉬운 3단계 가족 연결 안내 */
+  body += '<div class="fam-steps" aria-label="가족 연결 3단계 안내">' +
+    '<div class="fam-step"><span class="fam-step-n">1</span><span class="fam-step-t">부모님 폰에서<br>6자리 코드 만들기</span></div>' +
+    '<span class="fam-step-arrow" aria-hidden="true">→</span>' +
+    '<div class="fam-step"><span class="fam-step-n">2</span><span class="fam-step-t">카톡·문자로<br>코드 전달</span></div>' +
+    '<span class="fam-step-arrow" aria-hidden="true">→</span>' +
+    '<div class="fam-step"><span class="fam-step-n">3</span><span class="fam-step-t">자녀 폰에<br>6자리 입력</span></div>' +
+  '</div>';
+
+  /* v6.0 E: 연결된 상태 — 이 기기 연결 해제 */
+  if (st.linked) {
+    body += '<div class="fam-linked" id="famLinkedBox">' +
+      '<p class="fam-linked-title">' + ic('shield') + '이 기기는 가족에 연결돼 있어요</p>' +
+      '<p class="fam-linked-desc">연결을 해제하면 이 기기의 연결만 끊기며 다시 초대코드로 연결할 수 있어요. 서버에 저장된 기록 삭제는 gloculartmedia@naver.com 으로 요청해 주세요.</p>' +
+      '<button type="button" class="btn sm danger-ghost" id="famLeaveBtn">' + ic('close') + '이 기기 연결 해제</button>' +
+    '</div>';
+  }
+
   body += '<label class="fam-consent" for="famConsent">' +
     '<input type="checkbox" id="famConsent" aria-describedby="famConsentDesc">' +
     '<span class="fam-consent-box" aria-hidden="true">' + ic('check') + '</span>' +
@@ -2728,7 +3175,12 @@ function openFamilyModal(initialTab){
   body += '<section class="fam-panel" id="famPanelSenior" role="tabpanel" aria-labelledby="famTabSenior"' + (tab === 'senior' ? '' : ' hidden') + '>' +
     '<p class="fam-lead">부모님(어르신) 폰에서 6자리 초대코드를 만들어 자녀에게 알려 주면, 자녀가 그 코드를 입력해 가족으로 연결돼요.</p>' +
     (showHint ? '<div class="fam-honest" id="famSeniorHint">' + ic('info') + '<span id="famSeniorHintText">' + esc(seniorHint) + '</span></div>' : '') +
-    '<div class="fam-code-box" id="famCodeBox" hidden><span class="fam-code-digits" id="famCodeDigits"></span><span class="fam-code-exp">24시간 안에 자녀가 입력해 주세요 · 1회용</span></div>' +
+    '<div class="fam-code-box" id="famCodeBox" hidden><span class="fam-code-digits" id="famCodeDigits"></span><span class="fam-code-exp">24시간 안에 자녀가 입력해 주세요 · 1회용</span>' +
+      '<div class="fam-code-actions">' +
+        '<button type="button" class="btn sm primary-soft" id="famCopyCode">' + ic('copy') + '복사</button>' +
+        '<button type="button" class="btn sm ghost" id="famShareCode">' + ic('send') + '공유</button>' +
+      '</div>' +
+    '</div>' +
     '<p class="form-err" id="famSeniorErr" hidden></p>' +
     '<button type="button" class="btn primary full" id="famMakeCode" data-fam-act="make-code" disabled>6자리 초대코드 만들기</button>' +
     '<p class="fam-gate" id="famGateSenior">위 동의에 체크하면 버튼이 열려요</p>' +
@@ -2773,6 +3225,45 @@ function openFamilyModal(initialTab){
   var panelChild = document.getElementById('famPanelChild');
   var tabSenior = document.getElementById('famTabSenior');
   var tabChild = document.getElementById('famTabChild');
+  var leaveBtn = document.getElementById('famLeaveBtn');
+  var copyCodeBtn = document.getElementById('famCopyCode');
+  var shareCodeBtn = document.getElementById('famShareCode');
+  var inviteCode = '';
+
+  function inviteText(code){
+    return '약드셨어요? 가족 초대코드: ' + code + '\n자녀 폰에서 [약드셨어요? → 자녀 화면 → 초대코드로 연결]에 6자리를 입력하면 가족으로 연결돼요. (24시간 유효) · 자동으로 설치된 앱이 아니면 약드셨어요? 앱을 먼저 열어 주세요.';
+  }
+  function copyInvite(){
+    if (!inviteCode) return;
+    copyText(inviteText(inviteCode)).then(function(ok){
+      if (ok) toast('초대코드를 복사했어요. 카톡·문자로 자녀에게 보내 주세요.');
+      else openCopyModal('가족 초대코드', inviteText(inviteCode), '자동 복사가 되지 않았어요. 아래 글을 길게 눌러 복사해 주세요.');
+    });
+  }
+  function shareInvite(){
+    if (!inviteCode) return;
+    var text = inviteText(inviteCode);
+    if (navigator.share) {
+      try {
+        navigator.share({ title: '약드셨어요? 가족 초대코드', text: text }).then(function(){}, function(){ /* 취소·실패 시 조용히 무시 */ });
+        return;
+      } catch(e){}
+    }
+    copyInvite();
+  }
+  if (copyCodeBtn) copyCodeBtn.addEventListener('click', copyInvite);
+  if (shareCodeBtn) shareCodeBtn.addEventListener('click', shareInvite);
+  if (leaveBtn) leaveBtn.addEventListener('click', function(){
+    var link = getFamilyLink();
+    confirmModal({
+      title: '이 기기 연결을 해제할까요?',
+      html: '이 기기의 가족 연결을 해제해요. 이 폰으로는 더 이상 가족 공유·자동 알림이 오지 않아요.<br><span class="pdf-hint">서버에 저장된 기록 삭제는 gloculartmedia@naver.com 으로 요청해 주세요.</span>',
+      cancel: '그만두기',
+      confirm: '연결 해제',
+      tone: 'danger',
+      onConfirm: function(){ performFamilyLeave(link && link.familyId ? link.familyId : ''); }
+    });
+  });
 
   function syncConsent(){
     var on = !!(consent && consent.checked);
@@ -2852,6 +3343,8 @@ function openFamilyModal(initialTab){
       if (typeof YakSync !== 'undefined') YakSync.refresh();
       if (codeBox) codeBox.hidden = false;
       if (codeDigits) codeDigits.textContent = code;
+      inviteCode = code;
+      if (makeBtn) makeBtn.textContent = '새 초대코드 다시 만들기';
       var statusTextEl = document.getElementById('famStatusText');
       var statusBox = modalEl.querySelector('.fam-status');
       if (statusBox) statusBox.classList.add('on');
@@ -2900,6 +3393,39 @@ function openFamilyModal(initialTab){
       toast(msg, 'error');
       setBusy(joinBtn, false);
     });
+  });
+}
+
+/* v6.0 E: 가족 연결 해제 — 서버 leaveFamily 호출, 실패하면 이 기기 연결만 해제(정직 안내) */
+function localFamilyLeave(){
+  var b = fbBridge();
+  if (b && typeof b.leaveFamilyLocal === 'function') { try { b.leaveFamilyLocal(); } catch(e){} }
+  store.remove('yak_family_link');
+  if (typeof YakSync !== 'undefined') YakSync.reset();
+  closeModal();
+  renderAll();
+}
+function performFamilyLeave(){
+  var b = fbBridge();
+  var p = null;
+  if (fbMode() === 'ready' && b && typeof b.leaveFamily === 'function' && getFamilyLink()) {
+    try { p = b.leaveFamily(); } catch(e){ p = Promise.reject(e); }
+  }
+  if (!p) {
+    localFamilyLeave();
+    toast('이 기기 연결을 해제했어요. 서버에 저장된 기록 삭제는 이메일로 요청해 주세요.');
+    return;
+  }
+  Promise.resolve(p).then(function(){
+    store.remove('yak_family_link');
+    if (typeof YakSync !== 'undefined') YakSync.reset();
+    closeModal();
+    renderAll();
+    toast('가족 연결을 해제했어요. 이 폰으로는 더 이상 알림이 오지 않아요.');
+  }, function(err){
+    // 오프라인·함수 미배포 등으로 서버 해제에 실패 → 이 기기 연결만 해제하고 사실대로 알림
+    localFamilyLeave();
+    toast('이 기기 연결만 해제했어요. 서버 기록 정리는 gloculartmedia@naver.com 으로 요청해 주세요.', 'error');
   });
 }
 
@@ -2955,7 +3481,7 @@ var YakSync = (function(){
   function healthPayload(){
     var perm = 'unknown';
     try { if (typeof Notification !== 'undefined' && Notification.permission) perm = Notification.permission; } catch(e){}
-    return { batteryOptimizationIgnored: null, notificationPermission: perm, ringerMode: 'unknown', batteryLevel: null, appVersion: '5.0-draft', platform: 'web' };
+    return { batteryOptimizationIgnored: null, notificationPermission: perm, ringerMode: 'unknown', batteryLevel: null, appVersion: '6.0', platform: 'web' };
   }
   function reportHealth(){
     var b = bridge(); if (!b || !linked() || st.role !== 'senior' || typeof b.reportDeviceHealth !== 'function') return;
@@ -3029,12 +3555,32 @@ var YakSync = (function(){
     reportHealth();
   }
 
+  /* v6.0: 연결 해제·사진 인식(OCR) — 결과를 돌려줘야 해서 quiet() 없이 Promise 를 그대로 넘긴다 */
+  function reset(){
+    if (typeof st.unsub === 'function') { try { st.unsub(); } catch(e){} }
+    if (st.healthTimer) { try { clearInterval(st.healthTimer); } catch(e){} }
+    st.unsub = null; st.healthTimer = null;
+    st.ready = false; st.familyId = null; st.role = null; st.family = null; st.members = []; st.todayDoses = []; st.todayDate = ''; st.lastSyncDate = '';
+    st.booted = false;
+  }
+  function ocrReady(){
+    var b = bridge();
+    return !!(b && linked() && typeof b.ocrMedication === 'function');
+  }
+  function ocrMedication(imageBase64, mimeType){
+    var b = bridge();
+    if (!b || !linked() || typeof b.ocrMedication !== 'function') {
+      return Promise.reject(new Error('지금은 사진 인식 서버에 연결할 수 없어요. 인터넷 연결을 확인하거나 약 이름을 직접 입력해 주세요.'));
+    }
+    return Promise.resolve(b.ocrMedication(imageBase64, mimeType));
+  }
+
   function status(){
     var d = doseSummary();
     return { ready: st.ready, linked: linked(), familyId: st.familyId, role: st.role, todayTotal: d.total, todayTaken: d.taken, lastTakenTime: d.lastTime, todayDate: st.todayDate, lastSyncDate: st.lastSyncDate };
   }
 
-  return { boot: boot, refresh: refresh, pushDose: pushDose, saveMed: saveMed, deleteMed: deleteMed, pushVital: pushVital, deleteVital: deleteVital, syncSchedule: syncSchedule, reportHealth: reportHealth, onDayChange: onDayChange, status: status };
+  return { boot: boot, refresh: refresh, reset: reset, ocrReady: ocrReady, ocrMedication: ocrMedication, pushDose: pushDose, saveMed: saveMed, deleteMed: deleteMed, pushVital: pushVital, deleteVital: deleteVital, syncSchedule: syncSchedule, reportHealth: reportHealth, onDayChange: onDayChange, status: status };
 })();
 
 /* ---------------- event wiring ---------------- */
@@ -3096,6 +3642,7 @@ els.childRoot.addEventListener('click', function(e){
   else if (act === 'reset-all') askResetAll();
   else if (act === 'prune-photos') askPrunePhotos();
   else if (act === 'open-family') openFamilyModal('child');
+  else if (act === 'open-premium') openPremiumModal();
   else if (act === 'demo-wipe') wipeDemo();
 });
 els.childRoot.addEventListener('change', function(e){

@@ -12,7 +12,8 @@
   },
   "dependencies": {
     "@capacitor/android": "^8.7.2",
-    "@capacitor/core": "^8.7.2"
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/push-notifications": "^8.1.4"
   },
   "devDependencies": {
     "@capacitor/assets": "^4.0.0",
