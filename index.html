@@ -1016,26 +1016,23 @@ html.modal-open .toast.show{transform:translate(-50%, 0)}
 <div class="modal-backdrop" id="modal" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- v4.3 가족 자동 알림(Firebase 2단계) 설정 — 지금은 자리표시자(REPLACE_ME_*)라서 로컬 전용 모드로만 동작해요.
-     PC에서 Firebase 연결을 마칠 때:
-       1) 아래 6개 값을 Firebase 콘솔 > 프로젝트 설정 > 내 앱 > 웹 앱의 firebaseConfig 값으로 바꿔요.
-       2) www/vendor/firebase/ 에 SDK 파일 4개와 www/firebase-sync.js 를 넣은 뒤, 아래 주석을 풀어요.
-       (자세한 절차: downloads/yak_check_firebase_setup_ko.md 8장 · 값이 REPLACE_ME_ 로 시작하면 외부 요청을 전혀 보내지 않아요)
-
-     <script src="vendor/firebase/firebase-app-compat.js"></script>
-     <script src="vendor/firebase/firebase-auth-compat.js"></script>
-     <script src="vendor/firebase/firebase-firestore-compat.js"></script>
-     <script src="vendor/firebase/firebase-functions-compat.js"></script>
-     <script src="firebase-sync.js"></script>
--->
+<!-- v5.0 초안: Firebase 2단계 실연결 — yak-check 프로젝트 설정값과 동기화 모듈(firebase-sync.js)을 연결했어요.
+     - 값이 REPLACE_ME_* 또는 빈 값이면 외부 요청 없이 1단계(기기 안 저장)로만 동작해요.
+     - SDK 파일이 없거나 인터넷이 끊겨도 앱은 1단계 그대로 동작해요(오프라인 우선).
+     - 배포 순서: Firebase Functions 배포 완료 → 이 파일 + firebase-sync.js + vendor/firebase/* 를 GitHub Pages에 올림 -->
+<script src="vendor/firebase/firebase-app-compat.js"></script>
+<script src="vendor/firebase/firebase-auth-compat.js"></script>
+<script src="vendor/firebase/firebase-firestore-compat.js"></script>
+<script src="vendor/firebase/firebase-functions-compat.js"></script>
+<script src="firebase-sync.js"></script>
 <script>
 window.YAK_FIREBASE_CONFIG = {
-  apiKey: "REPLACE_ME_API_KEY",
-  authDomain: "REPLACE_ME_PROJECT_ID.firebaseapp.com",
-  projectId: "REPLACE_ME_PROJECT_ID",
-  storageBucket: "REPLACE_ME_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "REPLACE_ME_MESSAGING_SENDER_ID",
-  appId: "REPLACE_ME_APP_ID"
+  apiKey: "AIzaSyB03_gtr561IFp3POVY8E3dMXk7QPrwGmk",
+  authDomain: "yak-check.firebaseapp.com",
+  projectId: "yak-check",
+  storageBucket: "yak-check.firebasestorage.app",
+  messagingSenderId: "343500760443",
+  appId: "1:343500760443:web:a07da73bb6da08014b09de"
 };
 </script>
 
@@ -2220,6 +2217,7 @@ function takeDose(id){
   if (!med) return;
   log[id] = nowHM();
   if (!saveLog(dk, log)) { toastSaveFail(); return; }
+  if (typeof YakSync !== 'undefined') YakSync.pushDose(med, 'taken', log[id]);
   renderSenior();
   var meds = getMeds();
   var taken = meds.filter(function(m){ return !!log[m.id]; }).length;
@@ -2241,6 +2239,7 @@ function askUndo(id){
       delete log[id];
       if (!saveLog(dk, log)) { toastSaveFail(); return; }
       store.remove(photoKey(dk, id));
+      if (typeof YakSync !== 'undefined') YakSync.pushDose(med, 'pending');
       renderSenior();
       toast('되돌렸어요. 드셨으면 다시 눌러 주세요.');
     }
@@ -2439,12 +2438,15 @@ function openMedModal(id){
       var next = Object.assign({}, prev, { id: id, name: name, slot: slot, time: time, timing: timing, stockDays: stockDays, stockDate: stockDate });
       if (!next.createdAt) { var cmap = medCreatedMap([Object.assign({ id: id }, prev)]); next.createdAt = cmap[id] || t; }
       if (!store.set('yak_med_' + id, next)) { showErr(err, SAVE_FAIL_MSG); toastSaveFail(); return; }
+      if (typeof YakSync !== 'undefined') YakSync.saveMed(next, getMedOrder().indexOf(id));
     } else {
       var nid = 'm' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100);
       var order = getMedOrder();
-      if (!store.set('yak_med_' + nid, { id: nid, name: name, slot: slot, time: time, timing: timing, stockDays: stockDays, stockDate: t, createdAt: t })) { showErr(err, SAVE_FAIL_MSG); toastSaveFail(); return; }
+      var created = { id: nid, name: name, slot: slot, time: time, timing: timing, stockDays: stockDays, stockDate: t, createdAt: t };
+      if (!store.set('yak_med_' + nid, created)) { showErr(err, SAVE_FAIL_MSG); toastSaveFail(); return; }
       order.push(nid);
       if (!store.set('yak_med_order', order)) { store.remove('yak_med_' + nid); showErr(err, SAVE_FAIL_MSG); toastSaveFail(); return; }
+      if (typeof YakSync !== 'undefined') YakSync.saveMed(created, order.length - 1);
     }
     closeModal(); renderAll();
     toast(editing ? '약 정보를 저장했어요.' : '약을 추가했어요. 어르신 화면에 바로 보여요.');
@@ -2465,6 +2467,7 @@ function askDeleteMed(id){
       var order = getMedOrder().filter(function(x){ return x !== id; });
       if (!store.set('yak_med_order', order)) { toastSaveFail(); return; }
       store.remove('yak_med_' + id);
+      if (typeof YakSync !== 'undefined') YakSync.deleteMed(id);
       renderAll();
       toast('약을 삭제했어요.');
     }
@@ -2484,6 +2487,7 @@ function askDeleteVital(id){
     tone: 'danger',
     onConfirm: function(){
       store.remove('yak_vital_' + id);
+      if (typeof YakSync !== 'undefined') YakSync.deleteVital(id);
       renderVitals();
       toast('수치 기록을 지웠어요.');
     }
@@ -2656,12 +2660,17 @@ function familyCardHtml(){
   var desc = linked
     ? '가족과 연결됐어요. 부모님이 약을 드시면 자녀 폰으로 자동 알림이 와요.'
     : '부모님이 약을 드시면 자녀 폰으로 바로 알려 드려요. 연결 전에는 어르신 화면의 카톡 복사 안심 톡을 써요.';
+  var share = '';
+  if (linked && typeof YakSync !== 'undefined') {
+    var ys = YakSync.status();
+    if (ys && ys.todayTotal) share = '<p class="fam-card-desc">가족 공유 기록 · 오늘 ' + ys.todayTaken + '/' + ys.todayTotal + ' 복용' + (ys.lastTakenTime ? ' (마지막 ' + esc(ys.lastTakenTime) + ')' : '') + '</p>';
+  }
   return '<section class="card fam-card" aria-labelledby="famCardTitle">' +
     '<div class="fam-card-main">' +
       '<span class="fam-card-ic" aria-hidden="true">' + ic('bell') + '</span>' +
       '<div class="fam-card-body">' +
         '<div class="fam-card-top"><h2 id="famCardTitle">가족 자동 알림</h2><span class="fam-badge ' + (linked ? 'on' : 'local') + '">' + esc(st.badge) + '</span></div>' +
-        '<p class="fam-card-desc">' + esc(desc) + '</p>' +
+        '<p class="fam-card-desc">' + esc(desc) + '</p>' + share +
       '</div>' +
     '</div>' +
     '<button type="button" class="btn primary-soft fam-open-btn" data-act="open-family">' + ic('users') + (linked ? '연결 관리' : '초대코드로 연결') + '</button>' +
@@ -2840,6 +2849,7 @@ function openFamilyModal(initialTab){
       if (!/^[0-9]{6}$/.test(code)) { var e2 = new Error('초대 코드를 받지 못했어요. 다시 시도해 주세요.'); e2.code = 'bad-code'; throw e2; }
       var snap = bridge.getStatus ? bridge.getStatus() : {};
       store.set('yak_family_link', { familyId: (r && r.familyId) || (snap && snap.familyId) || '', role: 'senior', connectedAt: Date.now() });
+      if (typeof YakSync !== 'undefined') YakSync.refresh();
       if (codeBox) codeBox.hidden = false;
       if (codeDigits) codeDigits.textContent = code;
       var statusTextEl = document.getElementById('famStatusText');
@@ -2880,6 +2890,7 @@ function openFamilyModal(initialTab){
       return bridge2.joinFamily(digits, { displayName: '자녀' });
     }).then(function(res){
       store.set('yak_family_link', { familyId: (res && res.familyId) || '', role: (res && res.role) || 'child', connectedAt: Date.now() });
+      if (typeof YakSync !== 'undefined') YakSync.refresh();
       closeModal();
       renderAll();
       toast('가족 연결이 됐어요! 이제 부모님이 약을 드시면 자동으로 알려 드려요.');
@@ -2891,6 +2902,140 @@ function openFamilyModal(initialTab){
     });
   });
 }
+
+/* ---------------- v5.0 초안: Firebase 2단계 실연결 (동기화 어댑터 호출부) ----------------
+   - firebase-sync.js + vendor/firebase/* 가 로드되고 설정값이 채워진 경우(fbMode()==='ready')에만 동작해요.
+   - 인터넷이 없거나 서버 호출이 실패해도 1단계(기기 안 저장)는 그대로 동작해요(오프라인 우선).
+   - 어르신(role senior): 앱 시작 시 오늘 일정 올리기 + 복용/되돌리기 즉시 올리기 + 기기 상태 보고.
+   - 자녀(role child): 약 추가·수정·삭제를 서버에 반영, 오늘 복용 현황을 실시간 구독.
+   - 아직 안 한 것(v5.0 남은 범위): 네이티브 FCM 토큰 등록(@capacitor/push-notifications + google-services.json).
+     → 준비되면 window.YAK_NATIVE_FCM_TOKEN 에 토큰을 넣으면 boot() 가 registerFcmToken 을 불러요. */
+var YakSync = (function(){
+  var st = { booted: false, ready: false, familyId: null, role: null, family: null, members: [], todayDoses: [], todayDate: '', unsub: null, healthTimer: null, lastSyncDate: '' };
+
+  function bridge(){ return fbMode() === 'ready' ? fbBridge() : null; }
+  function linked(){ return !!(st.ready && st.familyId); }
+  function quiet(p){ try { if (p && typeof p.catch === 'function') p.catch(function(){}); } catch(e){} return p; }
+
+  function saveLink(familyId, role){
+    if (!familyId) return;
+    var cur = getFamilyLink();
+    if (!cur || cur.familyId !== familyId || cur.role !== role) {
+      store.set('yak_family_link', { familyId: familyId, role: role, connectedAt: (cur && cur.connectedAt) || Date.now() });
+    }
+  }
+
+  function doseSummary(){
+    var total = st.todayDoses.length, taken = 0, last = '';
+    st.todayDoses.forEach(function(d){
+      if (d && d.status === 'taken') { taken += 1; if (d.takenTime && String(d.takenTime) > last) last = String(d.takenTime).slice(0, 5); }
+    });
+    return { total: total, taken: taken, lastTime: last };
+  }
+
+  function startSubscription(){
+    var b = bridge(); if (!b || st.unsub || typeof b.subscribeFamilyUpdates !== 'function') return;
+    try {
+      var p = b.subscribeFamilyUpdates({
+        onFamily: function(fam){ st.family = fam || null; },
+        onMembers: function(list){ st.members = list || []; },
+        onTodayDoses: function(doses, date){ st.todayDoses = doses || []; st.todayDate = date || ''; renderFamily(); },
+        onError: function(){}
+      });
+      if (p && typeof p.then === 'function') p.then(function(unsub){ if (typeof unsub === 'function') st.unsub = unsub; }, function(){});
+    } catch(e){}
+  }
+
+  function syncSchedule(){
+    var b = bridge(); if (!b || !linked() || st.role !== 'senior' || typeof b.syncTodaySchedule !== 'function') return;
+    var dk = todayKey(); st.lastSyncDate = dk;
+    quiet(b.syncTodaySchedule(getMeds(), { date: dk, takenMap: getLog(dk) }));
+  }
+
+  function healthPayload(){
+    var perm = 'unknown';
+    try { if (typeof Notification !== 'undefined' && Notification.permission) perm = Notification.permission; } catch(e){}
+    return { batteryOptimizationIgnored: null, notificationPermission: perm, ringerMode: 'unknown', batteryLevel: null, appVersion: '5.0-draft', platform: 'web' };
+  }
+  function reportHealth(){
+    var b = bridge(); if (!b || !linked() || st.role !== 'senior' || typeof b.reportDeviceHealth !== 'function') return;
+    quiet(b.reportDeviceHealth(healthPayload()));
+  }
+  function startHealthTimer(){
+    if (st.healthTimer) return;
+    try { st.healthTimer = setInterval(reportHealth, 30 * 60 * 1000); } catch(e){}
+  }
+
+  function apply(snap){
+    if (!snap || !snap.familyId) return;
+    st.familyId = snap.familyId;
+    st.role = snap.role === 'senior' ? 'senior' : 'child';
+    st.ready = true;
+    saveLink(st.familyId, st.role);
+    startSubscription();
+    if (st.role === 'senior') { syncSchedule(); reportHealth(); startHealthTimer(); }
+    renderFamily();
+  }
+
+  function boot(){
+    if (st.booted) return; st.booted = true;
+    var b = bridge(); if (!b) return;
+    try {
+      var p = b.init();
+      quiet(Promise.resolve(p).then(function(snap){ apply(snap); }, function(){ st.booted = false; }));
+      if (window.YAK_NATIVE_FCM_TOKEN) quiet(b.registerFcmToken(window.YAK_NATIVE_FCM_TOKEN, 'android'));
+    } catch(e){ st.booted = false; }
+  }
+
+  function refresh(){
+    var b = bridge(); if (!b) return;
+    try {
+      var snap = (typeof b.getStatus === 'function') ? b.getStatus() : null;
+      if (snap && snap.familyId) { st.booted = true; apply(snap); }
+    } catch(e){}
+  }
+
+  function pushDose(med, status, takenTime){
+    var b = bridge(); if (!b || !linked() || st.role !== 'senior' || !med || typeof b.pushDoseLog !== 'function') return;
+    var dk = todayKey();
+    var entry = { date: dk, medId: med.id, medName: med.name, slot: med.slot, scheduledTime: med.time, status: status === 'taken' ? 'taken' : 'pending' };
+    if (entry.status === 'taken') { entry.takenTime = takenTime || nowHM(); entry.takenAtMs = Date.now(); }
+    quiet(b.pushDoseLog(entry));
+  }
+
+  function saveMed(med, order){
+    var b = bridge(); if (!b || !linked() || st.role !== 'child' || !med || typeof b.saveMed !== 'function') return;
+    quiet(b.saveMed({ id: med.id, name: med.name, slot: med.slot, time: med.time, timing: med.timing, stockDays: med.stockDays, stockDate: med.stockDate, active: true, order: order }, order));
+  }
+
+  function deleteMed(id){
+    var b = bridge(); if (!b || !linked() || st.role !== 'child' || typeof b.deleteMed !== 'function') return;
+    quiet(b.deleteMed(id));
+  }
+
+  function pushVital(entry){
+    var b = bridge(); if (!b || !linked() || !entry || typeof b.pushVital !== 'function') return;
+    quiet(b.pushVital({ id: entry.id, date: entry.date, sys: entry.sys, dia: entry.dia, sugar: entry.sugar, atMs: entry.at }));
+  }
+
+  function deleteVital(id){
+    var b = bridge(); if (!b || !linked() || typeof b.deleteVital !== 'function') return;
+    quiet(b.deleteVital(id));
+  }
+
+  function onDayChange(){
+    if (!linked()) return;
+    if (st.role === 'senior' && st.lastSyncDate !== todayKey()) syncSchedule();
+    reportHealth();
+  }
+
+  function status(){
+    var d = doseSummary();
+    return { ready: st.ready, linked: linked(), familyId: st.familyId, role: st.role, todayTotal: d.total, todayTaken: d.taken, lastTakenTime: d.lastTime, todayDate: st.todayDate, lastSyncDate: st.lastSyncDate };
+  }
+
+  return { boot: boot, refresh: refresh, pushDose: pushDose, saveMed: saveMed, deleteMed: deleteMed, pushVital: pushVital, deleteVital: deleteVital, syncSchedule: syncSchedule, reportHealth: reportHealth, onDayChange: onDayChange, status: status };
+})();
 
 /* ---------------- event wiring ---------------- */
 els.roleSenior.addEventListener('click', function(){ if (currentRole !== 'senior') setRole('senior'); });
@@ -2995,6 +3140,7 @@ els.vitalForm.addEventListener('submit', function(e){
     entry.sugar = Math.round(sug);
   }
   if (!store.set('yak_vital_' + entry.id, entry)) { showErr(err, '저장 공간이 부족해 기록하지 못했어요. 오래된 사진을 정리해 주세요.'); toastSaveFail(); return; }
+  if (typeof YakSync !== 'undefined') YakSync.pushVital(entry);
   els.vSys.value = ''; els.vDia.value = ''; els.vSugar.value = '';
   els.vDate.value = todayKey();
   renderVitals();
@@ -3007,6 +3153,7 @@ initData();
 els.vDate.value = todayKey();
 try { els.vDate.max = todayKey(); } catch(e){}
 setRole(currentRole, false);
+if (typeof YakSync !== 'undefined') YakSync.boot();
 /* 자정이 지나면 날짜·화면을 새 날 기준으로 다시 그려요 */
 var lastRenderedDay = todayKey();
 function checkDayRollover(){
@@ -3015,9 +3162,10 @@ function checkDayRollover(){
   lastRenderedDay = tk;
   try { els.vDate.max = tk; els.vDate.value = tk; } catch(e){}
   renderAll();
+  if (typeof YakSync !== 'undefined') YakSync.onDayChange();
 }
 setInterval(checkDayRollover, 30000);
-document.addEventListener('visibilitychange', function(){ if (!document.hidden) checkDayRollover(); });
+document.addEventListener('visibilitychange', function(){ if (!document.hidden) { checkDayRollover(); if (typeof YakSync !== 'undefined') YakSync.reportHealth(); } });
 window.addEventListener('focus', checkDayRollover);
 
 })();
